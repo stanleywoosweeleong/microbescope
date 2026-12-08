@@ -12,6 +12,10 @@ Live site (once GitHub Pages is on): https://stanleywoosweeleong.github.io/micro
   - **Zoom** with a scale bar that stays true, and labels you can switch off.
   - Viruses, viroids and phytoplasmas are drawn as an **electron microscope** view, with the scale bar in nanometres.
   - Facts from AMIS for each microbe: jobs on the farm, temperature and pH ranges, how it is applied, crops, strains and safety warnings.
+  - **Against a pathogen**: for the biocontrol microbes, a dual-culture dish (Trichoderma growing over a pathogen, clear zones around antibiotic-making bacteria, a siderophore glowing under UV) and a close-up of the meeting point (coiling hyphae, swollen and bursting pathogen tips).
+  - **Temperature** slider in the Live view: swimmers speed up toward their best temperature and stop when it is too cold or too hot (ranges from AMIS).
+  - **3D model** of each organism (bacteria with their flagella, spore stalks, mycorrhizal spores, nematodes, virus particles): drag or use the arrow keys to turn it.
+- **Tank mix**: pick two microbes and a farm input (copper, fungicides, chlorinated water, urea and more) to see a jar-test drop under the microscope, a dish test of the pair, and the AMIS verdict, with steps to run the jar test yourself.
 - **Size ruler**: every microbe on one log scale, next to clay, silt, sand, root hairs and human hair.
 - **Quiz**: name the microbe from an unlabelled slide.
 - Works offline and installs as an app (PWA).
@@ -35,8 +39,11 @@ Live site (once GitHub Pages is on): https://stanleywoosweeleong.github.io/micro
 | `js/extras.js` | Organisms mentioned in AMIS and Soil Recovery that are not in the AMIS list, with disease facts |
 | `js/art3.js` | Type-based drawings for the Fieldwise pathogens: spore shapes, mildews, rusts, smuts, pycnidia, nematodes, electron-microscope virus views |
 | `js/pathogens.js` | One entry per Fieldwise pathogen: which drawing, captions, sizes, merges with existing entries |
+| `js/art4.js` | Dual-culture dishes, mycoparasite coiling, hyphal tips bursting |
+| `js/attack.js` | Adds the "Against a pathogen" views to the biocontrol microbes |
+| `js/model3d.js` | 3D models and their canvas renderer |
 | `js/app.js` | Slide tray, stage, labels and scale bar, size ruler, quiz, routing |
-| `data/amis.js` | Facts extracted from AMIS |
+| `data/amis.js` | Facts extracted from AMIS, including spray-tank compatibility and the table of microbe pairs |
 | `data/fieldwise.js` | Disease facts extracted from the Fieldwise crop-health library |
 | `sw.js`, `manifest.webmanifest`, `js/pwa.js`, `icons/` | Offline app |
 | `tools/` | Scripts to rebuild data, icons and the service worker |

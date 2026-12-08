@@ -280,6 +280,7 @@ footer{border-top:1px solid var(--line);padding:18px 0 calc(24px + env(safe-area
 
 /* Temperature slider (Live view) */
 .temp-row{display:grid!important;gap:6px}
+.temp-row[hidden]{display:none!important}
 .temp-row .zoom{max-width:520px}
 .temp-note{margin:0;font-size:.9rem;color:var(--muted)}
 .temp-note b{color:var(--ink)}
@@ -309,3 +310,8 @@ footer{border-top:1px solid var(--line);padding:18px 0 calc(24px + env(safe-area
 .il .weak{filter:saturate(.75)}
 .il .weak .u:nth-child(3n){filter:grayscale(1);opacity:.45;animation:none!important}
 .il .mixname{font-family:var(--f-body);font-size:11px;font-weight:700;fill:#F3ECE1}
+
+/* 3D model */
+.eyepiece canvas.m3d{display:block;width:100%;aspect-ratio:340/284;cursor:grab;border-radius:10px}
+.eyepiece canvas.m3d:active{cursor:grabbing}
+.eyepiece canvas.m3d:focus-visible{outline:2px solid var(--accent);outline-offset:2px}

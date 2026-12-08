@@ -1,0 +1,358 @@
+/* MicrobeScope 3D models: a small canvas renderer (shaded spheres and tubes,
+   drawn back to front) and simple models for each kind of organism.
+   Models are teaching shapes, not to scale between microbes: the scale is
+   given in the label. Drag (or use the arrow keys) to turn a model. */
+(function (global) {
+'use strict';
+const TAU = Math.PI * 2;
+
+/* ---------- colour ---------- */
+const hex = h => { const n = parseInt(h.slice(1), 16); return [n >> 16 & 255, n >> 8 & 255, n & 255]; };
+const mixc = (a, b, t) => a.map((v, i) => Math.round(v + (b[i] - v) * t));
+const css = (c, a) => a == null ? `rgb(${c[0]},${c[1]},${c[2]})` : `rgba(${c[0]},${c[1]},${c[2]},${a})`;
+const WHITE = [255, 255, 255], BLACK = [0, 0, 0], BG = [24, 30, 36];
+
+/* ---------- small vector kit ---------- */
+const add = (a, b) => [a[0] + b[0], a[1] + b[1], a[2] + b[2]];
+const sub = (a, b) => [a[0] - b[0], a[1] - b[1], a[2] - b[2]];
+const mul = (a, k) => [a[0] * k, a[1] * k, a[2] * k];
+const len = a => Math.hypot(a[0], a[1], a[2]);
+const nrm = a => mul(a, 1 / (len(a) || 1));
+const cross = (a, b) => [a[1] * b[2] - a[2] * b[1], a[2] * b[0] - a[0] * b[2], a[0] * b[1] - a[1] * b[0]];
+function basis(d) { d = nrm(d); const t = Math.abs(d[1]) < 0.9 ? [0, 1, 0] : [1, 0, 0]; const u = nrm(cross(d, t)); return [d, u, cross(d, u)]; }
+function rng(seed) { let r = (seed * 7919) % 233280 || 1; return () => (r = (r * 9301 + 49297) % 233280) / 233280; }
+const rdir = r => { const z = r() * 2 - 1, a = r() * TAU, s = Math.sqrt(1 - z * z); return [s * Math.cos(a), z, s * Math.sin(a)]; };
+
+/* ---------- primitives ---------- */
+const S = (p, r, c, o) => Object.assign({ t: 's', p, r, c: hex(c) }, o);
+const T = (a, b, r, c, o) => Object.assign({ t: 't', a, b, r, c: hex(c) }, o);
+/* a tube along a list of points */
+const path = (pts, r, c, o) => [Object.assign({ t: 'p', pts, rs: pts.map((p, i) => typeof r === 'function' ? r(i / (pts.length - 1)) : r), c: hex(c) }, o)];
+/* a wavy flagellum from p heading along d */
+function flagellum(p, d, L, amp, wl, r, c) {
+  const [D, U, W] = basis(d), pts = [];
+  for (let s = 0; s <= L; s += L / 40) { const a = s / wl * TAU, k = Math.min(1, s / (wl * 0.5)); pts.push(add(add(p, mul(D, s)), add(mul(U, Math.sin(a) * amp * k), mul(W, Math.cos(a) * amp * k)))); }
+  return path(pts, r, c);
+}
+/* points of a geodesic sphere (subdivided icosahedron), unit radius; first 12 are the 5-fold corners */
+function geodesic(n) {
+  const t = (1 + Math.sqrt(5)) / 2;
+  let V = [[-1, t, 0], [1, t, 0], [-1, -t, 0], [1, -t, 0], [0, -1, t], [0, 1, t], [0, -1, -t], [0, 1, -t], [t, 0, -1], [t, 0, 1], [-t, 0, -1], [-t, 0, 1]].map(nrm);
+  let F = [[0, 11, 5], [0, 5, 1], [0, 1, 7], [0, 7, 10], [0, 10, 11], [1, 5, 9], [5, 11, 4], [11, 10, 2], [10, 7, 6], [7, 1, 8], [3, 9, 4], [3, 4, 2], [3, 2, 6], [3, 6, 8], [3, 8, 9], [4, 9, 5], [2, 4, 11], [6, 2, 10], [8, 6, 7], [9, 8, 1]];
+  for (let k = 0; k < n; k++) {
+    const cache = {}, mid = (a, b) => { const key = a < b ? a + '_' + b : b + '_' + a; if (cache[key] == null) { V.push(nrm(mul(add(V[a], V[b]), 0.5))); cache[key] = V.length - 1; } return cache[key]; };
+    F = F.flatMap(([a, b, c]) => { const ab = mid(a, b), bc = mid(b, c), ca = mid(c, a); return [[a, ab, ca], [b, bc, ab], [c, ca, bc], [ab, bc, ca]]; });
+  }
+  return V;
+}
+
+/* ---------- models ---------- */
+const M = {};
+const GRAM = { pos: '#7552B0', neg: '#D2577F', var: '#9C5596' };
+
+M.rods = o => {
+  const r = rng(o.seed || 3), P = [], L = o.L || 2.4, W = o.W || 0.7, col = o.col || GRAM[o.gram] || '#A88758';
+  const cells = [];
+  for (let t = 0; t < 200 && cells.length < (o.n || 5); t++) {
+    const c = [(r() - 0.5) * 5, (r() - 0.5) * 3.4, (r() - 0.5) * 3], d = rdir(r);
+    if (cells.every(q => len(sub(q[0], c)) > L * 0.95)) cells.push([c, d]);
+  }
+  cells.forEach(([c, d], i) => {
+    if (o.coccus) { P.push(S(c, W / 2, col)); P.push(S(add(c, mul(d, W * 0.95)), W / 2, col)); return; }
+    const h = (L - W) / 2, a = add(c, mul(d, -h)), b = add(c, mul(d, h));
+    P.push(T(a, b, W / 2, col));
+    const fc = '#E9E2D2', fr = 0.04, amp = 0.16, wl = 0.9;
+    if (o.flag === 'polar') P.push(...flagellum(add(b, mul(d, W * 0.45)), d, L * 1.5, amp, wl, fr, fc));
+    if (o.flag === 'tuft') [-0.3, 0, 0.3].forEach(k => { const [, U] = basis(d); P.push(...flagellum(add(b, mul(d, W * 0.45)), nrm(add(d, mul(U, k))), L * 1.3, amp, wl, fr, fc)); });
+    if (o.flag === 'peri') for (let k = 0; k < 5; k++) {
+      const [, U, V2] = basis(d), a2 = k / 5 * TAU + i, s = (k / 4 - 0.5) * 2 * h, base = add(add(c, mul(d, s)), add(mul(U, Math.cos(a2) * W / 2), mul(V2, Math.sin(a2) * W / 2)));
+      P.push(...flagellum(base, nrm(add(add(mul(U, Math.cos(a2)), mul(V2, Math.sin(a2))), mul(d, -0.9))), L * 1.1, amp * 0.8, wl, fr, fc));
+    }
+  });
+  return { prims: P, parts: [['body', o.coccus ? 'Round cells' : 'Rod-shaped cells'], o.flag && ['fla', o.flag === 'peri' ? 'Flagella all over the cell' : o.flag === 'tuft' ? 'Tuft of flagella at one end' : 'One flagellum at one end']].filter(Boolean), colour: o.gram ? 'Coloured as in the Gram stain.' : '' };
+};
+M.filament = () => {
+  const P = [];
+  for (let i = 0; i < 18; i++) { const t = i / 17, p = [(t - 0.5) * 7, Math.sin(t * 3) * 0.8, Math.cos(t * 2.4) * 0.8]; P.push(S(p, i === 8 ? 0.27 : 0.22, i === 8 ? '#E4DFA4' : '#3F8A62')); }
+  return { prims: P, parts: [['body', 'A chain of green cells'], ['het', 'The larger pale cell (heterocyst) fixes nitrogen']] };
+};
+M.yeast = o => {
+  const r = rng(5), P = [];
+  for (let i = 0; i < 5; i++) {
+    const c = [(r() - 0.5) * 5, (r() - 0.5) * 3, (r() - 0.5) * 3], d = rdir(r);
+    if (P.some(q => q.t === 't' && len(sub(mul(add(q.a, q.b), 0.5), c)) < 2.2)) continue;
+    P.push(T(add(c, mul(d, -0.35)), add(c, mul(d, 0.35)), 0.95, o.col || '#E8DDB8'));
+    if (i % 2 === 0) P.push(S(add(c, mul(d, 1.55)), 0.5, o.col || '#E8DDB8'));
+  }
+  return { prims: P, parts: [['body', 'Oval cells'], ['bud', 'Smaller buds growing from the cells']] };
+};
+M.actino = o => {
+  const r = rng(o.seed || 7), P = [], hc = '#8D7BB0', sc = '#D9D1E8';
+  const grow = (p, d, n, depth) => {
+    const pts = [p]; let q = p, dd = d;
+    for (let i = 0; i < n; i++) { dd = nrm(add(dd, mul(rdir(r), 0.35))); q = add(q, mul(dd, 0.45)); pts.push(q); if (depth < 2 && r() < 0.16) grow(q, nrm(add(dd, mul(rdir(r), 1.2))), n - i, depth + 1); }
+    P.push(...path(pts, 0.07, hc));
+    // spores at the tip: a coiled chain (Streptomyces) or single spores
+    if (o.single) P.push(S(add(q, mul(dd, 0.2)), 0.16, sc));
+    else { const [D, U, W] = basis(dd); for (let k = 0; k < 9; k++) { const a = k * 0.9; P.push(S(add(add(q, mul(D, 0.12 + k * 0.11)), add(mul(U, Math.cos(a) * 0.22), mul(W, Math.sin(a) * 0.22))), 0.11, sc)); } }
+  };
+  for (let k = 0; k < 4; k++) grow([0, 0, 0], rdir(r), 8, 0);
+  return { prims: P, parts: [['body', 'Thin branching threads'], ['sp', o.single ? 'Single spores on short stalks' : 'Spiral chains of spores']] };
+};
+/* moulds: threads along the ground and one upright spore stalk */
+function ground(P, r, c) {
+  for (let k = 0; k < 2; k++) { const pts = []; let x = -2.4, z = (k - 0.5) * 1.2; for (let i = 0; i <= 12; i++) { pts.push([x + i * 0.4, 1.9 + Math.sin(i * 0.7 + k) * 0.08, z + Math.sin(i * 0.5 + k * 2) * 0.3]); } P.push(...path(pts, 0.1, c)); }
+}
+M.mould = o => {
+  const r = rng(o.seed || 9), P = [], hy = o.hy || '#D6CFB2', sc = o.spore || '#4E9F62';
+  ground(P, r, hy);
+  const ball = (p, rad, n, c, rr) => { for (let i = 0; i < n; i++) P.push(S(add(p, mul(rdir(r), rad * Math.sqrt(r()))), rr, c)); };
+  const kind = o.kind;
+  if (kind === 'tricho') {
+    P.push(T([0, 1.9, 0], [0, -1.6, 0], 0.1, hy));
+    [[-1.2, 1], [-0.4, -1], [0.4, 1], [1.0, -1]].forEach(([y, s], i) => {
+      const a = i * 1.7, dir = [Math.cos(a) * s, -0.55, Math.sin(a) * s], tip = add([0, y, 0], mul(nrm(dir), 0.9));
+      P.push(T([0, y, 0], tip, 0.09, hy)); ball(add(tip, mul(nrm(dir), 0.3)), 0.2, 9, sc, 0.17);
+    });
+    ball([0, -1.9, 0], 0.22, 10, sc, 0.17);
+    return { prims: P, parts: [['body', 'Branching spore stalk'], ['sp', 'Balls of green spores at the branch tips']] };
+  }
+  if (kind === 'asper') {
+    P.push(T([0, 1.9, 0], [0, -0.5, 0], 0.14, hy)); P.push(S([0, -0.95, 0], 0.55, hy));
+    geodesic(1).filter(p => p[1] < 0.2).forEach(d => { for (let k = 0; k < 6; k++) P.push(S(add([0, -0.95, 0], mul(d, 0.68 + k * 0.22)), 0.11, sc)); });
+    return { prims: P, parts: [['body', 'Stalk ending in a round swelling'], ['sp', 'Chains of spores all around it']] };
+  }
+  if (kind === 'penic') {
+    P.push(T([0, 1.9, 0], [0, -0.5, 0], 0.1, hy));
+    [-0.5, -0.17, 0.17, 0.5].forEach((dx, i) => { const t = [dx * 1.3, -1.1, (i % 2 - 0.5) * 0.4]; P.push(T([0, -0.5, 0], t, 0.09, hy)); for (let k = 0; k < 7; k++) P.push(S(add(t, [dx * 0.08 * k, -0.2 - k * 0.2, 0]), 0.1, sc)); });
+    return { prims: P, parts: [['body', 'Stalk branching like a small brush'], ['sp', 'Chains of spores']] };
+  }
+  if (kind === 'columns') {
+    P.push(T([0, 1.9, 0], [0, -0.2, 0], 0.11, hy));
+    for (let i = 0; i < 9; i++) { const x = (i % 3 - 1) * 0.2, z = (Math.floor(i / 3) - 1) * 0.2; for (let k = 0; k < 7; k++) P.push(T([x, -0.3 - k * 0.24, z], [x, -0.42 - k * 0.24, z], 0.085, sc)); }
+    return { prims: P, parts: [['body', 'Short stalk'], ['sp', 'Columns of rod-shaped spores']] };
+  }
+  if (kind === 'fusarium') {
+    P.push(T([0, 1.9, 0], [0, 0.3, 0], 0.09, hy));
+    for (let i = 0; i < 6; i++) {
+      const c = [(r() - 0.5) * 3.6, (r() - 0.5) * 2.2 - 0.6, (r() - 0.5) * 2], [D, U] = basis(rdir(r)), pts = [];
+      for (let k = 0; k <= 10; k++) { const t = k / 10 - 0.5; pts.push(add(c, add(mul(D, t * 1.9), mul(U, -t * t * 1.3)))); }
+      P.push(...path(pts, i => 0.09 + 0.07 * Math.sin(Math.PI * i), sc));
+    }
+    for (let i = 0; i < 8; i++) { const c = [(r() - 0.5) * 4, (r() - 0.5) * 2.4 - 0.4, (r() - 0.5) * 2], d = rdir(r); P.push(T(add(c, mul(d, -0.12)), add(c, mul(d, 0.12)), 0.1, sc)); }
+    return { prims: P, parts: [['body', 'Threads'], ['sp', 'Curved, canoe-shaped spores']] };
+  }
+  if (kind === 'rust' || kind === 'smut') {
+    const c = kind === 'rust' ? '#D9892B' : '#4A3A2C';
+    for (let i = 0; i < 6; i++) {
+      const p = [(i % 3 - 1) * 1.5, (Math.floor(i / 3) - 0.5) * 1.6, (r() - 0.5) * 1.2];
+      P.push(S(p, 0.6, c)); geodesic(1).forEach(d => P.push(S(add(p, mul(d, 0.62)), 0.05, kind === 'rust' ? '#F2C27A' : '#2E241B')));
+    }
+    return { prims: P, parts: [['sp', kind === 'rust' ? 'Round spores covered in fine spines' : 'Round, dark, warty spores']] };
+  }
+  if (kind === 'dema' || kind === 'cerco') {
+    const dark = kind === 'dema', c = dark ? '#6B4F32' : '#E3DBC2', c2 = dark ? '#4C3622' : '#C9BE9C';
+    for (let i = 0; i < 5; i++) {
+      const p0 = [(r() - 0.5) * 3, (r() - 0.5) * 2.6, (r() - 0.5) * 2], d = rdir(r), n = dark ? 6 : 9;
+      for (let k = 0; k < n; k++) { const w = dark ? 0.32 * Math.sin(Math.PI * (k + 0.6) / (n + 0.4)) + 0.06 : 0.09; P.push(T(add(p0, mul(d, k * (dark ? 0.3 : 0.36))), add(p0, mul(d, k * (dark ? 0.3 : 0.36) + 0.16)), w, k % 2 ? c : c2)); }
+    }
+    return { prims: P, parts: [['sp', dark ? 'Dark spores divided into many cells' : 'Long, thin spores with cross-walls']] };
+  }
+  if (kind === 'pycnid' || kind === 'colleto') {
+    if (kind === 'pycnid') { P.push(S([0, 0.6, 0], 1.3, '#4A3626')); P.push(T([0, -0.5, 0], [0, -1.1, 0], 0.38, '#4A3626')); }
+    else { for (let i = 0; i < 7; i++) { const a = i / 7 * TAU; P.push(T([Math.cos(a) * 1.1, 1.2, Math.sin(a) * 1.1], [Math.cos(a) * 1.3, -1.6, Math.sin(a) * 1.3], 0.06, '#3A2A1E')); } }
+    for (let i = 0; i < 26; i++) { const p = [(r() - 0.5) * 1.6, -1.2 - r() * 1.1, (r() - 0.5) * 1.6], d = rdir(r); P.push(T(add(p, mul(d, -0.15)), add(p, mul(d, 0.15)), 0.08, kind === 'colleto' ? '#E79A6A' : '#E6DFC8')); }
+    return { prims: P, parts: kind === 'pycnid' ? [['body', 'Dark flask-shaped spore case'], ['sp', 'Spores oozing from the opening']] : [['body', 'Dark bristles (setae)'], ['sp', 'A mound of pink-orange spores']] };
+  }
+  if (kind === 'powdery') {
+    for (let i = 0; i < 3; i++) { const x = (i - 1) * 1.4; P.push(T([x, 1.9, 0], [x, 1.0, 0], 0.13, hy)); for (let k = 0; k < 5; k++) P.push(T([x, 0.85 - k * 0.42, 0], [x, 0.65 - k * 0.42, 0], 0.17, '#F4F1E6')); }
+    return { prims: P, parts: [['body', 'Short upright stalks'], ['sp', 'Chains of barrel-shaped white spores']] };
+  }
+  // generic: a stalk with spore balls
+  P.push(T([0, 1.9, 0], [0, -1.4, 0], 0.1, hy));
+  [[-0.9, 1], [0.1, -1], [-1.4, 0]].forEach(([y, s], i) => { const tip = [s * 0.7, y - 0.4, (i - 1) * 0.4]; if (s) P.push(T([0, y, 0], tip, 0.07, hy)); ball(s ? tip : [0, -1.6, 0], 0.2, 8, sc, 0.12); });
+  return { prims: P, parts: [['body', 'Threads and a spore stalk'], ['sp', 'Spores']] };
+};
+M.oomycete = o => {
+  const r = rng(11), P = [], hy = '#DAD4BE';
+  ground(P, r, hy);
+  const lemon = (p, d) => { P.push(T(add(p, mul(d, 0.1)), add(p, mul(d, 0.5)), 0.32, '#E9E4D2')); P.push(S(add(p, mul(d, 0.88)), 0.09, '#D2CAB0')); };
+  if (o.kind === 'whiterust') {
+    for (let i = 0; i < 5; i++) { const x = (i - 2) * 0.6; P.push(T([x, 1.9, 0], [x, 1.2, 0], 0.16, hy)); for (let k = 0; k < 5; k++) P.push(S([x, 0.95 - k * 0.48, 0], 0.22, '#F6F4EE')); }
+    return { prims: P, parts: [['body', 'Club-shaped stalks'], ['sp', 'Chains of round white spores']] };
+  }
+  if (o.kind === 'downy') {
+    const tree = (p, d, l, depth) => { const q = add(p, mul(d, l)); P.push(T(p, q, 0.08 - depth * 0.012, hy)); if (depth >= 3) { lemon(q, d); return; } const [, U, W] = basis(d); const a = depth * 1.3; [1, -1].forEach(s => tree(q, nrm(add(d, mul(add(mul(U, Math.cos(a)), mul(W, Math.sin(a))), s * 0.9))), l * 0.62, depth + 1)); };
+    tree([0, 1.9, 0], [0, -1, 0], 1.5, 0);
+    return { prims: P, parts: [['body', 'Tree-like stalk that branches in pairs'], ['sp', 'Lemon-shaped sporangia at the tips']] };
+  }
+  lemon([0.4, 1.6, 0], nrm([0.3, -1, 0.1])); lemon([-1.2, 1.5, 0.4], nrm([-0.4, -1, 0]));
+  P.push(T([0.4, 1.9, 0], [0.4, 1.6, 0], 0.07, hy));
+  for (let i = 0; i < 5; i++) { const c = [(r() - 0.5) * 4, -0.6 - r() * 1.4, (r() - 0.5) * 2], d = rdir(r); P.push(S(c, 0.16, '#E9E4D2')); P.push(...flagellum(c, d, 1.1, 0.07, 0.4, 0.025, '#F4F0E4')); P.push(...flagellum(c, mul(d, -1), 0.8, 0.06, 0.35, 0.025, '#F4F0E4')); }
+  return { prims: P, parts: [['body', 'Threads with no cross-walls'], ['sp', 'Lemon-shaped sporangia'], ['zoo', 'Swimming zoospores, each with two flagella']] };
+};
+M.amf = () => {
+  const r = rng(13), P = [], hy = '#E2D6A8';
+  P.push(S([0, -0.3, 0], 1.25, '#C9A14A')); P.push(T([0, 0.95, 0], [0, 1.6, 0], 0.18, hy));
+  const grow = (p, d, n) => { const pts = [p]; let q = p, dd = d; for (let i = 0; i < n; i++) { dd = nrm(add(dd, mul(rdir(r), 0.3))); q = add(q, mul(dd, 0.42)); pts.push(q); } P.push(...path(pts, 0.07, hy)); return q; };
+  for (let k = 0; k < 4; k++) { const q = grow([0, 1.6, 0], nrm([Math.cos(k * 1.6), 0.15, Math.sin(k * 1.6)]), 8); if (k % 2) P.push(T(q, add(q, [0.25, 0, 0.1]), 0.2, '#E8DCA6')); }
+  return { prims: P, parts: [['body', 'One large spore, visible to the naked eye as a speck'], ['hy', 'Threads that reach into the soil']] };
+};
+M.nematode = () => {
+  const P = [], pts = [];
+  for (let i = 0; i <= 60; i++) { const t = i / 60; pts.push([(t - 0.5) * 7, Math.sin(t * 7) * 0.5, Math.cos(t * 5) * 0.4]); }
+  P.push(...path(pts, t => 0.05 + 0.2 * Math.pow(Math.sin(Math.PI * Math.min(0.98, Math.max(0.03, t))), 0.45), '#D9CCA8'));
+  P.push(T(pts[0], add(pts[0], [-0.3, 0, 0]), 0.025, '#5A4A30'));
+  return { prims: P, parts: [['body', 'A long worm, tapering at both ends'], ['st', 'Needle-like stylet at the head, for piercing roots']] };
+};
+M.blobs = () => {
+  const r = rng(17), P = [];
+  for (let i = 0; i < 9; i++) P.push(S([(r() - 0.5) * 4, (r() - 0.5) * 3, (r() - 0.5) * 2.4], 0.3 + r() * 0.5, '#C98FA0'));
+  return { prims: P, parts: [['body', 'Soft, round to shapeless cells with no wall']] };
+};
+/* viruses */
+M.helixRod = o => {
+  const P = [], L = o.L || 6, R0 = o.R || 0.42, per = 12, turns = Math.round(L / 0.2);
+  const axis = t => o.bend ? [(t - 0.5) * L, Math.sin(t * 3.2) * L * 0.12, Math.cos(t * 2.4) * L * 0.1] : [(t - 0.5) * L, 0, 0];
+  for (let i = 0; i < turns * per; i++) {
+    const t = i / (turns * per), p = axis(t), q = axis(Math.min(1, t + 0.01)), [D, U, W] = basis(sub(q, p)), a = i / per * TAU;
+    P.push(S(add(p, add(mul(U, Math.cos(a) * R0), mul(W, Math.sin(a) * R0))), o.sr || 0.16, i % per ? '#8FA7C9' : '#7690B8'));
+  }
+  return { prims: P, parts: [['body', 'Protein units wound in a spiral around the RNA']], fixed: true };
+};
+M.ico = o => {
+  const P = [], pts = geodesic(o.sub || 2), centres = o.twin ? [[-0.8, 0, 0], [0.8, 0, 0]] : [[0, 0, 0]];
+  centres.forEach((c, j) => pts.forEach((d, i) => { if (o.twin && (j ? d[0] < -0.3 : d[0] > 0.3)) return; P.push(S(add(c, d), o.sr || 0.15, i < 12 ? '#5E78A8' : '#9FB4D4')); }));
+  return { prims: P, parts: [['body', o.twin ? 'Two round shells joined as a pair' : 'A round shell of protein units, with 20 flat faces']], fixed: true };
+};
+M.bacilli = () => {
+  const P = [], R0 = 1;
+  for (let k = 0; k <= 6; k++) for (let i = 0; i < 12; i++) { const a = i / 12 * TAU + k * 0.26; P.push(S([(k - 3) * 0.42, Math.cos(a) * R0, Math.sin(a) * R0], 0.24, '#9FB4D4')); }
+  geodesic(1).forEach(d => { if (d[0] > 0.2) P.push(S([1.26 + d[0] * R0 * 0.9, d[1] * R0, d[2] * R0], 0.24, '#8FA7C9')); if (d[0] < -0.2) P.push(S([-1.26 + d[0] * R0 * 0.9, d[1] * R0, d[2] * R0], 0.24, '#8FA7C9')); });
+  return { prims: P, parts: [['body', 'A short rod with rounded ends (bacilliform)']], fixed: true };
+};
+M.tospo = () => {
+  const P = [S([0, 0, 0], 1.05, '#B9A9C9', { glass: true })];
+  geodesic(1).forEach(d => { P.push(T(mul(d, 1.05), mul(d, 1.35), 0.05, '#8C7AA6')); P.push(S(mul(d, 1.4), 0.1, '#8C7AA6')); });
+  return { prims: P, parts: [['body', 'Round particle wrapped in a membrane'], ['sp', 'Spikes of protein that let thrips pick it up']], fixed: true };
+};
+M.viroid = () => {
+  const P = [];
+  for (let i = 0; i <= 50; i++) { const t = i / 50, x = (t - 0.5) * 6, a = t * TAU * 4, A = [x, Math.cos(a) * 0.3, Math.sin(a) * 0.3], B = [x, -Math.cos(a) * 0.3, -Math.sin(a) * 0.3]; P.push(S(A, 0.12, '#D2577F'), S(B, 0.12, '#E07FA0')); if (i % 2 === 0) P.push(T(A, B, 0.04, '#F1C6D4')); }
+  return { prims: P, parts: [['body', 'A short ring of RNA folded into a rod: no protein coat at all']], fixed: true };
+};
+
+/* ---------- choosing a model ---------- */
+const AMF_RE = /^(Glomus|Gigaspora|Scutellospora|Acaulospora|Rhizophagus|Funneliformis)\b/;
+function modelFor(m, info) {
+  const k = m.views.map(v => v.k).find(Boolean) || '', g = m.group, n = m.name, look = m.look || '';
+  const VIR = { rod: () => M.helixRod({ L: 6 }), flex: () => M.helixRod({ L: 9, R: 0.3, sr: 0.13, bend: true }), potex: () => M.helixRod({ L: 6, R: 0.3, sr: 0.13, bend: true }), closter: () => M.helixRod({ L: 12, R: 0.3, sr: 0.13, bend: true }), tenui: () => M.helixRod({ L: 6, R: 0.2, sr: 0.1, bend: true }), iso: () => M.ico({}), nano: () => M.ico({}), polero: () => M.ico({}), reo: () => M.ico({ sub: 3, sr: 0.08 }), gemini: () => M.ico({ twin: true, sr: 0.15 }), bacilli: () => M.bacilli(), tospo: () => M.tospo(), viroid: () => M.viroid(), phytoplasma: () => M.blobs(), liber: () => M.rods({ gram: 'neg', L: 2.6, W: 0.5, seed: 5 }) };
+  if (VIR[k] && (g === 'virus' || g === 'viroid' || g === 'phytoplasma' || k === 'liber')) return VIR[k]();
+  if (g === 'virus' || g === 'viroid') return g === 'viroid' ? M.viroid() : M.ico({});
+  if (g === 'phytoplasma') return M.blobs();
+  if (g === 'animal') return M.nematode();
+  if (g === 'bacterium' || g === 'mix') {
+    if (/^(Anabaena|Cyanobacteria|Nostoc|Trichormus)/.test(n)) return M.filament();
+    const f = info.field || '', units = (f.match(/class="u /g) || []).length || 1, fla = (f.match(/class="fla"/g) || []).length / units;
+    const flag = !fla ? null : fla > 2.5 ? 'peri' : fla > 1.5 ? 'tuft' : 'polar';
+    return M.rods({ gram: info.gram, flag, coccus: /\bcocc|round cells|spheres|beads/i.test(look) && !/rod/i.test(look), seed: n.length });
+  }
+  if (g === 'actino') return M.actino({ single: /^Micromonospora/.test(n), seed: n.length });
+  if (g === 'yeast') return M.yeast({});
+  if (g === 'oomycete') return M.oomycete({ kind: k === 'downy' ? 'downy' : k === 'whiterust' ? 'whiterust' : 'sporangia' });
+  if (g === 'fungus') {
+    if (AMF_RE.test(n)) return M.amf();
+    if (/^(Trichoderma|Gliocladium)/.test(n)) return M.mould({ kind: 'tricho' });
+    if (/^Aspergillus/.test(n)) return M.mould({ kind: 'asper', spore: /niger|awamori/.test(n) ? '#3A3430' : /flavus/.test(n) ? '#B9B23C' : '#6E8B5A' });
+    if (/^Penicillium/.test(n)) return M.mould({ kind: 'penic', spore: '#5D8F8A' });
+    if (/^Metarhizium/.test(n)) return M.mould({ kind: 'columns', spore: '#6E8B3D' });
+    if (/^Fusarium/.test(n) || k === 'fusarium') return M.mould({ kind: 'fusarium', spore: '#EADBD0' });
+    if (k === 'rust') return M.mould({ kind: 'rust' });
+    if (/smut|bunt/i.test(look) || /^(Ustilago|Sporisorium|Tilletia|Urocystis|Entyloma|Thecaphora)/.test(n)) return M.mould({ kind: 'smut' });
+    if (k === 'dema' || k === 'cerco' || k === 'pycnid' || k === 'powdery') return M.mould({ kind: k });
+    if (k === 'colleto' || /^Colletotrichum/.test(n)) return M.mould({ kind: 'colleto' });
+    if (/^(Beauveria|Lecanicillium|Isaria|Pochonia|Purpureocillium|Clonostachys|Hirsutella)/.test(n)) return M.mould({ kind: 'generic', spore: /^Purpureocillium/.test(n) ? '#B48AB4' : /^Isaria/.test(n) ? '#E3B9C4' : '#F2EEE2' });
+    return M.mould({ kind: 'generic', spore: '#E6DFC8' });
+  }
+  return null;
+}
+
+/* ---------- renderer ---------- */
+function mount(host, model, opt) {
+  const reduce = global.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+  host.innerHTML = `<canvas class="m3d" tabindex="0" role="img" aria-label="${(opt.aria || '3D model').replace(/"/g, '&quot;')}. Drag or use the arrow keys to turn it."></canvas>`;
+  const cv = host.firstChild, ctx = cv.getContext('2d');
+  // fit the model into the field
+  let maxr = 0; model.prims.forEach(q => { if (q.t === 's') maxr = Math.max(maxr, len(q.p) + q.r); else if (q.t === 'p') q.pts.forEach((p, i) => { maxr = Math.max(maxr, len(p) + q.rs[i]); }); else maxr = Math.max(maxr, len(q.a) + q.r, len(q.b) + q.r); });
+  let yaw = opt.yaw == null ? 0.6 : opt.yaw, pitch = opt.pitch == null ? -0.35 : opt.pitch, zoom = opt.zoom || 1, raf = 0, dragging = false, last = null, alive = true, idle = 0;
+  const W = 340, H = 284, CX = 170, CY = 140, RF = 124;
+  function size() { const dpr = Math.min(2, global.devicePixelRatio || 1), w = cv.clientWidth || W; cv.width = Math.round(w * dpr); cv.height = Math.round(w * H / W * dpr); }
+  function draw() {
+    const k = cv.width / W; ctx.setTransform(k, 0, 0, k, 0, 0);
+    ctx.clearRect(0, 0, W, H);
+    ctx.fillStyle = '#1E1A16'; ctx.beginPath(); ctx.roundRect ? ctx.roundRect(0, 0, W, H, 10) : ctx.rect(0, 0, W, H); ctx.fill();
+    ctx.fillStyle = '#3A332B'; ctx.beginPath(); ctx.arc(CX, CY, RF + 6, 0, TAU); ctx.fill();
+    const bg = ctx.createRadialGradient(CX - 30, CY - 40, 10, CX, CY, RF); bg.addColorStop(0, '#34404B'); bg.addColorStop(1, '#151B21');
+    ctx.save(); ctx.beginPath(); ctx.arc(CX, CY, RF, 0, TAU); ctx.clip(); ctx.fillStyle = bg; ctx.fillRect(0, 0, W, H);
+    const sc = RF * 0.86 / maxr * zoom, cy = Math.cos(yaw), sy = Math.sin(yaw), cp = Math.cos(pitch), sp = Math.sin(pitch);
+    const tf = p => { const x = p[0] * cy + p[2] * sy, z0 = -p[0] * sy + p[2] * cy, y = p[1] * cp - z0 * sp, z = p[1] * sp + z0 * cp, f = 6 / (6 - z / maxr); return [CX + x * sc * f, CY + y * sc * f, z / maxr, f]; };
+    const items = model.prims.map(q => { if (q.t === 's') { const P = tf(q.p); return { q, P, z: P[2] }; } if (q.t === 'p') { const Ps = q.pts.map(tf); return { q, Ps, z: Ps.reduce((a, p) => a + p[2], 0) / Ps.length }; } const A = tf(q.a), B = tf(q.b); return { q, A, B, z: (A[2] + B[2]) / 2 }; });
+    items.sort((a, b) => a.z - b.z);
+    items.forEach(it => {
+      const q = it.q, fog = Math.max(0, Math.min(0.45, (0.4 - it.z) * 0.32)), base = mixc(q.c, BG, fog);
+      if (q.t === 's') {
+        const [x, y, , f] = it.P, r = Math.max(0.6, q.r * sc * f);
+        const g = ctx.createRadialGradient(x - r * 0.38, y - r * 0.42, r * 0.08, x, y, r);
+        g.addColorStop(0, css(mixc(base, WHITE, 0.55), q.glass ? 0.75 : 1)); g.addColorStop(0.55, css(base, q.glass ? 0.7 : 1)); g.addColorStop(1, css(mixc(base, BLACK, 0.45), q.glass ? 0.75 : 1));
+        ctx.fillStyle = g; ctx.beginPath(); ctx.arc(x, y, r, 0, TAU); ctx.fill();
+      } else if (q.t === 'p') {
+        // a whole thread in three passes, so its joints do not show
+        ctx.lineCap = 'round'; ctx.lineJoin = 'round';
+        const Ps = it.Ps, ws = q.rs.map((r, i) => Math.max(0.8, r * 2 * sc * Ps[i][3])), thin = Math.max(...ws) < 2.4, even = q.rs.every(r => r === q.rs[0]);
+        const pass = (col, kw, ox, oy) => {
+          ctx.strokeStyle = col;
+          if (even) { ctx.lineWidth = ws[0] * kw; ctx.beginPath(); Ps.forEach((p, i) => { const x = p[0] + ws[0] * ox, y = p[1] + ws[0] * oy; i ? ctx.lineTo(x, y) : ctx.moveTo(x, y); }); ctx.stroke(); }
+          else for (let i = 1; i < Ps.length; i++) { const w = (ws[i - 1] + ws[i]) / 2; ctx.lineWidth = w * kw; ctx.beginPath(); ctx.moveTo(Ps[i - 1][0] + w * ox, Ps[i - 1][1] + w * oy); ctx.lineTo(Ps[i][0] + w * ox, Ps[i][1] + w * oy); ctx.stroke(); }
+        };
+        if (thin) { pass(css(base), 1, 0, 0); return; }
+        pass(css(mixc(base, BLACK, 0.45)), 1, 0, 0); pass(css(base), 0.74, -0.07, -0.09); pass(css(mixc(base, WHITE, 0.45)), 0.26, -0.2, -0.22);
+      } else {
+        const [x1, y1, , f1] = it.A, [x2, y2, , f2] = it.B, w = Math.max(0.8, q.r * 2 * sc * (f1 + f2) / 2);
+        ctx.lineCap = 'round';
+        if (w < 2.4) { ctx.strokeStyle = css(base); ctx.lineWidth = w; ctx.beginPath(); ctx.moveTo(x1, y1); ctx.lineTo(x2, y2); ctx.stroke(); return; }
+        ctx.strokeStyle = css(mixc(base, BLACK, 0.45)); ctx.lineWidth = w; ctx.beginPath(); ctx.moveTo(x1, y1); ctx.lineTo(x2, y2); ctx.stroke();
+        ctx.strokeStyle = css(base); ctx.lineWidth = w * 0.74; ctx.beginPath(); ctx.moveTo(x1 - w * 0.07, y1 - w * 0.09); ctx.lineTo(x2 - w * 0.07, y2 - w * 0.09); ctx.stroke();
+        ctx.strokeStyle = css(mixc(base, WHITE, 0.45)); ctx.lineWidth = w * 0.26; ctx.beginPath(); ctx.moveTo(x1 - w * 0.2, y1 - w * 0.22); ctx.lineTo(x2 - w * 0.2, y2 - w * 0.22); ctx.stroke();
+      }
+    });
+    const vg = ctx.createRadialGradient(CX, CY, RF * 0.78, CX, CY, RF); vg.addColorStop(0, 'rgba(0,0,0,0)'); vg.addColorStop(1, 'rgba(0,0,0,.38)'); ctx.fillStyle = vg; ctx.fillRect(0, 0, W, H);
+    ctx.restore();
+    const pill = (t, y, font) => { ctx.font = font; const tw = ctx.measureText(t).width + 18; ctx.fillStyle = 'rgba(30,26,22,.82)'; ctx.beginPath(); ctx.roundRect ? ctx.roundRect(CX - tw / 2, y - 12, tw, 17, 8.5) : ctx.rect(CX - tw / 2, y - 12, tw, 17); ctx.fill(); ctx.fillStyle = '#F3ECE1'; ctx.textAlign = 'center'; ctx.fillText(t, CX, y + 1); };
+    pill(opt.title || '3D model', 18, '700 9.5px ui-monospace, Menlo, monospace');
+    pill(reduce ? 'Drag to turn' : 'Drag to turn · it turns by itself', 262, '600 9.5px system-ui, sans-serif');
+  }
+  function frame() {
+    if (!alive || !cv.isConnected) { alive = false; return; }
+    if (!dragging && !reduce && Date.now() > idle) yaw += 0.006;
+    draw(); raf = requestAnimationFrame(frame);
+  }
+  const pt = e => [e.clientX, e.clientY];
+  cv.addEventListener('pointerdown', e => { dragging = true; last = pt(e); cv.setPointerCapture(e.pointerId); });
+  cv.addEventListener('pointermove', e => { if (!dragging) return; const p = pt(e); yaw += (p[0] - last[0]) * 0.012; pitch = Math.max(-1.5, Math.min(1.5, pitch + (p[1] - last[1]) * 0.012)); last = p; if (reduce) draw(); });
+  const up = () => { dragging = false; idle = Date.now() + 2500; };
+  cv.addEventListener('pointerup', up); cv.addEventListener('pointercancel', up);
+  cv.addEventListener('keydown', e => { const d = { ArrowLeft: [-0.15, 0], ArrowRight: [0.15, 0], ArrowUp: [0, -0.15], ArrowDown: [0, 0.15] }[e.key]; if (!d) return; e.preventDefault(); e.stopPropagation(); yaw += d[0]; pitch = Math.max(-1.5, Math.min(1.5, pitch + d[1])); idle = Date.now() + 2500; if (reduce) draw(); });
+  cv.style.touchAction = 'none';
+  size(); draw();
+  if (!reduce) raf = requestAnimationFrame(frame);
+  const ro = global.ResizeObserver ? new ResizeObserver(() => { size(); draw(); }) : null; if (ro) ro.observe(cv);
+  return {
+    el: cv,
+    setZoom(z) { zoom = z; draw(); },
+    view() { return { yaw, pitch }; },
+    stop() { alive = false; cancelAnimationFrame(raf); if (ro) ro.disconnect(); }
+  };
+}
+
+global.MS3D = { modelFor, mount, models: M };
+})(window);

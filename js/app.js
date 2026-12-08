@@ -183,8 +183,31 @@ function pick(m, keepView) {
   renderStage(); markTray(); writeHash();
 }
 function markTray() { document.querySelectorAll('#trayList button').forEach(b => b.toggleAttribute('aria-current', b.dataset.slug === state.m.slug)); const cur = $('#trayList button[aria-current]'); if (cur) cur.setAttribute('aria-current', 'true'); }
-function curView() { return state.m.views.find(v => v.id === state.view) || state.m.views[0]; }
+function curView() { return state.view === '3d' && model3(state.m) ? { id: '3d', label: '3D model' } : state.m.views.find(v => v.id === state.view) || state.m.views[0]; }
+/* ---------- 3D models ---------- */
+const M3 = new Map();
+let inst3d = null;
+function model3(m) {
+  if (!window.MS3D) return null;
+  if (!M3.has(m.id)) { const d = drawing(m, m.views[0]); M3.set(m.id, MS3D.modelFor(m, { field: d.field, gram: d.gram })); }
+  return M3.get(m.id);
+}
+function render3D() {
+  const m = state.m, mod = model3(m);
+  if (inst3d && inst3d.m === m && inst3d.el.isConnected) { inst3d.setZoom(state.zoom); }
+  else {
+    if (inst3d) inst3d.stop();
+    inst3d = MS3D.mount($('#eyepiece'), mod, { title: '3D model · ' + m.size.split(';')[0], zoom: state.zoom, aria: `A 3D model of ${m.name}` });
+    inst3d.m = m;
+  }
+  $('#zoomOut').textContent = '×' + state.zoom.toFixed(1); $('#zoom').value = state.zoom;
+  $('#labels').parentElement.hidden = true; $('#stains').parentElement.hidden = true; $('#modeNote').hidden = true; $('#stillWrap').hidden = true; $('#tempWrap').hidden = true;
+  $('#cap').innerHTML = `A 3D model of ${m.sci ? `<i>${esc(m.name)}</i>` : esc(m.name)}. ${mod.parts.map(p => esc(p[1])).join('. ')}.${mod.colour ? ' ' + esc(mod.colour) : ''} Drag it, or use the arrow keys, to turn it. Shapes are simplified and parts are not to scale.`;
+}
 function renderEyepiece() {
+  if (curView().id === '3d') return render3D();
+  if (inst3d) { inst3d.stop(); inst3d = null; }
+  $('#labels').parentElement.hidden = false;
   const m = state.m, v = curView(), d = drawing(m, v);
   if (!state.mode || !d.modes.includes(state.mode)) state.mode = d.modes[0];
   $('#eyepiece').innerHTML = eyepiece(m, v, state.mode, state.zoom, { cls: (state.labels ? '' : 'nolabels') + (state.still ? ' still' : '') });
@@ -238,8 +261,8 @@ function renderStage() {
   $('#name').style.fontStyle = 'normal';
   $('#renamed').hidden = !m.renamed; $('#renamed').innerHTML = m.renamed ? sciText(m.renamed) : '';
   $('#look').textContent = m.look;
-  $('#views').innerHTML = m.views.map(x => `<button type="button" data-view="${x.id}" aria-pressed="${x.id === v.id}">${esc(x.label)}</button>`).join('');
-  $('#views').parentElement.hidden = m.views.length < 2;
+  $('#views').innerHTML = m.views.map(x => `<button type="button" data-view="${x.id}" aria-pressed="${x.id === v.id}">${esc(x.label)}</button>`).join('') + (model3(m) ? `<button type="button" data-view="3d" aria-pressed="${v.id === '3d'}">3D model</button>` : '');
+  $('#views').parentElement.hidden = m.views.length < 2 && !model3(m);
   renderEyepiece();
   // facts
   const d0 = drawing(m, m.views[0]);
@@ -504,7 +527,7 @@ function initMix() {
 
 /* ---------- Routing ---------- */
 function writeHash() {
-  const h = `#/m/${state.m.slug}` + (state.view !== state.m.views[0].id || (state.mode && state.mode !== drawing(state.m, curView()).modes[0]) ? `/${state.view}` + (state.mode ? `/${state.mode}` : '') : '');
+  const h = `#/m/${state.m.slug}` + (state.view === '3d' ? '/3d' : state.view !== state.m.views[0].id || (state.mode && state.mode !== drawing(state.m, curView()).modes[0]) ? `/${state.view}` + (state.mode ? `/${state.mode}` : '') : '');
   if (location.hash !== h) history.replaceState(null, '', h);
 }
 function route() {
@@ -517,7 +540,7 @@ function route() {
   if (t === 'scope') {
     const m = BY_SLUG[sl] || state.m;
     if (m !== state.m || !state.view || (vw && vw !== state.view)) {
-      state.m = m; state.view = (vw && m.views.find(v => v.id === vw)) ? vw : m.views[0].id; state.mode = md || null; state.zoom = 1; state.temp = null;
+      state.m = m; state.view = (vw && (m.views.find(v => v.id === vw) || vw === '3d' && model3(m))) ? vw : m.views[0].id; state.mode = md || null; state.zoom = 1; state.temp = null;
       renderStage(); markTray();
       const cur = $('#trayList button[aria-current]'); if (cur && sl) cur.scrollIntoView({ block: 'nearest' });
     }

@@ -5,22 +5,24 @@
 'use strict';
 const V = MSArt.V;
 const v = (id, label, draw, cap) => ({ id, label, draw, cap });
+/* tag a view with the kind of organism it shows (used by the 3D models) */
+const K = (f, k) => (...a) => Object.assign(f(...a), { k: typeof k === 'function' ? k(...a) : k });
 
 /* ---- shorthand for each kind of drawing ---- */
-const SP = (o, cap) => v('cells', 'Sporangia', V.fwSporangia(o), cap);
-const DM = (o, cap) => v('cells', 'Spore stalks', V.fwDowny(o), cap || 'Downy mildews are water moulds. Tree-like stalks grow out through the leaf pores, usually on the underside, and carry spores (sporangia) that blow or splash to new leaves.');
-const WR = (o, cap) => v('cells', 'Under the blister', V.fwWhiteRust(o), cap || 'White rusts are water moulds, not true rusts. Under the leaf skin, short club-shaped stalks push out chains of round white spores until the skin splits into a white, chalky blister.');
-const PM = (o, cap) => v('cells', 'On the leaf', V.fwPowdery(o), cap || 'Powdery mildews grow on the leaf surface. Upright stalks carry the spores that make the white powder.');
-const RU = (o, cap) => v('cells', 'Pustule', V.fwRust(o), cap || 'Rust fungi form pustules that burst through the leaf skin and release masses of orange-brown spores, each covered in fine spines.');
-const CE = (o, cap) => v('cells', 'Spores', V.fwCerco(o), cap || 'A Cercospora-type fungus: tufts of spore stalks grow out of the leaf pores in the centre of each spot and carry long spores with many cross-walls.');
-const DE = (t, cap, o) => v('cells', 'Spores', V.fwDema(Object.assign({ t }, o || {})), cap);
-const PY = (t, cap, o) => v('cells', 'Spore bodies', V.fwPycnid(Object.assign({ t }, o || {})), cap);
-const CO = (o, cap) => v('cells', 'Spore bed', V.fwColleto(o), cap || 'Anthracnose fungi (Colletotrichum) form spore beds (acervuli) under the skin that burst open and ooze sticky pink-orange masses of spores, often between dark bristles. Rain splash spreads the spores.');
-const FU = (o, cap) => v('cells', 'Spores', V.fwFus(o), cap);
+const SP = K((o, cap) => v('cells', 'Sporangia', V.fwSporangia(o), cap), 'sporangia');
+const DM = K((o, cap) => v('cells', 'Spore stalks', V.fwDowny(o), cap || 'Downy mildews are water moulds. Tree-like stalks grow out through the leaf pores, usually on the underside, and carry spores (sporangia) that blow or splash to new leaves.'), 'downy');
+const WR = K((o, cap) => v('cells', 'Under the blister', V.fwWhiteRust(o), cap || 'White rusts are water moulds, not true rusts. Under the leaf skin, short club-shaped stalks push out chains of round white spores until the skin splits into a white, chalky blister.'), 'whiterust');
+const PM = K((o, cap) => v('cells', 'On the leaf', V.fwPowdery(o), cap || 'Powdery mildews grow on the leaf surface. Upright stalks carry the spores that make the white powder.'), 'powdery');
+const RU = K((o, cap) => v('cells', 'Pustule', V.fwRust(o), cap || 'Rust fungi form pustules that burst through the leaf skin and release masses of orange-brown spores, each covered in fine spines.'), 'rust');
+const CE = K((o, cap) => v('cells', 'Spores', V.fwCerco(o), cap || 'A Cercospora-type fungus: tufts of spore stalks grow out of the leaf pores in the centre of each spot and carry long spores with many cross-walls.'), 'cerco');
+const DE = K((t, cap, o) => v('cells', 'Spores', V.fwDema(Object.assign({ t }, o || {})), cap), 'dema');
+const PY = K((t, cap, o) => v('cells', 'Spore bodies', V.fwPycnid(Object.assign({ t }, o || {})), cap), 'pycnid');
+const CO = K((o, cap) => v('cells', 'Spore bed', V.fwColleto(o), cap || 'Anthracnose fungi (Colletotrichum) form spore beds (acervuli) under the skin that burst open and ooze sticky pink-orange masses of spores, often between dark bristles. Rain splash spreads the spores.'), 'colleto');
+const FU = K((o, cap) => v('cells', 'Spores', V.fwFus(o), cap), 'fusarium');
 const FI = (t, cap, label) => v('field', label || 'On the plant', V.fwField({ t }), cap);
-const NE = (o, cap) => v('cells', 'Nematode', V.fwNema(o), cap);
-const EM = (o, cap) => v('em', 'Particles', V.fwEM(o), cap);
-const bac = (o, labels, cap) => v('cells', 'Cells', V.bacteria(Object.assign({ L: [1.2, 2.6], W: 0.6, arr: r => r() < 0.25 ? 'pairs' : 'single', flag: 'polar', motile: true, gram: 'neg', n: 18 }, o), labels || [['cell', 'Rod-shaped cell'], ['pair', 'Pair just after dividing']]), cap);
+const NE = K((o, cap) => v('cells', 'Nematode', V.fwNema(o), cap), 'nema');
+const EM = K((o, cap) => v('em', 'Particles', V.fwEM(o), cap), o => o.t);
+const bac = K((o, labels, cap) => v('cells', 'Cells', V.bacteria(Object.assign({ L: [1.2, 2.6], W: 0.6, arr: r => r() < 0.25 ? 'pairs' : 'single', flag: 'polar', motile: true, gram: 'neg', n: 18 }, o), labels || [['cell', 'Rod-shaped cell'], ['pair', 'Pair just after dividing']]), cap), 'rod');
 const plate = (o, cap, label) => v('plate', label || 'On a plate', V.plate(Object.assign({ n: 6, r: [10, 16] }, o)), cap);
 const XAN = seed => [bac({ seed, flag: 'polar' }, null, 'Xanthomonas is a short Gram-negative rod that swims with one flagellum at one end. It enters through leaf pores, wounds and water pores at the leaf edge.'),
   plate({ fill: '#F2CF3A', edge: '#C9A21A', kind: 'slimy', seed, labels: [['', 'Yellow, slimy colony']] }, 'On a plate Xanthomonas colonies are yellow and slimy (mucoid). The yellow is xanthomonadin, a pigment unique to this genus.')];
