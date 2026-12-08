@@ -1,7 +1,7 @@
 /* MicrobeScope app: slide tray, microscope stage, size ruler, quiz. */
 (function () {
 'use strict';
-const { CX, CY, R } = MSArt;
+const { CX, CY, R, V } = MSArt, f1 = MSArt.H.f1;
 const SPEC = window.MS_SPECIMENS, AMIS = window.AMIS, MODES = window.MS_MODES, NOTES = window.MS_MODE_NOTES;
 const $ = (s, el) => (el || document).querySelector(s);
 const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
@@ -179,7 +179,7 @@ function pick(m, keepView) {
   state.m = m;
   const vOk = keepView && m.views.find(v => v.id === state.view);
   state.view = vOk ? state.view : m.views[0].id;
-  state.mode = null; state.zoom = 1;
+  state.mode = null; state.zoom = 1; state.temp = null;
   renderStage(); markTray(); writeHash();
 }
 function markTray() { document.querySelectorAll('#trayList button').forEach(b => b.toggleAttribute('aria-current', b.dataset.slug === state.m.slug)); const cur = $('#trayList button[aria-current]'); if (cur) cur.setAttribute('aria-current', 'true'); }
@@ -197,9 +197,39 @@ function renderEyepiece() {
   const note = NOTES[state.mode];
   $('#modeNote').hidden = !note || d.modes.length < 2;
   $('#modeNote').textContent = note || '';
-  const moving = /class="u (mv|gl)/.test(d.field);
-  $('#stillWrap').hidden = !(moving && (state.mode === 'live' || state.mode === 'natural'));
+  const moving = /class="u (mv|gl)/.test(d.field) && (state.mode === 'live' || state.mode === 'natural');
+  $('#stillWrap').hidden = !moving;
+  renderTemp(moving, d);
   $('#cap').innerHTML = sciText(v.cap || '') + (d.note ? ` <span class="small-note">${esc(d.note)}</span>` : '');
+}
+/* Temperature: swimming speed follows the AMIS growth range (min, best, max). */
+function tempState(t, T) {
+  if (t < T.min) return { sp: 0, k: 'cold' };
+  if (t > T.max) return { sp: 0, k: 'hot' };
+  const f = t <= T.opt ? (t - T.min) / Math.max(1, T.opt - T.min) : (T.max - t) / Math.max(1, T.max - T.opt);
+  return { sp: 0.15 + 0.85 * f, k: Math.abs(t - T.opt) <= 2 ? 'best' : t < T.opt ? 'cool' : 'warm' };
+}
+function renderTemp(moving, d) {
+  const T = state.m.amis.temp, wrap = $('#tempWrap');
+  wrap.hidden = !(moving && T);
+  const svg = $('#eyepiece svg');
+  if (wrap.hidden) return;
+  if (state.temp == null) state.temp = T.opt;
+  const t = state.temp, st = tempState(t, T);
+  $('#temp').value = t; $('#tempOut').textContent = t + ' °C';
+  wrap.style.setProperty('--t-col', st.k === 'cold' ? '#4A7FC1' : st.k === 'hot' ? '#C2452D' : st.k === 'best' ? '#3E8E55' : '#B5802A');
+  svg.style.setProperty('--sp', Math.max(st.sp, 0.05).toFixed(2));
+  svg.classList.toggle('frozen', st.sp === 0);
+  svg.classList.toggle('cold', st.k === 'cold'); svg.classList.toggle('hot', st.k === 'hot');
+  const sporer = state.m.views.some(v => drawing(state.m, v).modes.includes('spore'));
+  const rng = `It grows between ${T.min} and ${T.max} °C, best at ${T.opt} °C.`;
+  $('#tempNote').innerHTML = {
+    cold: `<b>Too cold.</b> Below ${T.min} °C the cells stop swimming and stop dividing. Most survive and start again when it warms up. ${rng}`,
+    hot: `<b>Too hot.</b> Above ${T.max} °C the cells stop. ${sporer ? 'Spore-formers like this one turn into heat-proof spores and wait.' : 'Most cells die if it stays this hot, so keep products and brews out of the sun.'} ${rng}`,
+    best: `<b>Best temperature.</b> Cells swim fastest and divide fastest here. ${rng}`,
+    cool: `<b>Cooler than best.</b> Cells slow down, and so does growth. ${rng}`,
+    warm: `<b>Warmer than best.</b> Cells slow down as heat starts to stress them. ${rng}`
+  }[st.k];
 }
 function renderStage() {
   const m = state.m, a = m.amis, v = curView();
@@ -230,6 +260,7 @@ function renderStage() {
   if (m.extraWarn) warns.push(`<div class="warnbox">${WARN_IC}<div><b>Handle with care:</b> ${sciText(m.extraWarn)}</div></div>`);
   if (warns.length) H += `<div class="sec">${warns.join('')}</div>`;
   if (!m.facts && !(m.fw && !a.taxonomy) && a.functions && a.functions.length) H += `<div class="sec"><h3>What it does on the farm</h3><div class="jobs">${[...new Set(a.functions.map(f => FN[f] || f))].map(f => `<span class="job">${esc(f)}</span>`).join('')}</div>${a.benefits && a.benefits.length ? `<ul style="margin-top:10px">${a.benefits.map(b => `<li>${sciText(b)}</li>`).join('')}</ul>` : ''}</div>`;
+  if (typeof m.id === 'number' && (a.avoid_with || a.pesticide_compat)) H += `<div class="sec"><h3>In the spray tank</h3><div class="facts">${a.avoid_with && a.avoid_with.length ? `<div class="fact"><b>Keep away from</b><span>${esc(cap1(a.avoid_with.join(', ')))}</span></div>` : ''}${a.pesticide_compat ? `<div class="fact"><b>With pesticides</b><span>${esc({ safe: 'Tolerates most', caution: 'Use with care: jar-test first', avoid: 'Sensitive: keep apart', 'avoid copper': 'Keep away from copper' }[a.pesticide_compat] || a.pesticide_compat)}</span></div>` : ''}</div><p style="margin-top:8px"><a href="#/mix/${m.slug}/-/none">Check a tank mix with it →</a></p></div>`;
   if (a.temp || a.ph) H += `<div class="sec"><h3>Where it grows best</h3><div class="facts">${a.temp ? `<div class="fact"><b>Temperature</b>${rangeBar(a.temp.min, a.temp.opt, a.temp.max, 0, 60, '°C')}</div>` : ''}${a.ph ? `<div class="fact"><b>Soil pH</b>${rangeBar(a.ph.min, a.ph.opt, a.ph.max, 3, 10, '')}</div>` : ''}</div></div>`;
   if (a.application && a.application.length) H += `<div class="sec"><h3>How it is applied</h3><p>${a.application.map(esc).join(' · ')}</p>${a.paddy_niche ? `<p class="small-note" style="margin-top:6px">In rice paddies: ${esc(a.paddy_niche)}</p>` : ''}</div>`;
   if (a.documentedCrops && a.documentedCrops.length) H += `<div class="sec"><h3>Crops with records</h3><p>${a.documentedCrops.map(esc).join(', ')}</p></div>`;
@@ -319,6 +350,158 @@ function answerQuiz(sl) {
   $('#quizNext').hidden = false; $('#quizNext').focus();
 }
 
+/* ---------- Tank mix ---------- */
+const SYN = window.AMIS_SYN || [];
+const AMF_RE = /^(Glomus|Gigaspora|Scutellospora|Acaulospora|Rhizophagus|Funneliformis)\b/;
+const ADDS = [
+  ['none', 'Nothing else (plain water)'],
+  ['chlorine', 'Chlorinated tap water', null],
+  ['copper', 'Copper fungicide (copper oxychloride, hydroxide)', /copper/i, /copper/i],
+  ['fungicide', 'Broad-spectrum fungicide (mancozeb, chlorothalonil, carbendazim)', /broad-spectrum fungicides/i, /synthetic fungicides/i],
+  ['metalaxyl', 'Metalaxyl (fungicide for water moulds)', /metalaxyl/i],
+  ['insecticide', 'Broad-spectrum insecticide', /insecticides/i],
+  ['nematicide', 'Nematicide', /nematicides/i],
+  ['antibiotic', 'Streptomycin (antibiotic spray)', /streptomycin/i],
+  ['herbicide', 'Herbicide', /herbicides/i],
+  ['urea', 'Urea or another strong nitrogen fertiliser', /urea|high-rate nitrogen|synthetic fertilisers/i, /nitrogen fertiliser|urea/i],
+  ['nitrif', 'Nitrification inhibitor', /nitrification/i]
+];
+const PESTS = ['copper', 'fungicide', 'metalaxyl', 'insecticide', 'nematicide', 'antibiotic', 'herbicide'];
+const MIXABLE = MICROBES.filter(m => typeof m.id === 'number').slice().sort((a, b) => a.name.localeCompare(b.name));
+const mix = { a: null, b: null, c: 'none' };
+function synHits(label, m) {
+  if (/all biological agents/i.test(label)) return true;
+  return label.replace(/\([^)]*\)/g, '').split('/').map(t => t.trim()).filter(Boolean).some(tok => {
+    if (tok === 'AMF') return AMF_RE.test(m.name);
+    if (/\bspp\.?$/.test(tok) || !tok.includes(' ')) return m.name.split(' ')[0] === tok.split(' ')[0];
+    return m.name === tok || m.name.startsWith(tok + ' ');
+  });
+}
+const isFungal = m => (m.group === 'fungus' || m.group === 'yeast' || m.group === 'oomycete') && !AMF_RE.test(m.name);
+const makesAntifungal = m => (m.group === 'bacterium' || m.group === 'actino') && m.amis.functions.includes('antifungal');
+const gramOf = m => drawing(m, m.views[0]).gram;
+/* What the additive does to one microbe: {lvl:'ok'|'care'|'bad', why, state} */
+function addEffect(m, key) {
+  const A = ADDS.find(x => x[0] === key), a = m.amis, nm = m.name;
+  if (key === 'none') return null;
+  if (key === 'chlorine') return { lvl: 'care', state: 'weak', why: `Chlorine in tap water kills microbes, including ${nm}. Use rain, well or borehole water, or let tap water stand uncovered overnight before mixing.` };
+  if ((a.avoid_with || []).some(x => A[2].test(x))) {
+    const s = A[3] && SYN.find(x => x.rating === 'avoid' && A[3].test(x.a) && synHits(x.b, m));
+    return { lvl: 'bad', state: 'dead', why: `AMIS lists ${A[1].split(' (')[0].toLowerCase()} among the things to keep away from ${nm}.` + (s ? ' ' + s.mechanism : '') };
+  }
+  const s = A[3] && SYN.find(x => x.rating === 'avoid' && A[3].test(x.a) && synHits(x.b, m));
+  if (s) return { lvl: 'bad', state: 'dead', why: s.mechanism };
+  if (PESTS.includes(key)) {
+    if (a.pesticide_compat === 'avoid' || a.pesticide_compat === 'avoid copper' && key === 'copper') return { lvl: 'care', state: 'weak', why: `AMIS rates ${nm} as sensitive to pesticides in general. Keep it out of pesticide tanks, or spray days apart.` };
+    if (a.pesticide_compat === 'caution') return { lvl: 'care', state: 'ok', why: `It is not on the AMIS list of things to avoid with ${nm}, but AMIS rates it "use with care" around pesticides. Do the jar test first.` };
+    return { lvl: 'ok', state: 'ok', why: `AMIS rates ${nm} as tolerant of most pesticides, and this one is not on its avoid list. Still mix just before spraying.` };
+  }
+  return { lvl: 'ok', state: 'ok', why: `Nothing in AMIS says ${nm} is harmed by this.` };
+}
+/* What the two microbes do to each other: {lvl, why, use, rel, prod} */
+function pairEffect(A, B) {
+  if (A === B) return { lvl: 'ok', why: 'These are the same microbe.', rel: 'meet' };
+  const s = SYN.find(x => (synHits(x.a, A) && synHits(x.b, B)) || (synHits(x.a, B) && synHits(x.b, A)));
+  if (s) {
+    const lvl = { strong: 'good', moderate: 'good', neutral: 'ok', avoid: 'bad' }[s.rating] || 'ok';
+    let rel = 'meet', prod = null;
+    if (s.rating === 'avoid') { rel = 'zone'; prod = makesAntifungal(A) || A.group === 'actino' ? 'a' : 'b'; }
+    return { lvl, rating: s.rating, why: s.mechanism, use: s.use, rel, prod, src: true };
+  }
+  const tri = m => m.name.startsWith('Trichoderma');
+  if (tri(A) !== tri(B) && (tri(A) ? isFungal(B) : isFungal(A))) return { lvl: 'care', rel: 'over', prod: tri(A) ? 'a' : 'b', why: `Trichoderma attacks other fungi, and on a dish it often grows over ${tri(A) ? B.name : A.name}. Apply them at different times or to different places (Trichoderma to the soil, the other to leaves).` };
+  if (makesAntifungal(A) && isFungal(B) || makesAntifungal(B) && isFungal(A)) {
+    const P = makesAntifungal(A) && isFungal(B) ? A : B, F = P === A ? B : A;
+    return { lvl: 'care', rel: 'zone', prod: P === A ? 'a' : 'b', why: `${P.name} makes antifungal compounds, and they can hold back ${F.name} too. AMIS has no record of this pair, so test them on one dish first, or apply them a few days apart.` };
+  }
+  if (A.group === 'actino' && makesAntifungal(A) && gramOf(B) === 'neg' || B.group === 'actino' && makesAntifungal(B) && gramOf(A) === 'neg') {
+    const P = A.group === 'actino' ? A : B;
+    return { lvl: 'care', rel: 'zone', prod: P === A ? 'a' : 'b', why: `${P.name} makes antibiotics, and Gram-negative bacteria like ${P === A ? B.name : A.name} are often sensitive to them. Test them on one dish first.` };
+  }
+  return { lvl: 'ok', rel: 'meet', why: 'AMIS has no record of a problem with this pair. They should mix, but the jar test will tell.' };
+}
+const PLATE_COL = [[/^Trichoderma/, '#4E9F62', 'fungus', '#B9D9A8'], [/^(Beauveria|Lecanicillium|Pochonia|Clonostachys|Piriformospora|Mortierella|Pythium|Hirsutella)/, '#F1EDDF', 'fungus', '#FFFFFF'], [/^Isaria/, '#E3B9C4', 'fungus'], [/^Metarhizium/, '#6E8B3D', 'fungus'], [/^Purpureocillium/, '#B48AB4', 'fungus'], [/^Aspergillus/, '#2E2B28', 'fungus', '#6A645A'], [/^Penicillium/, '#5D8F8A', 'fungus'], [/^Serratia/, '#C8443A', 'bact'], [/^(Rhodopseudomonas|Rhodobacter)/, '#B5473F', 'bact'], [/^(Cyanobacteria|Anabaena)/, '#3F7F4A', 'bact'], [/^Pseudomonas/, '#E8E4B4', 'bact'], [/^Chryseobacterium/, '#E8C04A', 'bact'], [/^Micromonospora/, '#D98A3A', 'bact'], [/^(Streptomyces|Nocardia|Frankia)/, '#CFCBC0', 'bact']];
+function plateLook(m) {
+  if (AMF_RE.test(m.name)) return { kind: 'fungus', fill: '#E6E1CF', state: 'nogrow', note: ': cannot grow on a dish' };
+  const hit = PLATE_COL.find(x => x[0].test(m.name));
+  if (hit) return { fill: hit[1], kind: hit[2], edge: hit[3], rings: /^Trichoderma/.test(m.name) ? '#2F7A45' : null, spot: /^Trichoderma/.test(m.name) ? '#2F7A45' : null, w: m.group === 'actino' ? 12 : null };
+  return m.group === 'fungus' || m.group === 'oomycete' ? { kind: 'fungus', fill: '#E6E1CF', edge: '#F6F3E8' } : { kind: 'bact', fill: m.group === 'yeast' ? '#F0E6C8' : '#EFE8D6', edge: 'rgba(110,95,60,.5)' };
+}
+const shortName = m => m.sci && m.name.includes(' ') ? m.name.replace(/^(\w)\w+ /, '$1. ') : m.name;
+/* A drop from the jar under the microscope: each microbe in one half of the field, each at its own magnification. */
+function dropSvg(list) {
+  const id = 'mx' + (UID++);
+  let s = `<defs><clipPath id="${id}c"><circle cx="${CX}" cy="${CY}" r="${R}"/></clipPath><radialGradient id="${id}v" cx="50%" cy="50%" r="50%"><stop offset="78%" stop-color="#000" stop-opacity="0"/><stop offset="100%" stop-color="#000" stop-opacity=".38"/></radialGradient></defs>`;
+  s += `<rect width="340" height="284" rx="10" fill="#1E1A16"/><circle cx="${CX}" cy="${CY}" r="${R + 6}" fill="#3A332B"/><g clip-path="url(#${id}c)">`;
+  const w = 340 / list.length;
+  list.forEach((it, i) => {
+    const v = it.m.views[0], d = drawing(it.m, v), md = d.modes.includes('live') ? 'live' : d.modes.includes('natural') ? 'natural' : d.modes[0];
+    it.mode = md; it.mag = magText(d, 1);
+    const vx = list.length === 1 ? 0 : 85;
+    s += `<svg class="il" x="${f1(i * w)}" y="0" width="${f1(w)}" height="284" viewBox="${vx} 0 ${f1(w)} 284" data-stain="${md}" data-gram="${d.gram || ''}"><rect class="fieldbg" x="0" y="0" width="340" height="284"/><g class="${it.state === 'dead' ? 'hurt' : it.state === 'weak' ? 'weak' : ''}">${d.field}</g></svg>`;
+  });
+  if (list.length > 1) s += `<path d="M170 ${CY - R}V${CY + R}" stroke="#1E1A16" stroke-width="3"/>`;
+  s += `<circle cx="${CX}" cy="${CY}" r="${R}" fill="url(#${id}v)"/></g>`;
+  list.forEach((it, i) => {
+    const cx = list.length === 1 ? CX : i ? 240 : 100, nm = shortName(it.m), st = it.state === 'dead' ? 'Killed' : it.state === 'weak' ? 'Some cells damaged' : 'Looks healthy';
+    const w1 = Math.max(nm.length, it.mag.length + 2) * 6.4 + 14, w2 = st.length * 5.9 + 14;
+    s += `<rect x="${f1(cx - w1 / 2)}" y="12" width="${f1(w1)}" height="30" rx="8" fill="#1E1A16" opacity=".85"/><text class="mixname" x="${cx}" y="25" text-anchor="middle" font-style="${it.m.sci ? 'italic' : 'normal'}">${esc(nm)}</text><text class="lblm" x="${cx}" y="37" text-anchor="middle">${esc(it.mag)}</text>`;
+    s += `<rect class="pill" x="${f1(cx - w2 / 2)}" y="236" width="${f1(w2)}" height="18" rx="6"/><text class="lbl" x="${cx}" y="249" text-anchor="middle">${st}</text>`;
+  });
+  return `<svg class="il" viewBox="0 0 340 284" role="img" aria-label="${esc('A drop from the jar under the microscope: ' + list.map(it => it.m.name).join(' and '))}" xmlns="http://www.w3.org/2000/svg">${s}</svg>`;
+}
+function renderMix() {
+  const A = mix.a, B = mix.b, key = mix.c;
+  $('#mixA').value = A.slug; $('#mixB').value = B ? B.slug : ''; $('#mixC').value = key;
+  const ea = addEffect(A, key), eb = B ? addEffect(B, key) : null, pr = B ? pairEffect(A, B) : null;
+  const rank = { good: 0, ok: 1, care: 2, bad: 3 };
+  const lvls = [pr && pr.lvl, ea && ea.lvl, eb && eb.lvl].filter(Boolean);
+  const worst = lvls.length ? lvls.reduce((x, y) => rank[y] > rank[x] ? y : x) : 'ok';
+  const head = { good: B ? 'Good partners' : 'Fine', ok: 'Should mix fine', care: 'Use with care: test first', bad: 'Keep them apart' }[worst];
+  const what = [A.name, B && B.name, key !== 'none' && ADDS.find(x => x[0] === key)[1].split(' (')[0].toLowerCase()].filter(Boolean);
+  const sub = worst === 'bad' ? 'Do not put these in one tank.' : worst === 'care' ? 'Do the jar test below before you fill the tank.' : worst === 'good' ? (pr && pr.use ? pr.use : 'AMIS rates this pair as working well together.') : 'Nothing in AMIS says these clash.';
+  $('#mixVerdict').innerHTML = !B && key === 'none' ? `<div class="verdict ok"><b>What else goes in the tank?</b><span>Choose a second microbe or a farm input above to check them together.</span></div>` : `<div class="verdict ${worst}"><b>${head}</b><span>${sciText(what.join(' + '))}. ${sciText(sub)}</span></div>`;
+  // the drop
+  const items = [{ m: A, state: ea ? ea.state : 'ok' }].concat(B && B !== A ? [{ m: B, state: eb ? eb.state : 'ok' }] : []);
+  $('#mixDrop').innerHTML = dropSvg(items);
+  const hurt = items.filter(it => it.state !== 'ok');
+  $('#mixDropCap').innerHTML = `<b>A drop from the jar, after 30 minutes.</b> ` + (hurt.length ? sciText(hurt.map(it => it.state === 'dead' ? `${it.m.name} is killed: ${isFungal(it.m) || AMF_RE.test(it.m.name) ? 'spores and threads shrivel and will not grow' : 'cells stop swimming, shrink and leak'}.` : `Some ${it.m.name} cells are damaged.`).join(' ')) : 'The cells look as they do in plain water.') + (items.length > 1 ? ' Each half is shown at its own magnification.' : '') + (pr && pr.rel !== 'meet' && !hurt.length ? ' A fight between the two microbes does not show in the jar; it shows on the dish.' : '');
+  // the dish
+  $('#mixDishFig').hidden = !B || B === A;
+  if (B && B !== A) {
+    let a = Object.assign(plateLook(A), ea && ea.state === 'dead' ? { state: 'dead' } : {}), b = Object.assign(plateLook(B), eb && eb.state === 'dead' ? { state: 'dead' } : {});
+    let names = [shortName(A), shortName(B)], rel = pr.rel, prod = pr.prod;
+    if (rel === 'over' && prod === 'b') { [a, b] = [b, a]; names = names.reverse(); prod = 'a'; }
+    if (rel === 'zone' && a.kind === 'fungus' && b.kind === 'bact') { [a, b] = [b, a]; names = names.reverse(); prod = prod === 'a' ? 'b' : 'a'; }
+    const k = ['mix', A.slug, B.slug, key].join('|');
+    const fake = { id: k, name: 'Dish test' }, view = { id: 'dish', label: 'Dish test', draw: V.dual({ a, b, rel, prod, names, magText: 'Dish test, after 3–5 days' }) };
+    $('#mixDish').innerHTML = eyepiece(fake, view, 'plate', 1, { aria: `Dish test of ${A.name} and ${B.name}` });
+    const dead = [a, b].filter(x => x.state === 'dead').length;
+    $('#mixDishCap').innerHTML = '<b>The two microbes on one dish.</b> ' + (dead ? 'A microbe killed in the tank does not grow from the drop.' : rel === 'zone' ? 'A clear gap means one microbe holds the other back.' : rel === 'over' ? 'One fungus grows over the other.' : 'They grow up to each other and share the dish.') + ((a.state === 'nogrow' || b.state === 'nogrow') ? ' Mycorrhizal fungi only grow on living roots, so check their spores under the microscope instead.' : '');
+  }
+  // reasons
+  let W = '<div class="facts mix-why">';
+  if (pr) W += `<div class="fact"><b>${esc(shortName(A))} with ${esc(shortName(B))}</b><span>${sciText(pr.why)}${pr.use && pr.lvl !== 'good' ? ' ' + sciText(pr.use) : ''}${pr.src ? ' <i class="small-note">(AMIS pair table: ' + esc(pr.rating) + ')</i>' : ''}</span></div>`;
+  [[A, ea], [B, eb]].forEach(([m, e]) => { if (m && e && !(m === B && B === A)) W += `<div class="fact"><b>${esc(shortName(m))} with ${esc(ADDS.find(x => x[0] === key)[1].split(' (')[0].toLowerCase())}</b><span>${sciText(e.why)}</span></div>`; });
+  const tmax = Math.min(...[A, B].filter(m => m && m.amis.temp).map(m => m.amis.temp.max));
+  if (isFinite(tmax)) W += `<div class="fact"><b>Tank water</b><span>Keep the tank below ${tmax} °C and spray it the same day. In the sun a tank can get hot enough to kill microbes.</span></div>`;
+  W += '</div>';
+  $('#mixWhy').innerHTML = W + `<p class="small-note" style="margin-top:8px">Compatibility facts from AMIS. Always follow the product label.</p>`;
+  const h = `#/mix/${A.slug}/${B ? B.slug : '-'}/${key}`;
+  if (state.tab === 'mix' && location.hash !== h) history.replaceState(null, '', h);
+}
+function initMix() {
+  const opt = m => `<option value="${m.slug}">${esc(m.name)}</option>`;
+  $('#mixA').innerHTML = MIXABLE.map(opt).join('');
+  $('#mixB').innerHTML = '<option value="">Nothing else</option>' + MIXABLE.map(opt).join('');
+  $('#mixC').innerHTML = ADDS.map(x => `<option value="${x[0]}">${esc(x[1])}</option>`).join('');
+  mix.a = MIXABLE.find(m => m.name === 'Trichoderma harzianum') || MIXABLE[0];
+  mix.b = MIXABLE.find(m => m.name === 'Bacillus subtilis') || null;
+  $('#mixA').onchange = e => { mix.a = BY_SLUG[e.target.value]; renderMix(); };
+  $('#mixB').onchange = e => { mix.b = BY_SLUG[e.target.value] || null; renderMix(); };
+  $('#mixC').onchange = e => { mix.c = e.target.value; renderMix(); };
+}
+
 /* ---------- Routing ---------- */
 function writeHash() {
   const h = `#/m/${state.m.slug}` + (state.view !== state.m.views[0].id || (state.mode && state.mode !== drawing(state.m, curView()).modes[0]) ? `/${state.view}` + (state.mode ? `/${state.mode}` : '') : '');
@@ -327,20 +510,21 @@ function writeHash() {
 function route() {
   const h = location.hash.replace(/^#\/?/, '');
   const [tab, sl, vw, md] = h.split('/');
-  const t = tab === 'ruler' || tab === 'quiz' || tab === 'about' ? tab : 'scope';
+  const t = ['ruler', 'quiz', 'about', 'mix'].includes(tab) ? tab : 'scope';
   state.tab = t;
   document.querySelectorAll('nav.tabs a').forEach(a => { if (a.dataset.tab === t) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current'); });
   document.querySelectorAll('section.view').forEach(s => s.hidden = s.id !== 'v-' + t);
   if (t === 'scope') {
     const m = BY_SLUG[sl] || state.m;
     if (m !== state.m || !state.view || (vw && vw !== state.view)) {
-      state.m = m; state.view = (vw && m.views.find(v => v.id === vw)) ? vw : m.views[0].id; state.mode = md || null; state.zoom = 1;
+      state.m = m; state.view = (vw && m.views.find(v => v.id === vw)) ? vw : m.views[0].id; state.mode = md || null; state.zoom = 1; state.temp = null;
       renderStage(); markTray();
       const cur = $('#trayList button[aria-current]'); if (cur && sl) cur.scrollIntoView({ block: 'nearest' });
     }
     document.title = `${state.m.name} · MicrobeScope`;
   } else {
-    document.title = { ruler: 'Size ruler', quiz: 'Quiz', about: 'About' }[t] + ' · MicrobeScope';
+    document.title = { ruler: 'Size ruler', quiz: 'Quiz', about: 'About', mix: 'Tank mix' }[t] + ' · MicrobeScope';
+    if (t === 'mix') { if (BY_SLUG[sl] && typeof BY_SLUG[sl].id === 'number') mix.a = BY_SLUG[sl]; if (vw) mix.b = BY_SLUG[vw] && typeof BY_SLUG[vw].id === 'number' ? BY_SLUG[vw] : null; if (md && ADDS.some(x => x[0] === md)) mix.c = md; renderMix(); }
     if (t === 'ruler' && !$('#ruler').firstChild) renderRuler();
     if (t === 'quiz' && !quiz.cur) nextQuiz();
   }
@@ -362,6 +546,7 @@ function init() {
   $('#stains').onclick = e => { const b = e.target.closest('button'); if (!b) return; state.mode = b.dataset.mode; renderEyepiece(); writeHash(); };
   $('#zoom').oninput = e => { state.zoom = parseFloat(e.target.value); renderEyepiece(); };
   $('#labels').onchange = e => { state.labels = e.target.checked; $('#eyepiece svg').classList.toggle('nolabels', !state.labels); };
+  $('#temp').oninput = e => { state.temp = parseInt(e.target.value, 10); renderTemp(true, null); };
   $('#still').onchange = e => { state.still = e.target.checked; $('#eyepiece svg').classList.toggle('still', state.still); };
   const step = dir => { const list = MICROBES.filter(matches); const pool = list.length ? list : MICROBES; let i = pool.indexOf(state.m); i = (i + dir + pool.length) % pool.length; pick(pool[i]); const cur = $('#trayList button[aria-current]'); if (cur) cur.scrollIntoView({ block: 'nearest' }); };
   $('#prev').onclick = () => step(-1); $('#next').onclick = () => step(1);
@@ -377,6 +562,7 @@ function init() {
   $('#quizOpts').onclick = e => { const b = e.target.closest('button'); if (b) answerQuiz(b.dataset.slug); };
   $('#quizNext').onclick = nextQuiz;
   $('#toTray').onclick = e => { e.preventDefault(); $('#tray').scrollIntoView({ behavior: 'smooth' }); setTimeout(() => $('#q').focus({ preventScroll: true }), 400); };
+  initMix();
   $('#count').textContent = MICROBES.length;
   renderTray();
   if (!location.hash) state.view = state.m.views[0].id, renderStage();

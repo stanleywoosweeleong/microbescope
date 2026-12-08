@@ -24,6 +24,7 @@
     <nav class="tabs" aria-label="Sections">
       <a href="#/" data-tab="scope">Microscope</a>
       <a href="#/ruler" data-tab="ruler">Size ruler</a>
+      <a href="#/mix" data-tab="mix">Tank mix</a>
       <a href="#/quiz" data-tab="quiz">Quiz</a>
       <a href="#/about" data-tab="about">About</a>
     </nav>
@@ -71,6 +72,10 @@
             <label class="toggle"><input type="checkbox" id="labels" checked> Labels</label>
             <label class="toggle" id="stillWrap" hidden><input type="checkbox" id="still"> Pause motion</label>
           </div>
+          <div class="ctl-row temp-row" id="tempWrap" hidden>
+            <label class="zoom"><span class="lbl">Temperature</span><input id="temp" type="range" min="0" max="60" step="1" value="25" aria-describedby="tempNote"><output id="tempOut">25 °C</output></label>
+            <p class="temp-note" id="tempNote" aria-live="polite"></p>
+          </div>
           <p class="cap" id="cap" aria-live="polite"></p>
           <p class="mode-note" id="modeNote" hidden></p>
           <p class="small-note">Simplified drawings: very small parts are drawn a little larger so you can see them. Check the scale bar for true size.</p>
@@ -88,6 +93,36 @@
       <p>Every bar is one microbe, from its smallest to its largest typical size. The scale jumps ×10 at each step, so a mycorrhizal spore on the right is about 100 times longer than a <i>Bacillus</i> cell on the left. Tap a bar to see which microbe it is.</p>
       <div class="ruler-wrap ruler" id="ruler"></div>
       <p class="ruler-pick" id="rulerPick" aria-live="polite">Tap a bar.</p>
+    </div>
+  </section>
+
+  <!-- TANK MIX -->
+  <section class="view" id="v-mix" hidden aria-labelledby="mixH">
+    <div class="card" style="display:grid;gap:12px">
+      <h2 id="mixH">Can they share a spray tank?</h2>
+      <p>Pick what goes into the tank. See what a drop from a jar test looks like under the microscope, what the two microbes do on one dish, and what the AMIS microbe database says about them.</p>
+      <div class="mix-pick">
+        <label><span class="lbl">First microbe</span><select id="mixA"></select></label>
+        <label><span class="lbl">Second microbe</span><select id="mixB"></select></label>
+        <label><span class="lbl">Also in the tank</span><select id="mixC"></select></label>
+      </div>
+      <div id="mixVerdict" aria-live="polite"></div>
+      <div class="mix-art">
+        <figure><div class="eyepiece" id="mixDrop"></div><figcaption id="mixDropCap"></figcaption></figure>
+        <figure id="mixDishFig"><div class="eyepiece" id="mixDish"></div><figcaption id="mixDishCap"></figcaption></figure>
+      </div>
+      <div id="mixWhy"></div>
+    </div>
+    <div class="card prose" style="margin-top:16px">
+      <h3>Run the jar test yourself</h3>
+      <ol>
+        <li><b>Mix a small batch</b> in a clear jar: the same water, the same rates and the same order as the tank, with the microbes added last.</li>
+        <li><b>Wait</b> as long as the tank will stand before spraying, at least 30 minutes. Clumps, scum, a layer settling out, a sour smell or the jar getting warm are bad signs.</li>
+        <li><b>Put a drop on a slide</b> under a cover slip, next to a drop of the microbe in plain water. At ×400 (×1,000 for bacteria), swimmers should still swim and fungal spores should look plump and round, not shrivelled or burst.</li>
+        <li><b>For fungi and yeasts, add methylene blue:</b> living cells stay clear, dead cells turn blue.</li>
+        <li><b>To be sure, grow them:</b> spread a drop on a dish of agar, or put the two microbes on one dish facing each other. After 2 to 5 days, growth means they survived the tank; a clear gap between them means one holds the other back.</li>
+      </ol>
+      <p class="small-note">A microscope shows whether cells are damaged right now. Some effects only show on the dish or in the field, so when AMIS says to keep two things apart, follow that even if the drop looks fine.</p>
     </div>
   </section>
 
@@ -142,7 +177,9 @@
 <script src="js/art.js"></script>
 <script src="js/art2.js"></script>
 <script src="js/art3.js"></script>
+<script src="js/art4.js"></script>
 <script src="js/specimens.js"></script>
+<script src="js/attack.js"></script>
 <script src="js/extras.js"></script>
 <script src="js/pathogens.js"></script>
 <script src="js/app.js"></script>
