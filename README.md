@@ -12,9 +12,9 @@ Live site (once GitHub Pages is on): https://stanleywoosweeleong.github.io/micro
   - **Stain**: Gram stain (purple and pink), Live wet mount (swimmers move), spore, flagella and capsule stains for bacteria; unstained and cotton blue for fungi; methylene blue live/dead for yeasts.
   - **Zoom** with a scale bar that stays true, and labels you can switch off.
   - Viruses, viroids and phytoplasmas are drawn as an **electron microscope** view, with the scale bar in nanometres.
-  - Facts from AMIS for each microbe: jobs on the farm, temperature and pH ranges, how it is applied, crops, strains and safety warnings.
+  - Researched facts for each AMIS microbe, each with its sources: cell size and shape, jobs on the farm (labelled field trials, registered product, pot trials or lab only), growth ranges, how it is applied, crops, products and safety (risk group and advice).
   - **Against a pathogen**: for the biocontrol microbes, a dual-culture dish (Trichoderma growing over a pathogen, clear zones around antibiotic-making bacteria, a siderophore glowing under UV) and a close-up of the meeting point (coiling hyphae, swollen and bursting pathogen tips).
-  - **Temperature** slider in the Live view: swimmers speed up toward their best temperature and stop when it is too cold or too hot (ranges from AMIS).
+  - **Temperature** slider in the Live view: swimmers speed up toward their best temperature and stop when it is too cold or too hot (published growth ranges; the slider is hidden when the minimum, best and maximum are not all known).
   - **3D model** of each organism (bacteria with their flagella, spore stalks, mycorrhizal spores, nematodes, parasitic plants, protists, algae, virus particles): drag or use the arrow keys to turn it.
 - **Tank mix**: pick two microbes and a farm input (copper, fungicides, chlorinated water, urea and more) to see a jar-test drop under the microscope, a dish test of the pair, and a verdict backed by published trials, extension guides and product compatibility charts (each with its source link), with steps to run the jar test yourself.
 - **Size ruler**: every microbe on one log scale, next to clay, silt, sand, root hairs and human hair.
@@ -24,7 +24,7 @@ Live site (once GitHub Pages is on): https://stanleywoosweeleong.github.io/micro
 ## Where it comes from
 
 - The drawing style comes from the "Under the microscope" figure in the [Soil Recovery app](https://github.com/stanleywoosweeleong/soilimprovement) (`F_SCOPE`: AMF, PSB, *Bacillus*, *Rhizobium*, *Trichoderma*). Its five drawings were ported and the same style was extended to every microbe.
-- The microbe list and farm facts come from [AMIS](https://github.com/stanleywoosweeleong/AMIS) (`data/amis.js`).
+- Only the microbe names come from [AMIS](https://github.com/stanleywoosweeleong/AMIS) (`data/amis.js`). The facts were researched from published sources (`data/facts.js`, built by `tools/build_facts.js`). `docs/amis-audit.md` lists where the AMIS records disagree with those sources. The 13 *Bacillus*/*Paenibacillus* records are not yet researched and show no facts.
 - The crop diseases come from the Fieldwise crop-health library (`data/fieldwise.js`, built with `tools/extract_fieldwise.js`): crops, what you see on the plant, how it spreads, prevention.
 - Shapes, sizes and stain reactions follow standard descriptions (Bergey's Manual, species descriptions). Drawings are simplified for teaching and are not a way to identify a microbe.
 
@@ -45,7 +45,8 @@ Live site (once GitHub Pages is on): https://stanleywoosweeleong.github.io/micro
 | `js/live.js` | Live views for every organism that has no Live stain |
 | `js/model3d.js` | 3D models and their canvas renderer |
 | `js/app.js` | Slide tray, stage, labels and scale bar, size ruler, quiz, routing |
-| `data/amis.js` | Facts extracted from AMIS |
+| `data/amis.js` | Microbe ids and names from AMIS |
+| `data/facts.js` | Researched facts with sources for each AMIS microbe (built by `tools/build_facts.js`) |
 | `data/compat.js` | Tank-mix evidence with sources (built by `tools/build_compat.js`); see `docs/compat-audit.md` for the AMIS entries it corrects |
 | `data/fieldwise.js` | Disease facts extracted from the Fieldwise crop-health library |
 | `sw.js`, `manifest.webmanifest`, `js/pwa.js`, `icons/` | Offline app |
@@ -59,7 +60,7 @@ No build step. After changing any file:
 node tools/make_sw.js            # new service-worker version so installed copies update
 ```
 
-To refresh the facts after AMIS or Fieldwise changes:
+To refresh the microbe names from AMIS and the Fieldwise pathogen facts:
 
 ```bash
 node tools/extract_amis.js ../AMIS/index.html

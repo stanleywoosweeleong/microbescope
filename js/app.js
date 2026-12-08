@@ -12,10 +12,24 @@ let SCI_RE = null;
 /* ---------- Build the list of microbes ---------- */
 const GROUP_ORDER = { bacterium: 0, phytoplasma: 0.5, actino: 1, fungus: 2, oomycete: 2, yeast: 3, mix: 4, protist: 5, alga: 5, animal: 6, plant: 7, virus: 8, viroid: 8 };
 const GROUP_LABEL = { bacterium: 'Bacterium', actino: 'Actinomycete (thread-forming bacterium)', fungus: 'Fungus', oomycete: 'Water mould (oomycete)', yeast: 'Yeast', mix: 'Mixed culture', animal: 'Nematode (tiny worm, not a microbe)', virus: 'Virus', viroid: 'Viroid (naked RNA)', phytoplasma: 'Phytoplasma (wall-less bacterium)', protist: 'Protist', alga: 'Alga', plant: 'Parasitic plant' };
+/* Only the microbe names come from AMIS. Every fact shown for them comes from data/facts.js (researched, with sources). */
+const FACTS = window.MS_FACTS || {};
+/* Jobs for the filter, from the researched roles. Traits (fixes nitrogen, mycorrhiza, breaks down residues, infects insects or nematodes) count
+   at any evidence level; farm effects (frees phosphorus, fights disease) need pot, field or product evidence. */
+const JOB_RX = [['nitrogen_fixation', /nitrogen[- ]fix|fix(es|ing)?( some)? nitrogen|\bN2?[- ]fix|^(?!.*help).*nodulat/i, 1], ['phosphate', /phosph/i], ['antifungal', /disease|rot\b|rots\b|wilt|mildew|blight|mould|mold|damping|pathogen|antifungal|biofungicide|parasitis/i], ['insect_control', /insect|whitefl|aphid|thrip|caterpillar|larva|mosquito|beetle|termite|weevil|borer|grub|locust|\bmites?\b|pest/i, 1], ['nematode_control', /nematode/i, 1], ['mycorrhizal', /mycorrhiz/i, 1], ['compost_activator', /compost|decompos|cellulose|lignin|residue|straw/i, 1]];
+function factsAmis(id, nm) {
+  const F = FACTS[id];
+  if (!F) return { functions: [], genus: nm.split(' ')[0] };
+  const ben = F.roles.filter(r => !/causes?\b[^.]*\b(disease|rot|infection)|plant pathogen|crop pathogen/i.test(r.role));
+  const jobs = JOB_RX.filter(([k, rx, trait]) => ben.some(r => (trait || r.evidence !== 'lab') && rx.test(trait ? r.role + ' ' + r.text : r.role) && !(k === 'antifungal' && /insect|nematode|bioremed/i.test(r.role)))).map(x => x[0]);
+  if (F.roles.some(r => /causes?\b[^.]*\b(disease|rot)|plant pathogen|crop pathogen/i.test(r.role))) jobs.push('pathogen');
+  const num = o => o && [o.min, o.opt, o.max].every(v => typeof v === 'number') ? o : null;
+  return { functions: jobs, genus: (binomial(F.name) || nm).split(' ')[0], temp: num(F.growth.temp), ph: num(F.growth.ph), F };
+}
 const MICROBES = AMIS.filter(m => SPEC[m.id]).map(m => {
   const s = SPEC[m.id];
   const nm = m.name.replace(/^Consortium:\s*/, '');
-  return Object.assign({}, s, { id: m.id, name: nm, sci: !/consortium|mixed/i.test(m.name), slug: slug(nm), amis: m });
+  return Object.assign({}, s, { id: m.id, name: nm, sci: !/consortium|mixed/i.test(m.name), slug: slug(nm), amis: factsAmis(m.id, nm) });
 }).concat((window.MS_EXTRAS || []).map(x => Object.assign({}, x, { sci: true, slug: slug(x.name), amis: { functions: x.functions, genus: x.name.split(' ')[0] } }))).sort((a, b) => (GROUP_ORDER[a.group] - GROUP_ORDER[b.group]) || a.name.localeCompare(b.name));
 /* Crop pathogens from the Fieldwise library: add each one, or add its facts to the entry that already draws it. */
 {
@@ -133,9 +147,9 @@ function eyepiece(m, view, mode, z, opts = {}) {
   return `<svg class="il${opts.cls ? ' ' + opts.cls : ''}" viewBox="0 0 340 284" data-stain="${mode}" data-gram="${d.gram || ''}" role="img" aria-label="${esc(label)}" xmlns="http://www.w3.org/2000/svg">${s}</svg>`;
 }
 
-/* ---------- AMIS fact helpers ---------- */
+/* ---------- Fact helpers ---------- */
 const FN = { antifungal: 'Fights fungal disease', biocontrol: 'Biocontrol', root: 'Root growth', pgpr: 'Plant growth promoter', compost_activator: 'Compost starter', stress_tolerance: 'Stress tolerance', phytohormone: 'Plant hormones', nematode_control: 'Nematode control', phosphate: 'Frees phosphorus', p_solubiliser: 'Frees phosphorus', potassium: 'Frees potassium', insect_control: 'Kills pest insects', nitrogen_fixation: 'Fixes nitrogen', bioremediation: 'Breaks down pollutants', mycorrhizal: 'Mycorrhiza-related', photosynthetic: 'Photosynthetic', mineral_solubiliser: 'Dissolves minerals', nitrogen_cycling: 'Nitrogen cycling', soil_health: 'Soil health', pathogen: 'Causes crop disease', spoiler: 'Spoils ferments' };
-const OXY = { aerobic: 'Needs oxygen', facultative: 'With or without oxygen', microaerophilic: 'Likes a little oxygen', anaerobic: 'No oxygen' };
+const OXY = { aerobic: 'Needs oxygen', facultative: 'With or without oxygen', microaerophilic: 'Likes a little oxygen', anaerobic: 'No oxygen', aerotolerant: 'Tolerates oxygen but does not use it' };
 const cap1 = s => s ? s[0].toUpperCase() + s.slice(1) : s;
 function rangeBar(lo, opt, hi, min, max, unit) {
   const p = v => ((v - min) / (max - min) * 100).toFixed(1) + '%';
@@ -245,7 +259,7 @@ function renderEyepiece() {
   renderTemp(moving, d);
   $('#cap').innerHTML = sciText(v.cap || '') + (d.note ? ` <span class="small-note">${esc(d.note)}</span>` : '');
 }
-/* Temperature: swimming speed follows the AMIS growth range (min, best, max). */
+/* Temperature: swimming speed follows the published growth range (min, best, max), shown only when all three are known. */
 function tempState(t, T) {
   if (t < T.min) return { sp: 0, k: 'cold' };
   if (t > T.max) return { sp: 0, k: 'hot' };
@@ -277,6 +291,7 @@ function renderTemp(moving, d) {
 function renderStage() {
   const m = state.m, a = m.amis, v = curView();
   const sideTag = isGood(m) && isBad(m) ? ['good', 'Beneficial, but can cause disease'] : isBad(m) ? ['bad', (m.amis.functions || []).includes('spoiler') && !(m.amis.functions || []).includes('pathogen') ? 'Ferment spoiler' : 'Crop pathogen'] : ['good', 'Beneficial'];
+  if (a.F && a.F.safety && a.F.safety.level === 'high') sideTag.splice(0, 2, 'bad', 'Human health risk: not for farm use');
   $('#tag').innerHTML = `${esc(GROUP_LABEL[m.group] || '')} · <span class="sidetag ${sideTag[0]}">${sideTag[1]}</span>`;
   $('#name').innerHTML = m.sci ? `<i>${esc(m.name)}</i>` : esc(m.name);
   $('#name').style.fontStyle = 'normal';
@@ -287,6 +302,8 @@ function renderStage() {
   renderEyepiece();
   // facts
   const d0 = drawing(m, m.views[0]);
+  if (a.F) { $('#info').innerHTML = factsHtml(m, a.F, d0); document.title = `${m.name} · MicrobeScope`; return; }
+  if (typeof m.id === 'number') { $('#info').innerHTML = `<div class="sec"><div class="facts"><div class="fact"><b>Size</b><span>${esc(m.size)}</span></div></div></div>${sprayHtml(m)}<div class="sec"><p class="small-note">We have not finished checking the farm facts for this microbe against published sources, so none are shown yet. The drawing and size are from microscopy references.</p></div>`; document.title = `${m.name} · MicrobeScope`; return; }
   const gram = d0.gram === 'pos' ? 'Gram-positive (purple)' : d0.gram === 'neg' ? 'Gram-negative (pink)' : d0.gram === 'var' ? 'Gram-variable' : null;
   let F = `<div class="facts">`;
   F += `<div class="fact"><b>Size</b><span>${esc(m.size)}</span></div>`;
@@ -304,13 +321,7 @@ function renderStage() {
   if (m.extraWarn) warns.push(`<div class="warnbox">${WARN_IC}<div><b>Handle with care:</b> ${sciText(m.extraWarn)}</div></div>`);
   if (warns.length) H += `<div class="sec">${warns.join('')}</div>`;
   if (!m.facts && !(m.fw && !a.taxonomy) && a.functions && a.functions.length) H += `<div class="sec"><h3>What it does on the farm</h3><div class="jobs">${[...new Set(a.functions.map(f => FN[f] || f))].map(f => `<span class="job">${esc(f)}</span>`).join('')}</div>${a.benefits && a.benefits.length ? `<ul style="margin-top:10px">${a.benefits.map(b => `<li>${sciText(b)}</li>`).join('')}</ul>` : ''}</div>`;
-  if (typeof m.id === 'number') {
-    const ev = ADD_KEYS.map(k => [k, evidAdd(m, k)]).filter(x => x[1] && x[1].rating !== 'unknown');
-    const nameOf = k => ADDS.find(x => x[0] === k)[1].split(' (')[0].toLowerCase();
-    const grp = (lv, t) => { const ks = ev.filter(x => lv.includes(x[1].rating)).map(x => nameOf(x[0])); return ks.length ? `<div class="fact"><b>${t}</b><span>${esc(cap1(ks.join(', ')))}</span></div>` : ''; };
-    const body = grp(['bad'], 'Keep away from') + grp(['care'], 'Use with care') + grp(['ok', 'good'], 'Mixes with');
-    H += `<div class="sec"><h3>In the spray tank</h3><div class="facts">${body || '<div class="fact"><b>Not tested</b><span>We found no published tank-mix tests for this microbe. Jar-test any mix first.</span></div>'}</div><p class="small-note" style="margin-top:6px">From published trials and product labels.</p><p style="margin-top:8px"><a href="#/mix/${m.slug}/-/none">Check a tank mix with it →</a></p></div>`;
-  }
+  if (typeof m.id === 'number') H += sprayHtml(m);
   if (a.temp || a.ph) H += `<div class="sec"><h3>Where it grows best</h3><div class="facts">${a.temp ? `<div class="fact"><b>Temperature</b>${rangeBar(a.temp.min, a.temp.opt, a.temp.max, 0, 60, '°C')}</div>` : ''}${a.ph ? `<div class="fact"><b>Soil pH</b>${rangeBar(a.ph.min, a.ph.opt, a.ph.max, 3, 10, '')}</div>` : ''}</div></div>`;
   if (a.application && a.application.length) H += `<div class="sec"><h3>How it is applied</h3><p>${a.application.map(esc).join(' · ')}</p>${a.paddy_niche ? `<p class="small-note" style="margin-top:6px">In rice paddies: ${esc(a.paddy_niche)}</p>` : ''}</div>`;
   if (a.documentedCrops && a.documentedCrops.length) H += `<div class="sec"><h3>Crops with records</h3><p>${a.documentedCrops.map(esc).join(', ')}</p></div>`;
@@ -318,6 +329,58 @@ function renderStage() {
   if (a.taxonomy && m.sci) H += `<div class="sec"><p class="tax">${['kingdom', 'phylum', 'class', 'order', 'family'].map(k => a.taxonomy[k]).filter(Boolean).map(esc).join(' › ')} › <i>${esc(a.genus)}</i></p><p class="small-note" style="margin-top:4px">Farm facts from AMIS.</p></div>`;
   $('#info').innerHTML = H;
   document.title = `${m.name} · MicrobeScope`;
+}
+
+function sprayHtml(m) {
+    const ev = ADD_KEYS.map(k => [k, evidAdd(m, k)]).filter(x => x[1] && x[1].rating !== 'unknown');
+    const nameOf = k => ADDS.find(x => x[0] === k)[1].split(' (')[0].toLowerCase();
+    const grp = (lv, t) => { const ks = ev.filter(x => lv.includes(x[1].rating)).map(x => nameOf(x[0])); return ks.length ? `<div class="fact"><b>${t}</b><span>${esc(cap1(ks.join(', ')))}</span></div>` : ''; };
+    const body = grp(['bad'], 'Keep away from') + grp(['care'], 'Use with care') + grp(['ok', 'good'], 'Mixes with');
+    return `<div class="sec"><h3>In the spray tank</h3><div class="facts">${body || '<div class="fact"><b>Not tested</b><span>We found no published tank-mix tests for this microbe. Jar-test any mix first.</span></div>'}</div><p class="small-note" style="margin-top:6px">From published trials and product labels.</p><p style="margin-top:8px"><a href="#/mix/${m.slug}/-/none">Check a tank mix with it →</a></p></div>`;
+}
+/* Facts panel for AMIS-named microbes: every line comes from data/facts.js and shows its sources. */
+const EVLEVEL = { field: ['Field trials', 'ev-field'], product: ['Registered product', 'ev-product'], greenhouse: ['Pot or greenhouse trials', 'ev-gh'], lab: ['Lab tests only', 'ev-lab'] };
+const SAFE = { none: '', low: '', caution: 'warnbox', high: 'warnbox bad' };
+function srcLinks(list) {
+  if (!list || !list.length) return '';
+  return `<span class="srcs">Sources: ${list.map(x => `<a href="${esc(x.url)}" target="_blank" rel="noopener">${esc(x.title.length > 70 ? x.title.slice(0, 68) + '…' : x.title)}</a>`).join(' · ')}</span>`;
+}
+const numOr = v => typeof v === 'number';
+function partRange(o, unit) {
+  if (!o) return '';
+  if (numOr(o.min) && numOr(o.opt) && numOr(o.max)) return null;
+  const t = [numOr(o.min) ? `from ${o.min}${unit}` : '', numOr(o.max) ? `up to ${o.max}${unit}` : '', numOr(o.opt) ? `best near ${o.opt}${unit}` : ''].filter(Boolean).join(', ');
+  return t ? cap1(t) : '';
+}
+/* 'Ensifer meliloti (Dangeard 1926) Young 2003 (...)' -> 'Ensifer meliloti'. Returns '' for mixtures and notes. */
+function binomial(nm) {
+  const t = String(nm || '').match(/^([A-Z][a-z]+ [a-z]+(?: (?:var|subsp)\. [a-z]+)?)/);
+  return t ? t[1] : '';
+}
+function factsHtml(m, F, d0) {
+  const c = F.cell || {};
+  const g = c.gram || d0.gram;
+  const gram = g === 'pos' ? 'Gram-positive (purple)' : g === 'neg' ? 'Gram-negative (pink)' : g === 'var' ? 'Gram-variable' : null;
+  const NOSRC = /^(no (source|measured|reliable)|not (listed|verified|given|found)|n\/a$)/i;
+  const row = (k, v) => v && !NOSRC.test(String(v).trim()) ? `<div class="fact"><b>${k}</b><span>${sciText(cap1(String(v)))}</span></div>` : '';
+  let H = `<div class="sec mix-why"><div class="facts">` + row('Size', c.size && !NOSRC.test(c.size.trim()) ? c.size : m.size) + row('Gram stain', gram) + row('Shape', [c.shape, c.arrangement].filter(Boolean).join(', ')) + row('Spores', c.spores) + row('Moves', c.motility) + row('Colony', c.colony) + row('Oxygen', OXY[F.oxygen] || F.oxygen) + row('Lives in', F.habitat) + `</div>${srcLinks(c.sources)}</div>`;
+  const cur = binomial(F.name);
+  if (F.nameNote || (cur && cur !== binomial(F.amisName))) H += `<div class="sec"><p class="small-note">${cur && cur !== binomial(F.amisName) ? `Current name: <i>${esc(cur)}</i>. ` : ''}${sciText(F.nameNote)}</p></div>`;
+  if (m.extra) H += `<div class="sec"><p>${sciText(m.extra)}</p></div>`;
+  const S = F.safety;
+  if (S && (S.human_health || S.advice)) H += `<div class="sec"><div class="${SAFE[S.level] || 'warnbox'} safety">${S.level === 'caution' || S.level === 'high' ? WARN_IC : ''}<div><b>Safety${S.risk_group ? ` · ${esc(S.risk_group)}` : ''}:</b> ${sciText(S.human_health || '')}${S.regulatory ? ` ${sciText(S.regulatory)}` : ''}${S.advice ? `<br><b>Advice:</b> ${sciText(S.advice)}` : ''}${srcLinks(S.sources)}</div></div></div>`;
+  if (m.extraWarn) H += `<div class="sec"><div class="warnbox">${WARN_IC}<div><b>Handle with care:</b> ${sciText(m.extraWarn)}</div></div></div>`;
+  if (F.roles.length) H += `<div class="sec mix-why"><h3>What it does on the farm</h3><div class="facts">${F.roles.map(r => { const e = EVLEVEL[r.evidence]; return `<div class="fact"><b>${sciText(cap1(r.role))}${e ? ` <span class="ev ${e[1]}">${e[0]}</span>` : ''}</b><span>${sciText(r.text)}${srcLinks(r.sources)}</span></div>`; }).join('')}</div><p class="small-note" style="margin-top:6px">The label shows the strongest evidence we found: field trials, a registered product, pot trials, or lab tests only.</p></div>`;
+  if (typeof m.id === 'number') H += sprayHtml(m);
+  const gr = F.growth, a = m.amis;
+  const tP = partRange(gr.temp, ' °C'), pP = partRange(gr.ph, '');
+  if (a.temp || a.ph || tP || pP || gr.note) H += `<div class="sec mix-why"><h3>Where it grows best</h3><div class="facts">${a.temp ? `<div class="fact"><b>Temperature</b>${rangeBar(a.temp.min, a.temp.opt, a.temp.max, 0, 60, '°C')}</div>` : tP ? row('Temperature', tP) : ''}${a.ph ? `<div class="fact"><b>pH</b>${rangeBar(a.ph.min, a.ph.opt, a.ph.max, 3, 10, '')}</div>` : pP ? row('pH', pP) : ''}</div>${gr.note ? `<p class="small-note" style="margin-top:6px">${sciText(gr.note)}</p>` : ''}${srcLinks(gr.sources)}</div>`;
+  if (F.applied) H += `<div class="sec mix-why"><h3>How it is applied</h3><p>${sciText(F.applied.text)}</p>${srcLinks(F.applied.sources)}</div>`;
+  if (F.crops) H += `<div class="sec mix-why"><h3>Crops with published records</h3><p>${F.crops.list.map(esc).join(', ')}</p>${srcLinks(F.crops.sources)}</div>`;
+  if (F.products.length) H += `<div class="sec mix-why"><h3>Known strains and products</h3><div class="strains">${F.products.map(p => `<div><b>${esc(p.product)}</b>${p.strain ? ` <span class="mono">${esc(p.strain)}</span>` : ''}${p.company ? ` <span>· ${esc(p.company)}</span>` : ''}${p.note ? ` <span>· ${sciText(p.note)}</span>` : ''}${p.source ? ` <a class="srcs" style="display:inline" href="${esc(p.source.url)}" target="_blank" rel="noopener">source</a>` : ''}</div>`).join('')}</div><p class="small-note" style="margin-top:6px">Listed for identification only. Check that a product is registered in your country.</p></div>`;
+  const T = F.taxonomy;
+  H += `<div class="sec">${T && m.sci ? `<p class="tax">${['kingdom', 'phylum', 'class', 'order', 'family'].map(k => T[k]).filter(Boolean).map(esc).join(' › ')} › <i>${esc(a.genus)}</i></p>` : ''}<p class="small-note" style="margin-top:4px">Facts researched from published papers, culture collections, biosafety lists and product labels. Only the name comes from AMIS.</p></div>`;
+  return H;
 }
 
 /* ---------- Size ruler ---------- */
@@ -469,8 +532,7 @@ function addEffect(m, key) {
     const lvl = e.rating === 'good' ? 'ok' : e.rating;
     return { lvl, state: e.state || STATE_OF[lvl], why: e.why, ev: e };
   }
-  const listed = (m.amis.avoid_with || []).some(x => A[2] && A[2].test(x));
-  return { lvl: 'care', state: 'ok', unknown: true, ev: e, why: `We found no published test of ${nm} with ${A[1].split(' (')[0].toLowerCase()}.` + (listed ? ' AMIS lists it among things to keep away from this microbe, but we could not confirm that.' : '') + ' Do the jar test, or spray them a few days apart.' };
+  return { lvl: 'care', state: 'ok', unknown: true, ev: e, why: `We found no published test of ${nm} with ${A[1].split(' (')[0].toLowerCase()}. Do the jar test, or spray them a few days apart.` };
 }
 /* What the two microbes do to each other: {lvl, why, rel, prod, ev} */
 function pairEffect(A, B) {
