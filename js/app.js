@@ -302,8 +302,8 @@ function renderStage() {
   renderEyepiece();
   // facts
   const d0 = drawing(m, m.views[0]);
-  if (a.F) { $('#info').innerHTML = factsHtml(m, a.F, d0); document.title = `${m.name} · MicrobeScope`; return; }
-  if (typeof m.id === 'number') { $('#info').innerHTML = `<div class="sec"><div class="facts"><div class="fact"><b>Size</b><span>${esc(m.size)}</span></div></div></div>${sprayHtml(m)}<div class="sec"><p class="small-note">We have not finished checking the farm facts for this microbe against published sources, so none are shown yet. The drawing and size are from microscopy references.</p></div>`; document.title = `${m.name} · MicrobeScope`; return; }
+  if (a.F) { $('#info').innerHTML = factsHtml(m, a.F, d0); wideFacts($('#info')); document.title = `${m.name} · MicrobeScope`; return; }
+  if (typeof m.id === 'number') { $('#info').innerHTML = `<div class="sec"><div class="facts"><div class="fact"><b>Size</b><span>${esc(m.size)}</span></div></div></div>${sprayHtml(m)}<div class="sec"><p class="small-note">We have not finished checking the farm facts for this microbe against published sources, so none are shown yet. The drawing and size are from microscopy references.</p></div>`; wideFacts($('#info')); document.title = `${m.name} · MicrobeScope`; return; }
   const gram = d0.gram === 'pos' ? 'Gram-positive (purple)' : d0.gram === 'neg' ? 'Gram-negative (pink)' : d0.gram === 'var' ? 'Gram-variable' : null;
   let F = `<div class="facts">`;
   F += `<div class="fact"><b>Size</b><span>${esc(m.size)}</span></div>`;
@@ -328,6 +328,7 @@ function renderStage() {
   if (a.strains && a.strains.length) H += `<div class="sec"><h3>Known strains and products</h3><div class="strains">${a.strains.map(s => `<div><b class="mono">${esc(s.id)}</b> ${esc(s.product)} <span>· ${esc(s.company)}</span></div>`).join('')}</div><p class="small-note" style="margin-top:6px">Listed for identification only. Check that a product is registered in your country.</p></div>`;
   if (a.taxonomy && m.sci) H += `<div class="sec"><p class="tax">${['kingdom', 'phylum', 'class', 'order', 'family'].map(k => a.taxonomy[k]).filter(Boolean).map(esc).join(' › ')} › <i>${esc(a.genus)}</i></p><p class="small-note" style="margin-top:4px">Farm facts from AMIS.</p></div>`;
   $('#info').innerHTML = H;
+  wideFacts($('#info'));
   document.title = `${m.name} · MicrobeScope`;
 }
 
@@ -383,6 +384,22 @@ function factsHtml(m, F, d0) {
   return H;
 }
 
+/* Long facts (or ones holding a range bar) span the full row of the facts grid */
+function wideFacts(root) {
+  if (!root) return;
+  root.querySelectorAll('.fact').forEach(f => f.classList.toggle('wide', !!f.querySelector('.range') || f.textContent.trim().length > 48));
+}
+
+/* Scroll the slide tray's own list to the current microbe without moving the page
+   (scrollIntoView would also scroll the page, which on a phone jumps to the list). */
+function revealInTray(btn) {
+  const ul = $('#trayList'); if (!btn || !ul) return;
+  if (ul.scrollHeight <= ul.clientHeight + 1) return; // list is not its own scroller
+  const top = btn.offsetTop - ul.offsetTop, bot = top + btn.offsetHeight;
+  if (top < ul.scrollTop) ul.scrollTop = top - 6;
+  else if (bot > ul.scrollTop + ul.clientHeight) ul.scrollTop = bot - ul.clientHeight + 6;
+}
+
 /* ---------- Size ruler ---------- */
 function sizeRange(m) {
   let seg = m.size.split(';')[0];
@@ -393,13 +410,23 @@ function sizeRange(m) {
   return [Math.min(...nums) * k, Math.max(...nums) * k];
 }
 function renderRuler() {
-  const W = 960, x0 = 150, x1 = W - 20, lmin = -2, lmax = 3.4;
+  // Phones get a narrow drawing: group names sit above their bars instead of in a left column.
+  const compact = matchMedia('(max-width:600px)').matches;
+  $('#ruler').classList.toggle('compact', compact);
+  $('#ruler').dataset.compact = compact ? '1' : '';
+  const W = compact ? 360 : 960, x0 = compact ? 8 : 150, x1 = W - (compact ? 8 : 20), lmin = -2, lmax = 3.4;
+  const BH = compact ? 8 : 7, LANE = compact ? 10 : 9, TOP = compact ? 88 : 70;
   const X = um => x0 + (Math.log10(um) - lmin) / (lmax - lmin) * (x1 - x0);
   const rows = [['bacterium', 'Bacteria'], ['actino', 'Actinomycetes'], ['yeast', 'Yeasts'], ['fungus', 'Fungi (spores, parts)'], ['amf', 'Mycorrhizal spores'], ['animal', 'Nematodes'], ['virus', 'Viruses (electron microscope)']];
-  let y = 70, s = '';
+  let y = TOP, s = '';
   s += `<rect class="eye" x="${X(100)}" y="20" width="${x1 - X(100)}" height="100%"/>`;
-  s += `<text x="${X(100) + 6}" y="36" style="fill:var(--good);font-weight:700">Visible to the naked eye →</text>`;
-  s += `<text x="${X(0.2) + 4}" y="36" style="fill:var(--muted)">← too small for a light microscope</text><line x1="${X(0.2)}" x2="${X(0.2)}" y1="22" y2="100%" stroke="var(--muted)" stroke-dasharray="3 4"/>`;
+  if (compact) {
+    s += `<text x="${x1 - 4}" y="36" text-anchor="end" style="fill:var(--good);font-weight:700">Naked eye →</text>`;
+    s += `<text x="${X(0.2) + 4}" y="56" style="fill:var(--muted)">← too small for a light microscope</text><line x1="${X(0.2)}" x2="${X(0.2)}" y1="42" y2="100%" stroke="var(--muted)" stroke-dasharray="3 4"/>`;
+  } else {
+    s += `<text x="${X(100) + 6}" y="36" style="fill:var(--good);font-weight:700">Visible to the naked eye →</text>`;
+    s += `<text x="${X(0.2) + 4}" y="36" style="fill:var(--muted)">← too small for a light microscope</text><line x1="${X(0.2)}" x2="${X(0.2)}" y1="22" y2="100%" stroke="var(--muted)" stroke-dasharray="3 4"/>`;
+  }
   const bars = [];
   rows.forEach(([g, name]) => {
     const ms = MICROBES.filter(m => (g === 'amf' ? /Glomus|Gigaspora|Scutellospora|Acaulospora|Entrophospora/.test(m.name) : g === 'fungus' ? (m.group === 'fungus' || m.group === 'oomycete') && !/Glomus|Gigaspora|Scutellospora|Acaulospora|Entrophospora/.test(m.name) : (m.group === g || (g === 'bacterium' && m.group === 'phytoplasma') || (g === 'virus' && m.group === 'viroid')))).map(m => ({ m, r: sizeRange(m) })).filter(o => o.r);
@@ -409,19 +436,27 @@ function renderRuler() {
       let li = lanes.findIndex(end => end < a); if (li < 0) { li = lanes.length; lanes.push(0); }
       lanes[li] = b; o.lane = li;
     });
-    const h = Math.max(lanes.length, 1) * 9 + 14;
-    s += `<text class="grp" x="10" y="${y + 12}">${name}</text><line x1="${x0}" x2="${x1}" y1="${y + h - 4}" y2="${y + h - 4}" stroke="var(--line)"/>`;
-    ms.forEach(o => { const a = X(o.r[0]), b = Math.max(X(o.r[1]), a + 4); bars.push(o); s += `<rect class="bar" tabindex="0" role="button" aria-label="${esc(o.m.name)}: ${esc(o.m.size)}" data-slug="${o.m.slug}" x="${a.toFixed(1)}" y="${y + 4 + o.lane * 9}" width="${(b - a).toFixed(1)}" height="7" rx="3.5" fill="${g === 'bacterium' ? '#C24E78' : g === 'actino' ? '#5B3C99' : g === 'yeast' ? '#B5802A' : g === 'amf' ? '#3A57A8' : g === 'animal' ? '#8A6A3A' : g === 'virus' ? '#6A6A7A' : '#4E9F62'}"/>`; });
+    if (compact) { s += `<text class="grp" x="${x0}" y="${y + 10}">${name}</text>`; y += 16; }
+    const h = Math.max(lanes.length, 1) * LANE + 14;
+    if (!compact) s += `<text class="grp" x="10" y="${y + 12}">${name}</text>`;
+    s += `<line x1="${x0}" x2="${x1}" y1="${y + h - 4}" y2="${y + h - 4}" stroke="var(--line)"/>`;
+    ms.forEach(o => { const a = X(o.r[0]), b = Math.max(X(o.r[1]), a + 4); bars.push(o); s += `<rect class="bar" tabindex="0" role="button" aria-label="${esc(o.m.name)}: ${esc(o.m.size)}" data-slug="${o.m.slug}" x="${a.toFixed(1)}" y="${y + 4 + o.lane * LANE}" width="${(b - a).toFixed(1)}" height="${BH}" rx="${BH / 2}" fill="${g === 'bacterium' ? '#C24E78' : g === 'actino' ? '#5B3C99' : g === 'yeast' ? '#B5802A' : g === 'amf' ? '#3A57A8' : g === 'animal' ? '#8A6A3A' : g === 'virus' ? '#6A6A7A' : '#4E9F62'}"/>`; });
     y += h + 8;
   });
   // references
   const refs = [['Clay particle', 0.1, 2], ['Silt', 2, 50], ['Root hair (width)', 5, 20], ['Human hair (width)', 50, 100], ['Fine sand', 50, 250], ['Coarse sand', 250, 2000]];
-  s += `<text class="grp" x="10" y="${y + 12}">For comparison</text>`;
-  refs.forEach(([n, a, b], i) => { const yy = y + 4 + i * 14, xa = X(Math.max(a, 0.01)), xb = X(b); s += `<rect class="ref" x="${xa.toFixed(1)}" y="${yy}" width="${(xb - xa).toFixed(1)}" height="8" rx="4" opacity=".45"/><text x="${(xb + 6).toFixed(1)}" y="${yy + 8}" style="font-size:10.5px">${n}</text>`; });
+  if (compact) { s += `<text class="grp" x="${x0}" y="${y + 10}">For comparison</text>`; y += 16; }
+  else s += `<text class="grp" x="10" y="${y + 12}">For comparison</text>`;
+  refs.forEach(([n, a, b], i) => {
+    const yy = y + 4 + i * 14, xa = X(Math.max(a, 0.01)), xb = X(b);
+    // On the narrow drawing, put the name left of bars that end near the right edge
+    const lab = compact && xb > W * 0.62 ? `<text x="${(xa - 6).toFixed(1)}" y="${yy + 8}" text-anchor="end" style="font-size:10.5px">${n}</text>` : `<text x="${(xb + 6).toFixed(1)}" y="${yy + 8}" style="font-size:10.5px">${n}</text>`;
+    s += `<rect class="ref" x="${xa.toFixed(1)}" y="${yy}" width="${(xb - xa).toFixed(1)}" height="8" rx="4" opacity=".45"/>${lab}`;
+  });
   y += refs.length * 14 + 16;
   // axis
   s += `<line class="ax" x1="${x0}" x2="${x1}" y1="${y}" y2="${y}"/>`;
-  [[0.01, '10 nm'], [0.1, '0.1 µm'], [1, '1 µm'], [10, '10 µm'], [100, '100 µm'], [1000, '1 mm']].forEach(([v, t]) => s += `<line class="ax" x1="${X(v)}" x2="${X(v)}" y1="${y}" y2="${y + 6}"/><text class="tk" x="${X(v)}" y="${y + 19}" text-anchor="middle">${t}</text>`);
+  [[0.01, '10 nm'], [0.1, '0.1 µm'], [1, '1 µm'], [10, '10 µm'], [100, '100 µm'], [1000, '1 mm']].forEach(([v, t], i, arr) => s += `<line class="ax" x1="${X(v)}" x2="${X(v)}" y1="${y}" y2="${y + 6}"/><text class="tk" x="${X(v)}" y="${y + 19}" text-anchor="${compact && i === 0 ? 'start' : compact && i === arr.length - 1 ? 'end' : 'middle'}">${t}</text>`);
   [0.2, 0.5, 2, 5, 20, 50, 200, 500, 2000].forEach(v => { if (Math.log10(v) <= lmax) s += `<line class="ax" x1="${X(v)}" x2="${X(v)}" y1="${y}" y2="${y + 3}"/>`; });
   const H = y + 30;
   $('#ruler').innerHTML = `<svg viewBox="0 0 ${W} ${H}" role="group" aria-label="Sizes of the microbes on a log scale from 0.1 micrometre to 2 millimetres">${s.replace('height="100%"', `height="${y - 20}"`).replace('y2="100%"', `y2="${y}"`)}</svg>`;
@@ -654,7 +689,7 @@ function route() {
       state.m = m; state.view = (vw && (m.views.find(v => v.id === vw) || vw === '3d' && model3(m))) ? vw : m.views[0].id; state.mode = md || null; state.zoom = 1; state.temp = null;
       if (!onSide(m, state.side)) setSide(isGood(m) ? 'good' : 'bad');
       renderStage(); markTray();
-      const cur = $('#trayList button[aria-current]'); if (cur && sl) cur.scrollIntoView({ block: 'nearest' });
+      const cur = $('#trayList button[aria-current]'); if (cur && sl) revealInTray(cur);
     }
     document.title = `${state.m.name} · MicrobeScope`;
   } else {
@@ -683,7 +718,7 @@ function init() {
   $('#labels').onchange = e => { state.labels = e.target.checked; $('#eyepiece svg').classList.toggle('nolabels', !state.labels); };
   $('#temp').oninput = e => { state.temp = parseInt(e.target.value, 10); renderTemp(true, null); };
   $('#still').onchange = e => { state.still = e.target.checked; $('#eyepiece svg').classList.toggle('still', state.still); };
-  const step = dir => { const list = MICROBES.filter(matches); const pool = list.length ? list : MICROBES; let i = pool.indexOf(state.m); i = (i + dir + pool.length) % pool.length; pick(pool[i]); const cur = $('#trayList button[aria-current]'); if (cur) cur.scrollIntoView({ block: 'nearest' }); };
+  const step = dir => { const list = MICROBES.filter(matches); const pool = list.length ? list : MICROBES; let i = pool.indexOf(state.m); i = (i + dir + pool.length) % pool.length; pick(pool[i]); revealInTray($('#trayList button[aria-current]')); };
   $('#prev').onclick = () => step(-1); $('#next').onclick = () => step(1);
   document.addEventListener('keydown', e => {
     if (state.tab !== 'scope' || e.target.closest('input,textarea,select') || e.metaKey || e.ctrlKey || e.altKey) return;
@@ -696,6 +731,8 @@ function init() {
   $('#eyepiece').addEventListener('wheel', e => { if (!e.ctrlKey) return; e.preventDefault(); state.zoom = Math.min(3, Math.max(1, state.zoom - e.deltaY * 0.01)); renderEyepiece(); }, { passive: false });
   $('#quizOpts').onclick = e => { const b = e.target.closest('button'); if (b) answerQuiz(b.dataset.slug); };
   $('#quizNext').onclick = nextQuiz;
+  // Redraw the size ruler when the screen crosses the phone width (e.g. rotating a tablet)
+  matchMedia('(max-width:600px)').addEventListener('change', () => { if ($('#ruler').firstChild) renderRuler(); });
   $('#toTray').onclick = e => { e.preventDefault(); $('#tray').scrollIntoView({ behavior: 'smooth' }); setTimeout(() => $('#q').focus({ preventScroll: true }), 400); };
   initMix();
   $('#count').textContent = MICROBES.length;
