@@ -26,6 +26,8 @@ const rdir = r => { const z = r() * 2 - 1, a = r() * TAU, s = Math.sqrt(1 - z * 
 /* ---------- primitives ---------- */
 const S = (p, r, c, o) => Object.assign({ t: 's', p, r, c: hex(c) }, o);
 const T = (a, b, r, c, o) => Object.assign({ t: 't', a, b, r, c: hex(c) }, o);
+/* a flat leaf from base a to tip b; w is its half-width, sideways, in 3D */
+const LF = (a, b, w, c) => ({ t: 'l', a, b, w, c: hex(c) });
 /* a tube along a list of points */
 const path = (pts, r, c, o) => [Object.assign({ t: 'p', pts, rs: pts.map((p, i) => typeof r === 'function' ? r(i / (pts.length - 1)) : r), c: hex(c) }, o)];
 /* a wavy flagellum from p heading along d */
@@ -210,6 +212,40 @@ M.blobs = () => {
   for (let i = 0; i < 9; i++) P.push(S([(r() - 0.5) * 4, (r() - 0.5) * 3, (r() - 0.5) * 2.4], 0.3 + r() * 0.5, '#C98FA0'));
   return { prims: P, parts: [['body', 'Soft, round to shapeless cells with no wall']] };
 };
+/* parasitic plants */
+M.dodder = () => {
+  const P = [], r = rng(19), stem = '#5E9A48', thr = '#E8A030';
+  P.push(T([0, 2.6, 0], [0, -2.6, 0], 0.32, stem));
+  [[1.4, 1], [-0.2, -1], [-1.7, 1]].forEach(([y, s]) => { const a = [0, y, 0], b = [s * 1.5, y - 0.6, 0.3 * s]; P.push(T(a, mul(add(a, b), 0.5), 0.05, stem)); P.push(LF(mul(add(a, b), 0.5), b, [0, 0, 0.45], '#6FAE55')); });
+  // two dodder threads twining up the stem, with suckers (haustoria) pressed into it
+  [0, Math.PI].forEach((ph, j) => {
+    const pts = [];
+    for (let i = 0; i <= 90; i++) { const t = i / 90, a = t * TAU * 3.2 + ph, y = 2.4 - t * 4.8; pts.push([Math.cos(a) * 0.46, y, Math.sin(a) * 0.46]); if (i % 15 === 7) P.push(T([Math.cos(a) * 0.42, y, Math.sin(a) * 0.42], [Math.cos(a) * 0.3, y, Math.sin(a) * 0.3], 0.07, '#C77F1E')); }
+    P.push(...path(pts, 0.075, thr));
+    // a loose thread reaching out for the next host
+    const e = pts[j ? 25 : 60], out = [];
+    for (let i = 0; i <= 20; i++) { const t = i / 20; out.push([e[0] + (j ? -1 : 1) * t * 2.4, e[1] - Math.sin(t * Math.PI) * 0.9 + t * 0.6, e[2] + t * 0.8]); }
+    P.push(...path(out, 0.07, thr));
+  });
+  // small clusters of pale flowers on the threads
+  [[0.46, 0.9, 0], [-0.46, -0.8, 0.1], [0.1, -1.9, 0.46]].forEach(c => { for (let i = 0; i < 9; i++) P.push(S(add(c, mul(rdir(r), 0.22)), 0.1, '#F7F0D8')); });
+  return { prims: P, parts: [['thr', 'Leafless yellow-orange threads twine round the host stem'], ['hau', 'Small suckers (haustoria) press into the stem and draw its sap'], ['fl', 'Clusters of tiny pale flowers'], ['host', 'Green host stem']] };
+};
+M.mistletoe = () => {
+  const P = [], r = rng(23), leaf = '#5C7A2A', st = '#7E7A42';
+  P.push(...path([[-3.2, 1.4, -0.3], [-1, 0.9, 0], [1, 0.6, 0.1], [3.2, 0.9, 0.3]], 0.3, '#7A5A3C'));
+  P.push(S([0, 0.62, 0.05], 0.55, '#8C7048'));
+  // the mistletoe's own stems, forking, with thick leaves in pairs
+  const grow = (p, d, n, depth) => {
+    const q = add(p, mul(d, 0.9)); P.push(T(p, q, 0.09 - depth * 0.015, st));
+    const [, U] = basis(d);
+    [1, -1].forEach(s => { const side = nrm(add(mul(U, s), mul(d, 0.5))); P.push(LF(q, add(q, mul(side, 1.05)), mul(nrm(cross(side, [0, 0, 1])), 0.28 + r() * 0.06), leaf)); });
+    if (depth === 2) for (let i = 0; i < 4; i++) { const f = add(q, mul(rdir(r), 0.15)), fd = nrm(add(add(d, [0, -0.6, 0.5]), mul(rdir(r), 0.7))); P.push(T(f, add(f, mul(fd, 0.6)), 0.085, '#D2463A')); P.push(S(add(f, mul(fd, 0.68)), 0.09, '#F2C14E')); }
+    if (depth < 2) [-0.55, 0.55].forEach(k => grow(q, nrm(add(d, mul(U, k))), n, depth + 1));
+  };
+  [[-0.6, -1, 0.2], [0.5, -1, -0.2], [0.1, -0.6, 0.9]].forEach(d => grow([0, 0.3, 0], nrm(d), 0, 0));
+  return { prims: P, parts: [['host', 'Host tree branch'], ['hau', 'Swollen joint where the mistletoe roots into the branch'], ['lf', 'Its own thick, leathery leaves'], ['fl', 'Red tube-shaped flowers']] };
+};
 /* viruses */
 M.helixRod = o => {
   const P = [], L = o.L || 6, R0 = o.R || 0.42, per = 12, turns = Math.round(L / 0.2);
@@ -251,6 +287,7 @@ function modelFor(m, info) {
   if (g === 'virus' || g === 'viroid') return g === 'viroid' ? M.viroid() : M.ico({});
   if (g === 'phytoplasma') return M.blobs();
   if (g === 'animal') return M.nematode();
+  if (g === 'plant') return /^Cuscuta/.test(n) || /thread/i.test(look) ? M.dodder() : M.mistletoe();
   if (g === 'bacterium' || g === 'mix') {
     if (/^(Anabaena|Cyanobacteria|Nostoc|Trichormus)/.test(n)) return M.filament();
     const f = info.field || '', units = (f.match(/class="u /g) || []).length || 1, fla = (f.match(/class="fla"/g) || []).length / units;
@@ -283,7 +320,7 @@ function mount(host, model, opt) {
   host.innerHTML = `<canvas class="m3d" tabindex="0" role="img" aria-label="${(opt.aria || '3D model').replace(/"/g, '&quot;')}. Drag or use the arrow keys to turn it."></canvas>`;
   const cv = host.firstChild, ctx = cv.getContext('2d');
   // fit the model into the field
-  let maxr = 0; model.prims.forEach(q => { if (q.t === 's') maxr = Math.max(maxr, len(q.p) + q.r); else if (q.t === 'p') q.pts.forEach((p, i) => { maxr = Math.max(maxr, len(p) + q.rs[i]); }); else maxr = Math.max(maxr, len(q.a) + q.r, len(q.b) + q.r); });
+  let maxr = 0; model.prims.forEach(q => { if (q.t === 's') maxr = Math.max(maxr, len(q.p) + q.r); else if (q.t === 'l') maxr = Math.max(maxr, len(q.a), len(q.b) + len(q.w) * 0.3); else if (q.t === 'p') q.pts.forEach((p, i) => { maxr = Math.max(maxr, len(p) + q.rs[i]); }); else maxr = Math.max(maxr, len(q.a) + q.r, len(q.b) + q.r); });
   let yaw = opt.yaw == null ? 0.6 : opt.yaw, pitch = opt.pitch == null ? -0.35 : opt.pitch, zoom = opt.zoom || 1, raf = 0, dragging = false, last = null, alive = true, idle = 0;
   const W = 340, H = 284, CX = 170, CY = 140, RF = 124;
   function size() { const dpr = Math.min(2, global.devicePixelRatio || 1), w = cv.clientWidth || W; cv.width = Math.round(w * dpr); cv.height = Math.round(w * H / W * dpr); }
@@ -295,8 +332,10 @@ function mount(host, model, opt) {
     const bg = ctx.createRadialGradient(CX - 30, CY - 40, 10, CX, CY, RF); bg.addColorStop(0, '#34404B'); bg.addColorStop(1, '#151B21');
     ctx.save(); ctx.beginPath(); ctx.arc(CX, CY, RF, 0, TAU); ctx.clip(); ctx.fillStyle = bg; ctx.fillRect(0, 0, W, H);
     const sc = RF * 0.86 / maxr * zoom, cy = Math.cos(yaw), sy = Math.sin(yaw), cp = Math.cos(pitch), sp = Math.sin(pitch);
-    const tf = p => { const x = p[0] * cy + p[2] * sy, z0 = -p[0] * sy + p[2] * cy, y = p[1] * cp - z0 * sp, z = p[1] * sp + z0 * cp, f = 6 / (6 - z / maxr); return [CX + x * sc * f, CY + y * sc * f, z / maxr, f]; };
-    const items = model.prims.map(q => { if (q.t === 's') { const P = tf(q.p); return { q, P, z: P[2] }; } if (q.t === 'p') { const Ps = q.pts.map(tf); return { q, Ps, z: Ps.reduce((a, p) => a + p[2], 0) / Ps.length }; } const A = tf(q.a), B = tf(q.b); return { q, A, B, z: (A[2] + B[2]) / 2 }; });
+    const rot = p => { const x = p[0] * cy + p[2] * sy, z0 = -p[0] * sy + p[2] * cy; return [x, p[1] * cp - z0 * sp, p[1] * sp + z0 * cp]; };
+    const tf = p => { const [x, y, z] = rot(p), f = 6 / (6 - z / maxr); return [CX + x * sc * f, CY + y * sc * f, z / maxr, f]; };
+    const items = model.prims.map(q => { if (q.t === 's') { const P = tf(q.p); return { q, P, z: P[2] }; } if (q.t === 'l') { const m = mul(add(q.a, q.b), 0.5), A = tf(q.a), B = tf(q.b), L = tf(add(m, q.w)), R = tf(sub(m, q.w)), nz = Math.abs(rot(nrm(cross(sub(q.b, q.a), q.w)))[2]); return { q, A, B, L, R, nz, z: (A[2] + B[2]) / 2 }; }
+      if (q.t === 'p') { const Ps = q.pts.map(tf); return { q, Ps, z: Ps.reduce((a, p) => a + p[2], 0) / Ps.length }; } const A = tf(q.a), B = tf(q.b); return { q, A, B, z: (A[2] + B[2]) / 2 }; });
     items.sort((a, b) => a.z - b.z);
     items.forEach(it => {
       const q = it.q, fog = Math.max(0, Math.min(0.45, (0.4 - it.z) * 0.32)), base = mixc(q.c, BG, fog);
@@ -305,6 +344,13 @@ function mount(host, model, opt) {
         const g = ctx.createRadialGradient(x - r * 0.38, y - r * 0.42, r * 0.08, x, y, r);
         g.addColorStop(0, css(mixc(base, WHITE, 0.55), q.glass ? 0.75 : 1)); g.addColorStop(0.55, css(base, q.glass ? 0.7 : 1)); g.addColorStop(1, css(mixc(base, BLACK, 0.45), q.glass ? 0.75 : 1));
         ctx.fillStyle = g; ctx.beginPath(); ctx.arc(x, y, r, 0, TAU); ctx.fill();
+      } else if (q.t === 'l') {
+        // leaf: brighter when it faces you, darker when seen edge-on
+        const { A, B, L, R, nz } = it, mx = (A[0] + B[0]) / 2, my = (A[1] + B[1]) / 2;
+        const col = mixc(base, nz > 0.5 ? WHITE : BLACK, nz > 0.5 ? (nz - 0.5) * 0.25 : (0.5 - nz) * 0.6);
+        ctx.fillStyle = css(col); ctx.strokeStyle = css(mixc(col, BLACK, 0.35)); ctx.lineWidth = 0.8;
+        ctx.beginPath(); ctx.moveTo(A[0], A[1]); ctx.quadraticCurveTo(2 * L[0] - mx, 2 * L[1] - my, B[0], B[1]); ctx.quadraticCurveTo(2 * R[0] - mx, 2 * R[1] - my, A[0], A[1]); ctx.fill(); ctx.stroke();
+        ctx.strokeStyle = css(mixc(col, WHITE, 0.25)); ctx.lineWidth = 0.7; ctx.beginPath(); ctx.moveTo(A[0], A[1]); ctx.lineTo(B[0], B[1]); ctx.stroke();
       } else if (q.t === 'p') {
         // a whole thread in three passes, so its joints do not show
         ctx.lineCap = 'round'; ctx.lineJoin = 'round';
