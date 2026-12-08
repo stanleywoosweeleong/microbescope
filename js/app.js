@@ -304,7 +304,13 @@ function renderStage() {
   if (m.extraWarn) warns.push(`<div class="warnbox">${WARN_IC}<div><b>Handle with care:</b> ${sciText(m.extraWarn)}</div></div>`);
   if (warns.length) H += `<div class="sec">${warns.join('')}</div>`;
   if (!m.facts && !(m.fw && !a.taxonomy) && a.functions && a.functions.length) H += `<div class="sec"><h3>What it does on the farm</h3><div class="jobs">${[...new Set(a.functions.map(f => FN[f] || f))].map(f => `<span class="job">${esc(f)}</span>`).join('')}</div>${a.benefits && a.benefits.length ? `<ul style="margin-top:10px">${a.benefits.map(b => `<li>${sciText(b)}</li>`).join('')}</ul>` : ''}</div>`;
-  if (typeof m.id === 'number' && (a.avoid_with || a.pesticide_compat)) H += `<div class="sec"><h3>In the spray tank</h3><div class="facts">${a.avoid_with && a.avoid_with.length ? `<div class="fact"><b>Keep away from</b><span>${esc(cap1(a.avoid_with.join(', ')))}</span></div>` : ''}${a.pesticide_compat ? `<div class="fact"><b>With pesticides</b><span>${esc({ safe: 'Tolerates most', caution: 'Use with care: jar-test first', avoid: 'Sensitive: keep apart', 'avoid copper': 'Keep away from copper' }[a.pesticide_compat] || a.pesticide_compat)}</span></div>` : ''}</div><p style="margin-top:8px"><a href="#/mix/${m.slug}/-/none">Check a tank mix with it →</a></p></div>`;
+  if (typeof m.id === 'number') {
+    const ev = ADD_KEYS.map(k => [k, evidAdd(m, k)]).filter(x => x[1] && x[1].rating !== 'unknown');
+    const nameOf = k => ADDS.find(x => x[0] === k)[1].split(' (')[0].toLowerCase();
+    const grp = (lv, t) => { const ks = ev.filter(x => lv.includes(x[1].rating)).map(x => nameOf(x[0])); return ks.length ? `<div class="fact"><b>${t}</b><span>${esc(cap1(ks.join(', ')))}</span></div>` : ''; };
+    const body = grp(['bad'], 'Keep away from') + grp(['care'], 'Use with care') + grp(['ok', 'good'], 'Mixes with');
+    H += `<div class="sec"><h3>In the spray tank</h3><div class="facts">${body || '<div class="fact"><b>Not tested</b><span>We found no published tank-mix tests for this microbe. Jar-test any mix first.</span></div>'}</div><p class="small-note" style="margin-top:6px">From published trials and product labels.</p><p style="margin-top:8px"><a href="#/mix/${m.slug}/-/none">Check a tank mix with it →</a></p></div>`;
+  }
   if (a.temp || a.ph) H += `<div class="sec"><h3>Where it grows best</h3><div class="facts">${a.temp ? `<div class="fact"><b>Temperature</b>${rangeBar(a.temp.min, a.temp.opt, a.temp.max, 0, 60, '°C')}</div>` : ''}${a.ph ? `<div class="fact"><b>Soil pH</b>${rangeBar(a.ph.min, a.ph.opt, a.ph.max, 3, 10, '')}</div>` : ''}</div></div>`;
   if (a.application && a.application.length) H += `<div class="sec"><h3>How it is applied</h3><p>${a.application.map(esc).join(' · ')}</p>${a.paddy_niche ? `<p class="small-note" style="margin-top:6px">In rice paddies: ${esc(a.paddy_niche)}</p>` : ''}</div>`;
   if (a.documentedCrops && a.documentedCrops.length) H += `<div class="sec"><h3>Crops with records</h3><p>${a.documentedCrops.map(esc).join(', ')}</p></div>`;
@@ -395,7 +401,6 @@ function answerQuiz(sl) {
 }
 
 /* ---------- Tank mix ---------- */
-const SYN = window.AMIS_SYN || [];
 const AMF_RE = /^(Glomus|Gigaspora|Scutellospora|Acaulospora|Rhizophagus|Funneliformis)\b/;
 const ADDS = [
   ['none', 'Nothing else (plain water)'],
@@ -413,56 +418,78 @@ const ADDS = [
 const PESTS = ['copper', 'fungicide', 'metalaxyl', 'insecticide', 'nematicide', 'antibiotic', 'herbicide'];
 const MIXABLE = MICROBES.filter(m => typeof m.id === 'number').slice().sort((a, b) => a.name.localeCompare(b.name));
 const mix = { a: null, b: null, c: 'none' };
-function synHits(label, m) {
-  if (/all biological agents/i.test(label)) return true;
-  return label.replace(/\([^)]*\)/g, '').split('/').map(t => t.trim()).filter(Boolean).some(tok => {
-    if (tok === 'AMF') return AMF_RE.test(m.name);
-    if (/\bspp\.?$/.test(tok) || !tok.includes(' ')) return m.name.split(' ')[0] === tok.split(' ')[0];
-    return m.name === tok || m.name.startsWith(tok + ' ');
-  });
-}
 const isFungal = m => (m.group === 'fungus' || m.group === 'yeast' || m.group === 'oomycete') && !AMF_RE.test(m.name);
 const makesAntifungal = m => (m.group === 'bacterium' || m.group === 'actino') && m.amis.functions.includes('antifungal');
 const gramOf = m => drawing(m, m.views[0]).gram;
-/* What the additive does to one microbe: {lvl:'ok'|'care'|'bad', why, state} */
-function addEffect(m, key) {
-  const A = ADDS.find(x => x[0] === key), a = m.amis, nm = m.name;
-  if (key === 'none') return null;
-  if (key === 'chlorine') return { lvl: 'care', state: 'weak', why: `Chlorine in tap water kills microbes, including ${nm}. Use rain, well or borehole water, or let tap water stand uncovered overnight before mixing.` };
-  if ((a.avoid_with || []).some(x => A[2].test(x))) {
-    const s = A[3] && SYN.find(x => x.rating === 'avoid' && A[3].test(x.a) && synHits(x.b, m));
-    return { lvl: 'bad', state: 'dead', why: `AMIS lists ${A[1].split(' (')[0].toLowerCase()} among the things to keep away from ${nm}.` + (s ? ' ' + s.mechanism : '') };
-  }
-  const s = A[3] && SYN.find(x => x.rating === 'avoid' && A[3].test(x.a) && synHits(x.b, m));
-  if (s) return { lvl: 'bad', state: 'dead', why: s.mechanism };
-  if (PESTS.includes(key)) {
-    if (a.pesticide_compat === 'avoid' || a.pesticide_compat === 'avoid copper' && key === 'copper') return { lvl: 'care', state: 'weak', why: `AMIS rates ${nm} as sensitive to pesticides in general. Keep it out of pesticide tanks, or spray days apart.` };
-    if (a.pesticide_compat === 'caution') return { lvl: 'care', state: 'ok', why: `It is not on the AMIS list of things to avoid with ${nm}, but AMIS rates it "use with care" around pesticides. Do the jar test first.` };
-    return { lvl: 'ok', state: 'ok', why: `AMIS rates ${nm} as tolerant of most pesticides, and this one is not on its avoid list. Still mix just before spraying.` };
-  }
-  return { lvl: 'ok', state: 'ok', why: `Nothing in AMIS says ${nm} is harmed by this.` };
+/* ---- Published evidence (data/compat.js), checked against papers, extension guides and product labels ---- */
+const EVID = window.MS_COMPAT || [];
+const SYNONYM = { Rhizophagus: 'Glomus', Funneliformis: 'Glomus', Cordyceps: 'Isaria', Paecilomyces: 'Purpureocillium', Serendipita: 'Piriformospora', Verticillium: 'Lecanicillium', Bt: 'Bacillus thuringiensis', 'Rhizophagus irregularis': 'Glomus intraradices', 'Funneliformis mosseae': 'Glomus mosseae', 'Cordyceps fumosorosea': 'Isaria fumosorosea', 'Paecilomyces lilacinus': 'Purpureocillium lilacinum', 'Serendipita indica': 'Piriformospora indica', 'Verticillium lecanii': 'Lecanicillium lecanii', 'Azolla-Anabaena': 'Anabaena azollae', Azolla: 'Anabaena azollae' };
+/* How closely an evidence term names this microbe: 3 species, 2 genus, 1 group, 0 no match. */
+function termFit(term, m) {
+  return Math.max(...term.replace(/\([^)]*\)/g, '').split(/\s*[\/,]\s*|\s+or\s+/).map(t => t.trim()).filter(Boolean).map(t => {
+    t = SYNONYM[t] || t;
+    const g0 = t.split(' ')[0]; let tg = SYNONYM[g0] ? SYNONYM[g0] + t.slice(g0.length) : t;
+    const mg = m.name.split(' ')[0], mn = m.name.replace(/ (var|subsp)\. /, ' ');
+    tg = tg.replace(/ (var|subsp)\. /, ' ');
+    if (/^(all|all microbes|all biological agents|biological agents|microbial inoculants|biologicals?|biological products)$/i.test(tg)) return 0.5;
+    if (/^(AMF|arbuscular mycorrhizal fungi|mycorrhiza[el]?)$/i.test(tg)) return AMF_RE.test(m.name) ? 1 : 0;
+    if (/^(yeasts?)$/i.test(tg)) return m.group === 'yeast' ? 1 : 0;
+    if (/^cyanobacteria$/i.test(tg)) return /^(Cyanobacteria|Anabaena)/.test(m.name) ? 1 : 0;
+    if (/^(EM|effective microorganisms)/i.test(tg)) return /^(Consortium: )?EM\b/.test(m.name) ? 2 : 0;
+    if (/^(nitrifiers|nitrifying bacteria)$/i.test(tg)) return /^(Nitrosomonas|Nitrobacter)/.test(m.name) ? 1 : 0;
+    if (/^(rhizobia)$/i.test(tg)) return /^(Rhizobium|Bradyrhizobium|Sinorhizobium|Mesorhizobium)/.test(m.name) ? 1 : 0;
+    if (/^(lactic acid bacteria|LAB)$/i.test(tg)) return /^Lactobacillus/.test(m.name) ? 1 : 0;
+    if (/\bspp?\.?$/.test(tg) || !tg.includes(' ')) return mg === tg.split(' ')[0] ? 2 : /^(Rhizobium|Bradyrhizobium)$/.test(tg) && /^(Sinorhizobium|Mesorhizobium)/.test(mg) ? 1 : 0;
+    return mn === tg || mn.startsWith(tg + ' ') ? 3 + tg.length / 1000 : 0;
+  }), 0);
 }
-/* What the two microbes do to each other: {lvl, why, use, rel, prod} */
+const ADD_KEYS = ['copper', 'fungicide', 'metalaxyl', 'insecticide', 'nematicide', 'antibiotic', 'herbicide', 'urea', 'nitrif', 'chlorine'];
+function evidFor(A, B) {
+  let best = null, bs = 0;
+  EVID.forEach(e => {
+    if (ADD_KEYS.includes(e.b)) return;
+    const s1 = Math.min(termFit(e.a, A), termFit(e.b, B)), s2 = Math.min(termFit(e.a, B), termFit(e.b, A));
+    const s = Math.max(s1, s2) && (Math.max(s1, s2) * 10 + (s1 >= s2 ? termFit(e.a, A) + termFit(e.b, B) : termFit(e.a, B) + termFit(e.b, A)));
+    if (s > bs) { bs = s; best = e; }
+  });
+  return best;
+}
+function evidAdd(m, key) {
+  let best = null, bs = 0;
+  EVID.forEach(e => { if (e.b !== key) return; let s = termFit(e.a, m); if (s && e.rating !== 'unknown') s += 10; if (s > bs) { bs = s; best = e; } });
+  return best;
+}
+const srcHtml = e => !e ? '' : (e.note && e.rating !== 'unknown' ? `<span class="srcs"><b>Evidence:</b> ${esc(e.note)}</span>` : '') + (e.sources && e.sources.length ? '<span class="srcs"><b>Sources:</b> ' + e.sources.map(s => `<a href="${esc(s.url)}" target="_blank" rel="noopener">${esc(s.title)}</a>`).join('; ') + '</span>' : '');
+const STATE_OF = { good: 'ok', ok: 'ok', care: 'weak', bad: 'dead' };
+/* What the additive does to one microbe: {lvl:'ok'|'care'|'bad', why, state, ev} */
+function addEffect(m, key) {
+  if (key === 'none') return null;
+  const A = ADDS.find(x => x[0] === key), nm = m.name, e = evidAdd(m, key);
+  if (e && e.rating !== 'unknown') {
+    const lvl = e.rating === 'good' ? 'ok' : e.rating;
+    return { lvl, state: e.state || STATE_OF[lvl], why: e.why, ev: e };
+  }
+  const listed = (m.amis.avoid_with || []).some(x => A[2] && A[2].test(x));
+  return { lvl: 'care', state: 'ok', unknown: true, ev: e, why: `We found no published test of ${nm} with ${A[1].split(' (')[0].toLowerCase()}.` + (listed ? ' AMIS lists it among things to keep away from this microbe, but we could not confirm that.' : '') + ' Do the jar test, or spray them a few days apart.' };
+}
+/* What the two microbes do to each other: {lvl, why, rel, prod, ev} */
 function pairEffect(A, B) {
   if (A === B) return { lvl: 'ok', why: 'These are the same microbe.', rel: 'meet' };
-  const s = SYN.find(x => (synHits(x.a, A) && synHits(x.b, B)) || (synHits(x.a, B) && synHits(x.b, A)));
-  if (s) {
-    const lvl = { strong: 'good', moderate: 'good', neutral: 'ok', avoid: 'bad' }[s.rating] || 'ok';
-    let rel = 'meet', prod = null;
-    if (s.rating === 'avoid') { rel = 'zone'; prod = makesAntifungal(A) || A.group === 'actino' ? 'a' : 'b'; }
-    return { lvl, rating: s.rating, why: s.mechanism, use: s.use, rel, prod, src: true };
-  }
+  const e = evidFor(A, B);
   const tri = m => m.name.startsWith('Trichoderma');
-  if (tri(A) !== tri(B) && (tri(A) ? isFungal(B) : isFungal(A))) return { lvl: 'care', rel: 'over', prod: tri(A) ? 'a' : 'b', why: `Trichoderma attacks other fungi, and on a dish it often grows over ${tri(A) ? B.name : A.name}. Apply them at different times or to different places (Trichoderma to the soil, the other to leaves).` };
-  if (makesAntifungal(A) && isFungal(B) || makesAntifungal(B) && isFungal(A)) {
-    const P = makesAntifungal(A) && isFungal(B) ? A : B, F = P === A ? B : A;
-    return { lvl: 'care', rel: 'zone', prod: P === A ? 'a' : 'b', why: `${P.name} makes antifungal compounds, and they can hold back ${F.name} too. AMIS has no record of this pair, so test them on one dish first, or apply them a few days apart.` };
+  /* how the fight would look on a dish, if there is one */
+  const fight = () => {
+    if (tri(A) !== tri(B) && (tri(A) ? isFungal(B) : isFungal(A))) return { rel: 'over', prod: tri(A) ? 'a' : 'b' };
+    if (makesAntifungal(A) || A.group === 'actino') return { rel: 'zone', prod: 'a' };
+    if (makesAntifungal(B) || B.group === 'actino') return { rel: 'zone', prod: 'b' };
+    return { rel: 'zone', prod: isFungal(B) ? 'a' : 'b' };
+  };
+  if (e && e.rating !== 'unknown') {
+    const f = e.rating === 'bad' || e.rating === 'care' && /inhibit|zone|overgr|antagon|suppress|kill|parasit/i.test(e.why + ' ' + e.note) ? fight() : { rel: 'meet', prod: null };
+    return Object.assign({ lvl: e.rating, why: e.why, ev: e }, f);
   }
-  if (A.group === 'actino' && makesAntifungal(A) && gramOf(B) === 'neg' || B.group === 'actino' && makesAntifungal(B) && gramOf(A) === 'neg') {
-    const P = A.group === 'actino' ? A : B;
-    return { lvl: 'care', rel: 'zone', prod: P === A ? 'a' : 'b', why: `${P.name} makes antibiotics, and Gram-negative bacteria like ${P === A ? B.name : A.name} are often sensitive to them. Test them on one dish first.` };
-  }
-  return { lvl: 'ok', rel: 'meet', why: 'AMIS has no record of a problem with this pair. They should mix, but the jar test will tell.' };
+  const f = (tri(A) !== tri(B) && (tri(A) ? isFungal(B) : isFungal(A))) || (makesAntifungal(A) && isFungal(B)) || (makesAntifungal(B) && isFungal(A)) ? fight() : { rel: 'meet', prod: null };
+  return Object.assign({ lvl: 'care', unknown: true, ev: e, why: `We found no published test of ${A.name} with ${B.name}.` + (f.rel !== 'meet' ? ` ${tri(A) || tri(B) ? 'Trichoderma attacks many other fungi' : (makesAntifungal(A) ? A.name : B.name) + ' makes antifungal compounds'}, so a clash is possible.` : '') + ' Test them on one dish first, or apply them at different times or places.' }, f);
 }
 const PLATE_COL = [[/^Trichoderma/, '#4E9F62', 'fungus', '#B9D9A8'], [/^(Beauveria|Lecanicillium|Pochonia|Clonostachys|Piriformospora|Mortierella|Pythium|Hirsutella)/, '#F1EDDF', 'fungus', '#FFFFFF'], [/^Isaria/, '#E3B9C4', 'fungus'], [/^Metarhizium/, '#6E8B3D', 'fungus'], [/^Purpureocillium/, '#B48AB4', 'fungus'], [/^Aspergillus/, '#2E2B28', 'fungus', '#6A645A'], [/^Penicillium/, '#5D8F8A', 'fungus'], [/^Serratia/, '#C8443A', 'bact'], [/^(Rhodopseudomonas|Rhodobacter)/, '#B5473F', 'bact'], [/^(Cyanobacteria|Anabaena)/, '#3F7F4A', 'bact'], [/^Pseudomonas/, '#E8E4B4', 'bact'], [/^Chryseobacterium/, '#E8C04A', 'bact'], [/^Micromonospora/, '#D98A3A', 'bact'], [/^(Streptomyces|Nocardia|Frankia)/, '#CFCBC0', 'bact']];
 function plateLook(m) {
@@ -503,7 +530,8 @@ function renderMix() {
   const worst = lvls.length ? lvls.reduce((x, y) => rank[y] > rank[x] ? y : x) : 'ok';
   const head = { good: B ? 'Good partners' : 'Fine', ok: 'Should mix fine', care: 'Use with care: test first', bad: 'Keep them apart' }[worst];
   const what = [A.name, B && B.name, key !== 'none' && ADDS.find(x => x[0] === key)[1].split(' (')[0].toLowerCase()].filter(Boolean);
-  const sub = worst === 'bad' ? 'Do not put these in one tank.' : worst === 'care' ? 'Do the jar test below before you fill the tank.' : worst === 'good' ? (pr && pr.use ? pr.use : 'AMIS rates this pair as working well together.') : 'Nothing in AMIS says these clash.';
+  const unk = [pr, ea, eb].filter(x => x && x.lvl !== 'ok' && x.lvl !== 'good').every(x => x.unknown) && [pr, ea, eb].some(x => x && x.unknown);
+  const sub = worst === 'bad' ? 'Do not use these together.' : worst === 'care' ? (unk ? 'We found no published test of this mix. Do the jar test below before you fill the tank.' : 'Do the jar test below before you fill the tank.') : worst === 'good' ? 'Published trials show they work well together.' : 'Published tests found no harm.';
   $('#mixVerdict').innerHTML = !B && key === 'none' ? `<div class="verdict ok"><b>What else goes in the tank?</b><span>Choose a second microbe or a farm input above to check them together.</span></div>` : `<div class="verdict ${worst}"><b>${head}</b><span>${sciText(what.join(' + '))}. ${sciText(sub)}</span></div>`;
   // the drop
   const items = [{ m: A, state: ea ? ea.state : 'ok' }].concat(B && B !== A ? [{ m: B, state: eb ? eb.state : 'ok' }] : []);
@@ -521,16 +549,16 @@ function renderMix() {
     const fake = { id: k, name: 'Dish test' }, view = { id: 'dish', label: 'Dish test', draw: V.dual({ a, b, rel, prod, names, magText: 'Dish test, after 3–5 days' }) };
     $('#mixDish').innerHTML = eyepiece(fake, view, 'plate', 1, { aria: `Dish test of ${A.name} and ${B.name}` });
     const dead = [a, b].filter(x => x.state === 'dead').length;
-    $('#mixDishCap').innerHTML = '<b>The two microbes on one dish.</b> ' + (dead ? 'A microbe killed in the tank does not grow from the drop.' : rel === 'zone' ? 'A clear gap means one microbe holds the other back.' : rel === 'over' ? 'One fungus grows over the other.' : 'They grow up to each other and share the dish.') + ((a.state === 'nogrow' || b.state === 'nogrow') ? ' Mycorrhizal fungi only grow on living roots, so check their spores under the microscope instead.' : '');
+    $('#mixDishCap').innerHTML = '<b>The two microbes on one dish.</b> ' + (dead ? 'A microbe killed in the tank does not grow from the drop.' : rel === 'zone' ? 'A clear gap means one microbe holds the other back.' : rel === 'over' ? 'One fungus grows over the other.' : 'They grow up to each other and share the dish.') + (pr.unknown ? ' No published dish test was found for this pair, so this shows what to look for on yours.' : '') + ((a.state === 'nogrow' || b.state === 'nogrow') ? ' Mycorrhizal fungi only grow on living roots, so check their spores under the microscope instead.' : '');
   }
   // reasons
   let W = '<div class="facts mix-why">';
-  if (pr) W += `<div class="fact"><b>${esc(shortName(A))} with ${esc(shortName(B))}</b><span>${sciText(pr.why)}${pr.use && pr.lvl !== 'good' ? ' ' + sciText(pr.use) : ''}${pr.src ? ' <i class="small-note">(AMIS pair table: ' + esc(pr.rating) + ')</i>' : ''}</span></div>`;
-  [[A, ea], [B, eb]].forEach(([m, e]) => { if (m && e && !(m === B && B === A)) W += `<div class="fact"><b>${esc(shortName(m))} with ${esc(ADDS.find(x => x[0] === key)[1].split(' (')[0].toLowerCase())}</b><span>${sciText(e.why)}</span></div>`; });
+  if (pr) W += `<div class="fact"><b>${esc(shortName(A))} with ${esc(shortName(B))}</b><span>${sciText(pr.why)}${srcHtml(pr.ev)}</span></div>`;
+  [[A, ea], [B, eb]].forEach(([m, e]) => { if (m && e && !(m === B && B === A)) W += `<div class="fact"><b>${esc(shortName(m))} with ${esc(ADDS.find(x => x[0] === key)[1].split(' (')[0].toLowerCase())}</b><span>${sciText(e.why)}${srcHtml(e.ev)}</span></div>`; });
   const tmax = Math.min(...[A, B].filter(m => m && m.amis.temp).map(m => m.amis.temp.max));
   if (isFinite(tmax)) W += `<div class="fact"><b>Tank water</b><span>Keep the tank below ${tmax} °C and spray it the same day. In the sun a tank can get hot enough to kill microbes.</span></div>`;
   W += '</div>';
-  $('#mixWhy').innerHTML = W + `<p class="small-note" style="margin-top:8px">Compatibility facts from AMIS. Always follow the product label.</p>`;
+  $('#mixWhy').innerHTML = W + `<p class="small-note" style="margin-top:8px">Checked against published trials, extension guides and product labels (December 2026). Results depend on the strain, the product and the rate, so always follow the product label.</p>`;
   const h = `#/mix/${A.slug}/${B ? B.slug : '-'}/${key}`;
   if (state.tab === 'mix' && location.hash !== h) history.replaceState(null, '', h);
 }
@@ -616,5 +644,5 @@ function init() {
   if (!state.view) { state.view = state.m.views[0].id; renderStage(); }
 }
 init();
-window.MS_debug = { MICROBES, eyepiece, drawing };
+window.MS_debug = { MICROBES, eyepiece, drawing, pairEffect, addEffect, evidFor, evidAdd, MIXABLE };
 })();
