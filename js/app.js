@@ -363,7 +363,7 @@ function factsHtml(m, F, d0) {
   const gram = g === 'pos' ? 'Gram-positive (purple)' : g === 'neg' ? 'Gram-negative (pink)' : g === 'var' ? 'Gram-variable' : null;
   const NOSRC = /^(no (source|measured|reliable)|not (listed|verified|given|found)|n\/a$)/i;
   const row = (k, v) => v && !NOSRC.test(String(v).trim()) ? `<div class="fact"><b>${k}</b><span>${sciText(cap1(String(v)))}</span></div>` : '';
-  let H = `<div class="sec mix-why"><div class="facts">` + row('Size', c.size && !NOSRC.test(c.size.trim()) ? c.size : m.size) + row('Gram stain', gram) + row('Shape', [c.shape, c.arrangement].filter(Boolean).join(', ')) + row('Spores', c.spores) + row('Moves', c.motility) + row('Colony', c.colony) + row('Oxygen', OXY[F.oxygen] || F.oxygen) + row('Lives in', F.habitat) + `</div>${srcLinks(c.sources)}</div>`;
+  let H = `<div class="sec mix-why"><div class="facts">` + row('Size', c.size && !NOSRC.test(c.size.trim()) ? c.size : m.size && m.size + ' (approximate, as drawn; no sourced measurement found)') + row('Gram stain', gram) + row('Shape', [c.shape, c.arrangement].filter(Boolean).join(', ')) + row('Spores', c.spores) + row('Moves', c.motility) + row('Colony', c.colony) + row('Oxygen', OXY[F.oxygen] || F.oxygen) + row('Lives in', F.habitat) + `</div>${srcLinks(c.sources)}</div>`;
   const cur = binomial(F.name);
   if (F.nameNote || (cur && cur !== binomial(F.amisName))) H += `<div class="sec"><p class="small-note">${cur && cur !== binomial(F.amisName) ? `Current name: <i>${esc(cur)}</i>. ` : ''}${sciText(F.nameNote)}</p></div>`;
   if (m.extra) H += `<div class="sec"><p>${sciText(m.extra)}</p></div>`;
