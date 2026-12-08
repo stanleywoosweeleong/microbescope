@@ -144,14 +144,29 @@ function rangeBar(lo, opt, hi, min, max, unit) {
 const WARN_IC = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3 2 20h20L12 3z"/><path d="M12 10v4M12 17.5v.01"/></svg>';
 
 /* ---------- State ---------- */
-const state = { tab: 'scope', m: MICROBES.find(m => m.name === 'Bacillus subtilis') || MICROBES[0], view: null, mode: null, zoom: 1, labels: true, still: false, kind: 'all', job: 'any', q: '' };
+const state = { tab: 'scope', m: MICROBES.find(m => m.name === 'Bacillus subtilis') || MICROBES[0], view: null, mode: null, zoom: 1, labels: true, still: false, kind: 'all', job: 'any', q: '', side: 'good' };
 
 /* ---------- Slide tray ---------- */
 const KINDS = [['all', 'All'], ['bacterium', 'Bacteria'], ['actino', 'Actinomycetes'], ['fungus', 'Fungi'], ['yeast', 'Yeasts'], ['virus', 'Viruses'], ['animal', 'Nematodes'], ['other', 'Others']];
-const JOBS = [['any', 'Any job'], ['nitrogen_fixation', 'Fix nitrogen'], ['phosphate', 'Free phosphorus'], ['antifungal', 'Fight disease'], ['insect_control', 'Kill insects'], ['nematode_control', 'Nematodes'], ['mycorrhizal', 'Mycorrhiza'], ['compost_activator', 'Compost'], ['pathogen', 'Crop disease'], ['spoiler', 'Spoils ferments']];
+const JOBS = { good: [['any', 'Any job'], ['nitrogen_fixation', 'Fix nitrogen'], ['phosphate', 'Free phosphorus'], ['antifungal', 'Fight disease'], ['insect_control', 'Kill insects'], ['nematode_control', 'Nematodes'], ['mycorrhizal', 'Mycorrhiza'], ['compost_activator', 'Compost']], bad: [['any', 'All'], ['pathogen', 'Crop diseases'], ['spoiler', 'Ferment spoilers']] };
+/* Beneficial microbes and pathogens are kept apart; a few AMIS microbes are both. */
+const isBad = m => (m.amis.functions || []).some(f => f === 'pathogen' || f === 'spoiler');
+const isGood = m => typeof m.id === 'number' || !isBad(m);
+const onSide = (m, side) => side === 'bad' ? isBad(m) : isGood(m);
+function renderSideCtl() {
+  const n = side => MICROBES.filter(m => onSide(m, side)).length;
+  $('#side').innerHTML = [['good', 'Beneficial'], ['bad', 'Pathogens']].map(([k, l]) => `<button type="button" data-side="${k}" aria-pressed="${state.side === k}">${l}<small>${n(k)} ${k === 'good' ? 'farm helpers' : 'diseases & spoilers'}</small></button>`).join('');
+  $('#jobs').innerHTML = JOBS[state.side].map(([k, l]) => `<button type="button" data-job="${k}" aria-pressed="${k === state.job}">${l}</button>`).join('');
+  const kinds = KINDS.filter(([k]) => k === 'all' || MICROBES.some(m => onSide(m, state.side) && kindOf(m, k)));
+  if (!kinds.some(([k]) => k === state.kind)) state.kind = 'all';
+  $('#kinds').innerHTML = kinds.map(([k, l]) => `<button type="button" data-kind="${k}" aria-pressed="${k === state.kind}">${l}</button>`).join('');
+}
+function setSide(side) { if (state.side === side) return; state.side = side; state.job = 'any'; renderSideCtl(); renderTray(); }
+const KIND_GROUPS = { fungus: ['fungus', 'oomycete'], bacterium: ['bacterium', 'mix', 'phytoplasma'], virus: ['virus', 'viroid'], other: ['protist', 'alga', 'plant'] };
+const kindOf = (m, k) => (KIND_GROUPS[k] || [k]).includes(m.group);
 function matches(m) {
-  const K = { fungus: ['fungus', 'oomycete'], bacterium: ['bacterium', 'mix', 'phytoplasma'], virus: ['virus', 'viroid'], other: ['protist', 'alga', 'plant'] };
-  if (state.kind !== 'all' && !(K[state.kind] || [state.kind]).includes(m.group)) return false;
+  if (!onSide(m, state.side)) return false;
+  if (state.kind !== 'all' && !kindOf(m, state.kind)) return false;
   const f = m.amis.functions || [];
   if (state.job !== 'any') {
     const ok = state.job === 'phosphate' ? f.some(x => x === 'phosphate' || x === 'p_solubiliser') : state.job === 'antifungal' ? f.some(x => x === 'antifungal' || x === 'biocontrol') : f.includes(state.job);
@@ -166,9 +181,9 @@ function matches(m) {
 let thumbObs = null;
 function renderTray() {
   const list = MICROBES.filter(matches);
-  $('#trayCount').textContent = `${list.length} of ${MICROBES.length} microbes`;
+  $('#trayCount').textContent = `${list.length} of ${MICROBES.filter(m => onSide(m, state.side)).length} ${state.side === 'good' ? 'beneficial microbes' : 'pathogens'}`;
   const ul = $('#trayList');
-  ul.innerHTML = list.length ? list.map(m => `<li><button type="button" data-slug="${m.slug}"${m === state.m ? ' aria-current="true"' : ''}><span class="thumb" data-thumb="${m.slug}"></span><span><span class="nm">${m.sci ? '' : '<span style="font-style:normal">'}${esc(m.name)}${m.sci ? '' : '</span>'}</span><span class="lk">${esc(m.look)}</span></span></button></li>`).join('') : '<li class="empty">No microbe matches. Try another word or clear the filters.</li>';
+  ul.innerHTML = list.length ? list.map(m => `<li><button type="button" data-slug="${m.slug}"${m === state.m ? ' aria-current="true"' : ''}><span class="thumb" data-thumb="${m.slug}"></span><span><span class="nm">${m.sci ? '' : '<span style="font-style:normal">'}${esc(m.name)}${m.sci ? '' : '</span>'}</span><span class="lk">${esc(m.look)}</span>${isGood(m) && isBad(m) ? `<span class="both">${state.side === 'good' ? 'Also causes a crop disease' : 'Also sold as a farm microbe'}</span>` : ''}</span></button></li>`).join('') : '<li class="empty">No microbe matches. Try another word or clear the filters.</li>';
   if (thumbObs) thumbObs.disconnect();
   thumbObs = 'IntersectionObserver' in window ? new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { fillThumb(e.target); thumbObs.unobserve(e.target); } }), { root: null, rootMargin: '200px' }) : null;
   ul.querySelectorAll('[data-thumb]').forEach(t => thumbObs ? thumbObs.observe(t) : fillThumb(t));
@@ -261,7 +276,8 @@ function renderTemp(moving, d) {
 }
 function renderStage() {
   const m = state.m, a = m.amis, v = curView();
-  $('#tag').textContent = GROUP_LABEL[m.group] || '';
+  const sideTag = isGood(m) && isBad(m) ? ['good', 'Beneficial, but can cause disease'] : isBad(m) ? ['bad', (m.amis.functions || []).includes('spoiler') && !(m.amis.functions || []).includes('pathogen') ? 'Ferment spoiler' : 'Crop pathogen'] : ['good', 'Beneficial'];
+  $('#tag').innerHTML = `${esc(GROUP_LABEL[m.group] || '')} · <span class="sidetag ${sideTag[0]}">${sideTag[1]}</span>`;
   $('#name').innerHTML = m.sci ? `<i>${esc(m.name)}</i>` : esc(m.name);
   $('#name').style.fontStyle = 'normal';
   $('#renamed').hidden = !m.renamed; $('#renamed').innerHTML = m.renamed ? sciText(m.renamed) : '';
@@ -546,6 +562,7 @@ function route() {
     const m = BY_SLUG[sl] || state.m;
     if (m !== state.m || !state.view || (vw && vw !== state.view)) {
       state.m = m; state.view = (vw && (m.views.find(v => v.id === vw) || vw === '3d' && model3(m))) ? vw : m.views[0].id; state.mode = md || null; state.zoom = 1; state.temp = null;
+      if (!onSide(m, state.side)) setSide(isGood(m) ? 'good' : 'bad');
       renderStage(); markTray();
       const cur = $('#trayList button[aria-current]'); if (cur && sl) cur.scrollIntoView({ block: 'nearest' });
     }
@@ -560,8 +577,8 @@ function route() {
 
 /* ---------- Events ---------- */
 function init() {
-  $('#kinds').innerHTML = KINDS.map(([k, l]) => `<button type="button" data-kind="${k}" aria-pressed="${k === state.kind}">${l}</button>`).join('');
-  $('#jobs').innerHTML = JOBS.map(([k, l]) => `<button type="button" data-job="${k}" aria-pressed="${k === state.job}">${l}</button>`).join('');
+  renderSideCtl();
+  $('#side').onclick = e => { const b = e.target.closest('button'); if (!b) return; setSide(b.dataset.side); if (!onSide(state.m, state.side)) { const f = MICROBES.find(matches); if (f) pick(f); } };
   $('#kinds').onclick = e => { const b = e.target.closest('button'); if (!b) return; state.kind = b.dataset.kind; $('#kinds').querySelectorAll('button').forEach(x => x.setAttribute('aria-pressed', x === b)); renderTray(); };
   $('#jobs').onclick = e => { const b = e.target.closest('button'); if (!b) return; state.job = b.dataset.job; $('#jobs').querySelectorAll('button').forEach(x => x.setAttribute('aria-pressed', x === b)); renderTray(); };
   $('#q').oninput = e => { state.q = e.target.value.trim(); renderTray(); };

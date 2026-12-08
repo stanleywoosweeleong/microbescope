@@ -6,7 +6,8 @@ Live site (once GitHub Pages is on): https://stanleywoosweeleong.github.io/micro
 
 ## What it does
 
-- **Microscope**: pick a microbe from the slide tray (search, or filter by kind and by farm job) and look through the eyepiece.
+- **Microscope**: pick a microbe from the slide tray and look through the eyepiece. The tray keeps **beneficial microbes** and **pathogens** (crop diseases and ferment spoilers) apart, with a switch at the top; search, or filter by kind and by farm job. The only places they meet are the "Against a pathogen" views and the Tank mix tab.
+  - **Live** view for every organism: swimming bacteria, growing and streaming fungal threads, budding yeasts, zoospores, swimming nematodes, the living host cell of viruses and phytoplasmas, and time-lapse growth of the parasitic plants.
   - **Look at**: the cells, a petri dish, or the microbe at work: a root nodule, an infected insect, the inside of a root, nematode eggs.
   - **Stain**: Gram stain (purple and pink), Live wet mount (swimmers move), spore, flagella and capsule stains for bacteria; unstained and cotton blue for fungi; methylene blue live/dead for yeasts.
   - **Zoom** with a scale bar that stays true, and labels you can switch off.
@@ -41,6 +42,7 @@ Live site (once GitHub Pages is on): https://stanleywoosweeleong.github.io/micro
 | `js/pathogens.js` | One entry per Fieldwise pathogen: which drawing, captions, sizes, merges with existing entries |
 | `js/art4.js` | Dual-culture dishes, mycoparasite coiling, hyphal tips bursting |
 | `js/attack.js` | Adds the "Against a pathogen" views to the biocontrol microbes |
+| `js/live.js` | Live views for every organism that has no Live stain |
 | `js/model3d.js` | 3D models and their canvas renderer |
 | `js/app.js` | Slide tray, stage, labels and scale bar, size ruler, quiz, routing |
 | `data/amis.js` | Facts extracted from AMIS, including spray-tank compatibility and the table of microbe pairs |

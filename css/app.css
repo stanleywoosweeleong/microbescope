@@ -330,3 +330,15 @@ footer{border-top:1px solid var(--line);padding:18px 0 calc(24px + env(safe-area
 @keyframes ms-grow{0%{stroke-dashoffset:1}75%,100%{stroke-dashoffset:0}}
 @keyframes ms-flow{to{stroke-dashoffset:-16}}
 @keyframes ms-pose{0%{opacity:1}25%,100%{opacity:0}}
+
+/* Beneficial / pathogens switch in the slide tray */
+.side{display:grid;grid-template-columns:1fr 1fr;gap:4px;padding:4px;border:1px solid var(--line);border-radius:14px;background:var(--surface)}
+.side button{border:0;border-radius:10px;padding:8px 6px;min-height:44px;font:inherit;font-weight:700;font-size:.92rem;cursor:pointer;background:transparent;color:var(--muted);display:grid;gap:1px;justify-items:center}
+.side button small{font-weight:600;font-size:.74rem;opacity:.85}
+.side button[aria-pressed="true"][data-side="good"]{background:#3E8E55;color:#fff}
+.side button[aria-pressed="true"][data-side="bad"]{background:#B5452D;color:#fff}
+.side button:focus-visible{outline:2px solid var(--ink);outline-offset:1px}
+#trayList .both{display:inline-block;margin-top:2px;font-size:.72rem;font-weight:700;color:var(--muted)}
+.tag .sidetag{font-weight:700}
+.tag .sidetag.good{color:#3E8E55}.tag .sidetag.bad{color:#B5452D}
+@media (prefers-color-scheme:dark){.tag .sidetag.good{color:#7CC68E}.tag .sidetag.bad{color:#EE8A72}}
