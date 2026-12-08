@@ -246,6 +246,43 @@ M.mistletoe = () => {
   [[-0.6, -1, 0.2], [0.5, -1, -0.2], [0.1, -0.6, 0.9]].forEach(d => grow([0, 0.3, 0], nrm(d), 0, 0));
   return { prims: P, parts: [['host', 'Host tree branch'], ['hau', 'Swollen joint where the mistletoe roots into the branch'], ['lf', 'Its own thick, leathery leaves'], ['fl', 'Red tube-shaped flowers']] };
 };
+/* protists and algae */
+/* a zoospore with two flagella of unequal length, as in the club-root protists */
+function zoo2(P, c, d, col) { P.push(S(c, 0.17, col)); P.push(...flagellum(c, d, 0.55, 0.05, 0.3, 0.022, '#F4F0E4')); P.push(...flagellum(c, mul(d, -1), 1.3, 0.07, 0.4, 0.022, '#F4F0E4')); }
+M.clubroot = () => {
+  const r = rng(29), P = [];
+  // swollen root cells (see-through), each packed with tiny resting spores
+  [[-1.2, 0.2, 0, 1.25], [1.15, -0.25, 0.3, 1.1], [0, 1.2, -0.6, 0.95]].forEach(([x, y, z, R0]) => {
+    P.push(S([x, y, z], R0, '#E6DCC0', { glass: true }));
+    for (let i = 0; i < 60; i++) P.push(S(add([x, y, z], mul(rdir(r), (R0 - 0.15) * Math.cbrt(r()))), 0.1, '#8E7A56'));
+  });
+  [[-1.4, -1.9, 0.6], [1.8, 1.5, -0.4]].forEach(c => zoo2(P, c, rdir(r), '#EDE6D2'));
+  return { prims: P, parts: [['cell', 'Swollen root cells, made to grow and divide by the protist'], ['sp', 'Each cell packed with tiny round resting spores'], ['zoo', 'Swimming zoospores, each with two flagella of unequal length']] };
+};
+M.spongeballs = () => {
+  const r = rng(31), P = [], pts = geodesic(2);
+  // sponge-like balls of resting spores, with gaps and channels through them
+  [[-1.1, -0.3, 0, 1.05], [1.15, 0.5, -0.3, 0.85], [0.2, 1.6, 0.5, 0.6]].forEach(([x, y, z, R0], j) => {
+    const keep = pts.filter((p, i) => Math.sin(p[0] * 7 + j) + Math.cos(p[1] * 6 + p[2] * 5) > -0.6);
+    keep.forEach(d => P.push(S(add([x, y, z], mul(d, R0)), R0 * 0.16, '#9A6A3C')));
+    for (let i = 0; i < 12; i++) P.push(S(add([x, y, z], mul(rdir(r), R0 * 0.55 * Math.cbrt(r()))), R0 * 0.15, '#7E5530'));
+  });
+  zoo2(P, [1.9, -1.4, 0.4], [1, 0.3, 0], '#EDE6D2');
+  return { prims: P, parts: [['ball', 'Sponge-like balls of resting spores, with channels through them'], ['zoo', 'A zoospore, which swims to the next tuber or root']] };
+};
+M.cephaleuros = () => {
+  const r = rng(37), P = [], th = '#D9772E';
+  P.push(LF([-2.5, 1.0, -0.4], [2.5, 1.0, 0.4], [0, 0, 1.7], '#5E8E45'));
+  // orange threads spreading in a disc under the leaf skin
+  for (let k = 0; k < 9; k++) { const a = k / 9 * TAU, pts = []; for (let i = 0; i <= 8; i++) { const d = i * 0.19, w = Math.sin(i * 1.3 + k) * 0.08; pts.push([Math.cos(a + w) * d, 0.95, Math.sin(a + w) * d * 0.8]); } P.push(...path(pts, 0.1, th)); }
+  // upright hairs with swollen heads, each ringed by spore sacs on curved stalks
+  [[0, 0], [0.75, 0.35], [-0.6, 0.55], [-0.3, -0.75], [0.55, -0.6]].forEach(([x, z], j) => {
+    const h = 1.3 + r() * 0.5, top = [x, 0.97 - h, z];
+    P.push(T([x, 0.97, z], top, 0.08, '#C46A2A')); P.push(S(top, 0.21, '#C46A2A'));
+    for (let i = 0; i < 5; i++) { const a = i / 5 * TAU + j, mid = add(top, [Math.cos(a) * 0.28, -0.07, Math.sin(a) * 0.28]), end = add(top, [Math.cos(a) * 0.48, 0.18, Math.sin(a) * 0.48]); P.push(...path([top, mid, end], 0.035, '#C46A2A')); P.push(S(end, 0.17, '#E8913C')); }
+  });
+  return { prims: P, parts: [['leaf', 'Leaf surface'], ['th', 'Orange threads spreading in a disc under the leaf skin'], ['hair', 'Hair-like stalks standing up from the spot'], ['sp', 'Spore sacs on curved stalks around each swollen tip']] };
+};
 /* viruses */
 M.helixRod = o => {
   const P = [], L = o.L || 6, R0 = o.R || 0.42, per = 12, turns = Math.round(L / 0.2);
@@ -287,6 +324,8 @@ function modelFor(m, info) {
   if (g === 'virus' || g === 'viroid') return g === 'viroid' ? M.viroid() : M.ico({});
   if (g === 'phytoplasma') return M.blobs();
   if (g === 'animal') return M.nematode();
+  if (g === 'protist') return /^Spongospora/.test(n) || /sponge/i.test(look) ? M.spongeballs() : M.clubroot();
+  if (g === 'alga') return M.cephaleuros();
   if (g === 'plant') return /^Cuscuta/.test(n) || /thread/i.test(look) ? M.dodder() : M.mistletoe();
   if (g === 'bacterium' || g === 'mix') {
     if (/^(Anabaena|Cyanobacteria|Nostoc|Trichormus)/.test(n)) return M.filament();

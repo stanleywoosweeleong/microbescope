@@ -14,7 +14,7 @@ Live site (once GitHub Pages is on): https://stanleywoosweeleong.github.io/micro
   - Facts from AMIS for each microbe: jobs on the farm, temperature and pH ranges, how it is applied, crops, strains and safety warnings.
   - **Against a pathogen**: for the biocontrol microbes, a dual-culture dish (Trichoderma growing over a pathogen, clear zones around antibiotic-making bacteria, a siderophore glowing under UV) and a close-up of the meeting point (coiling hyphae, swollen and bursting pathogen tips).
   - **Temperature** slider in the Live view: swimmers speed up toward their best temperature and stop when it is too cold or too hot (ranges from AMIS).
-  - **3D model** of each organism (bacteria with their flagella, spore stalks, mycorrhizal spores, nematodes, parasitic plants, virus particles): drag or use the arrow keys to turn it.
+  - **3D model** of each organism (bacteria with their flagella, spore stalks, mycorrhizal spores, nematodes, parasitic plants, protists, algae, virus particles): drag or use the arrow keys to turn it.
 - **Tank mix**: pick two microbes and a farm input (copper, fungicides, chlorinated water, urea and more) to see a jar-test drop under the microscope, a dish test of the pair, and the AMIS verdict, with steps to run the jar test yourself.
 - **Size ruler**: every microbe on one log scale, next to clay, silt, sand, root hairs and human hair.
 - **Quiz**: name the microbe from an unlabelled slide.
