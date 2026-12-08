@@ -704,5 +704,5 @@ V.btCrystal = (o = {}) => () => {
   return { field: s, labels: [[cr[0], cr[1], o.round ? 'Round protein crystal: the toxin' : 'Diamond-shaped protein crystal: the toxin'], [sp[0], sp[1], 'Freed spore']], px, modes: ['live'], gram: 'pos' };
 };
 
-global.MSArt = { V, CX, CY, R, rng };
+global.MSArt = { V, CX, CY, R, rng, H: { f1, between, scatter, wave, hy, phialide, tipOf, sporeChain, ball, loose, trichome, bacteriaField } };
 })(window);

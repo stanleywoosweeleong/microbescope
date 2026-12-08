@@ -1,6 +1,6 @@
 # MicrobeScope
 
-**Farm microbes under the microscope.** A small offline web app that shows what 83 bacteria and fungi used in farming actually look like: *Bacillus*, *Trichoderma*, mycorrhizal fungi, rhizobia, *Streptomyces*, insect-killing fungi, yeasts and more.
+**Farm microbes under the microscope.** A small offline web app that shows what 107 farm microbes actually look like: the 83 beneficial bacteria and fungi in AMIS (*Bacillus*, *Trichoderma*, mycorrhizal fungi, rhizobia, *Streptomyces*, insect-killing fungi, yeasts and more), plus the crop pathogens and ferment spoilers that the AMIS and Soil Recovery apps warn about (*Phytophthora*, *Fusarium*, *Ganoderma*, *Ralstonia*, root-knot nematode, film yeast and more).
 
 Live site (once GitHub Pages is on): https://stanleywoosweeleong.github.io/microbescope/
 
@@ -29,6 +29,8 @@ Live site (once GitHub Pages is on): https://stanleywoosweeleong.github.io/micro
 | `css/app.css` | Layout, and the stain colours (one drawing, many stains) |
 | `js/art.js` | Drawing engine: bacteria fields, fungi, AMF, plates, nodules, insects |
 | `js/specimens.js` | Per-microbe views, captions, sizes, renamed species, extra warnings |
+| `js/art2.js` | Drawings for crop pathogens, ferment spoilers and extra mycorrhizal fungi |
+| `js/extras.js` | Organisms mentioned in AMIS and Soil Recovery that are not in the AMIS list, with disease facts |
 | `js/app.js` | Slide tray, stage, labels and scale bar, size ruler, quiz, routing |
 | `data/amis.js` | Facts extracted from AMIS |
 | `sw.js`, `manifest.webmanifest`, `js/pwa.js`, `icons/` | Offline app |

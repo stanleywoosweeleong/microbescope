@@ -10,18 +10,18 @@ const slug = s => s.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, 
 let SCI_RE = null;
 
 /* ---------- Build the list of microbes ---------- */
-const GROUP_ORDER = { bacterium: 0, actino: 1, fungus: 2, oomycete: 2, yeast: 3, mix: 4 };
-const GROUP_LABEL = { bacterium: 'Bacterium', actino: 'Actinomycete (thread-forming bacterium)', fungus: 'Fungus', oomycete: 'Water mould (oomycete)', yeast: 'Yeast', mix: 'Mixed culture' };
+const GROUP_ORDER = { bacterium: 0, actino: 1, fungus: 2, oomycete: 2, yeast: 3, mix: 4, animal: 5 };
+const GROUP_LABEL = { bacterium: 'Bacterium', actino: 'Actinomycete (thread-forming bacterium)', fungus: 'Fungus', oomycete: 'Water mould (oomycete)', yeast: 'Yeast', mix: 'Mixed culture', animal: 'Nematode (tiny worm, not a microbe)' };
 const MICROBES = AMIS.filter(m => SPEC[m.id]).map(m => {
   const s = SPEC[m.id];
   const nm = m.name.replace(/^Consortium:\s*/, '');
   return Object.assign({}, s, { id: m.id, name: nm, sci: !/consortium|mixed/i.test(m.name), slug: slug(nm), amis: m });
-}).sort((a, b) => (GROUP_ORDER[a.group] - GROUP_ORDER[b.group]) || a.name.localeCompare(b.name));
+}).concat((window.MS_EXTRAS || []).map(x => Object.assign({}, x, { sci: true, slug: slug(x.name), amis: { functions: x.functions, genus: x.name.split(' ')[0] } }))).sort((a, b) => (GROUP_ORDER[a.group] - GROUP_ORDER[b.group]) || a.name.localeCompare(b.name));
 const BY_SLUG = Object.fromEntries(MICROBES.map(m => [m.slug, m]));
 {
   const names = new Set();
   MICROBES.forEach(m => { if (!m.sci) return; const w = m.name.split(' '); names.add(m.name.replace(/\s*\(.*\)/, '')); if (w[1]) names.add(w[0][0] + '\\. ' + w[1]); names.add(w[0]); });
-  ['Rhizophagus irregularis', 'Funneliformis', 'Akanthomyces lecanii', 'Cordyceps fumosorosea', 'Serendipita indica', 'Lactiplantibacillus plantarum', 'Cereibacter sphaeroides', 'Heyndrickxia coagulans', 'Weizmannia coagulans', 'Ensifer meliloti', 'Trichormus azollae', 'Nostoc azollae', 'Linnemannia elongata', 'Paecilomyces lilacinus', 'Verticillium chlamydosporium', 'Gliocladium virens', 'Gliocladium roseum', 'Akanthomyces', 'K. pneumoniae', 'E. coli', 'P. bilaii', 'A. lecanii', 'Anabaena', 'Oscillatoria', 'Nostoc', 'Azolla', 'Gigaspora', 'Rhizobium', 'Bacillus', 'Paenibacillus', 'Pseudomonas', 'Pythium', 'Glomus'].forEach(n => names.add(n.replace('.', '\\.')));
+  ['Rhizophagus irregularis', 'Funneliformis', 'Akanthomyces lecanii', 'Cordyceps fumosorosea', 'Serendipita indica', 'Lactiplantibacillus plantarum', 'Cereibacter sphaeroides', 'Heyndrickxia coagulans', 'Weizmannia coagulans', 'Ensifer meliloti', 'Trichormus azollae', 'Nostoc azollae', 'Linnemannia elongata', 'Paecilomyces lilacinus', 'Verticillium chlamydosporium', 'Gliocladium virens', 'Gliocladium roseum', 'Akanthomyces', 'K. pneumoniae', 'E. coli', 'P. bilaii', 'A. lecanii', 'Anabaena', 'Oscillatoria', 'Nostoc', 'Azolla', 'Gigaspora', 'Rhizobium', 'Bacillus', 'Paenibacillus', 'Pseudomonas', 'Pythium', 'Glomus', 'Mycoavidus cysteinexigens', 'Corticium salmonicolor', 'Rigidoporus lignosus', 'Salmonella', 'Purpureocillium', 'Pochonia', 'Trichoderma', 'Coniothyrium', 'P. oligandrum'].forEach(n => names.add(n.replace('.', '\\.')));
   const list = [...names].sort((a, b) => b.length - a.length).map(n => n.includes('\\.') ? n : n.replace(/[.*+?^${}()|[\]\\]/g, '\\$&'));
   SCI_RE = new RegExp('\\b(' + list.join('|') + ')(?![a-z])', 'g');
 }
@@ -114,7 +114,7 @@ function eyepiece(m, view, mode, z, opts = {}) {
 }
 
 /* ---------- AMIS fact helpers ---------- */
-const FN = { antifungal: 'Fights fungal disease', biocontrol: 'Biocontrol', root: 'Root growth', pgpr: 'Plant growth promoter', compost_activator: 'Compost starter', stress_tolerance: 'Stress tolerance', phytohormone: 'Plant hormones', nematode_control: 'Nematode control', phosphate: 'Frees phosphorus', p_solubiliser: 'Frees phosphorus', potassium: 'Frees potassium', insect_control: 'Kills pest insects', nitrogen_fixation: 'Fixes nitrogen', bioremediation: 'Breaks down pollutants', mycorrhizal: 'Mycorrhiza-related', photosynthetic: 'Photosynthetic', mineral_solubiliser: 'Dissolves minerals', nitrogen_cycling: 'Nitrogen cycling', soil_health: 'Soil health' };
+const FN = { antifungal: 'Fights fungal disease', biocontrol: 'Biocontrol', root: 'Root growth', pgpr: 'Plant growth promoter', compost_activator: 'Compost starter', stress_tolerance: 'Stress tolerance', phytohormone: 'Plant hormones', nematode_control: 'Nematode control', phosphate: 'Frees phosphorus', p_solubiliser: 'Frees phosphorus', potassium: 'Frees potassium', insect_control: 'Kills pest insects', nitrogen_fixation: 'Fixes nitrogen', bioremediation: 'Breaks down pollutants', mycorrhizal: 'Mycorrhiza-related', photosynthetic: 'Photosynthetic', mineral_solubiliser: 'Dissolves minerals', nitrogen_cycling: 'Nitrogen cycling', soil_health: 'Soil health', pathogen: 'Causes crop disease', spoiler: 'Spoils ferments' };
 const OXY = { aerobic: 'Needs oxygen', facultative: 'With or without oxygen', microaerophilic: 'Likes a little oxygen', anaerobic: 'No oxygen' };
 const cap1 = s => s ? s[0].toUpperCase() + s.slice(1) : s;
 function rangeBar(lo, opt, hi, min, max, unit) {
@@ -128,7 +128,7 @@ const state = { tab: 'scope', m: MICROBES.find(m => m.name === 'Bacillus subtili
 
 /* ---------- Slide tray ---------- */
 const KINDS = [['all', 'All'], ['bacterium', 'Bacteria'], ['actino', 'Actinomycetes'], ['fungus', 'Fungi'], ['yeast', 'Yeasts']];
-const JOBS = [['any', 'Any job'], ['nitrogen_fixation', 'Fix nitrogen'], ['phosphate', 'Free phosphorus'], ['antifungal', 'Fight disease'], ['insect_control', 'Kill insects'], ['nematode_control', 'Nematodes'], ['mycorrhizal', 'Mycorrhiza'], ['compost_activator', 'Compost']];
+const JOBS = [['any', 'Any job'], ['nitrogen_fixation', 'Fix nitrogen'], ['phosphate', 'Free phosphorus'], ['antifungal', 'Fight disease'], ['insect_control', 'Kill insects'], ['nematode_control', 'Nematodes'], ['mycorrhizal', 'Mycorrhiza'], ['compost_activator', 'Compost'], ['pathogen', 'Crop disease'], ['spoiler', 'Spoils ferments']];
 function matches(m) {
   if (state.kind !== 'all' && !(m.group === state.kind || (state.kind === 'fungus' && m.group === 'oomycete') || (state.kind === 'bacterium' && m.group === 'mix'))) return false;
   const f = m.amis.functions || [];
@@ -207,11 +207,12 @@ function renderStage() {
   F += `</div>`;
   let H = `<div class="sec">${F}</div>`;
   if (m.extra) H += `<div class="sec"><p>${sciText(m.extra)}</p></div>`;
+  if (m.facts) H += `<div class="sec"><h3>${a.functions.includes('pathogen') ? 'The disease' : a.functions.includes('spoiler') ? 'In your ferments' : 'Good to know'}</h3><div class="facts">${Object.entries(m.facts).map(([k, v]) => `<div class="fact"><b>${esc(k)}</b><span>${sciText(v)}</span></div>`).join('')}</div><p class="small-note" style="margin-top:6px">Not in the AMIS microbe list; mentioned in the AMIS and Soil Recovery apps.</p></div>`;
   const warns = [];
   if (a.safety_warning) warns.push(`<div class="warnbox bad">${WARN_IC}<div><b>Safety (AMIS):</b> ${esc(a.safety_warning)}</div></div>`);
   if (m.extraWarn) warns.push(`<div class="warnbox">${WARN_IC}<div><b>Handle with care:</b> ${sciText(m.extraWarn)}</div></div>`);
   if (warns.length) H += `<div class="sec">${warns.join('')}</div>`;
-  if (a.functions && a.functions.length) H += `<div class="sec"><h3>What it does on the farm</h3><div class="jobs">${[...new Set(a.functions.map(f => FN[f] || f))].map(f => `<span class="job">${esc(f)}</span>`).join('')}</div>${a.benefits && a.benefits.length ? `<ul style="margin-top:10px">${a.benefits.map(b => `<li>${sciText(b)}</li>`).join('')}</ul>` : ''}</div>`;
+  if (!m.facts && a.functions && a.functions.length) H += `<div class="sec"><h3>What it does on the farm</h3><div class="jobs">${[...new Set(a.functions.map(f => FN[f] || f))].map(f => `<span class="job">${esc(f)}</span>`).join('')}</div>${a.benefits && a.benefits.length ? `<ul style="margin-top:10px">${a.benefits.map(b => `<li>${sciText(b)}</li>`).join('')}</ul>` : ''}</div>`;
   if (a.temp || a.ph) H += `<div class="sec"><h3>Where it grows best</h3><div class="facts">${a.temp ? `<div class="fact"><b>Temperature</b>${rangeBar(a.temp.min, a.temp.opt, a.temp.max, 0, 60, '°C')}</div>` : ''}${a.ph ? `<div class="fact"><b>Soil pH</b>${rangeBar(a.ph.min, a.ph.opt, a.ph.max, 3, 10, '')}</div>` : ''}</div></div>`;
   if (a.application && a.application.length) H += `<div class="sec"><h3>How it is applied</h3><p>${a.application.map(esc).join(' · ')}</p>${a.paddy_niche ? `<p class="small-note" style="margin-top:6px">In rice paddies: ${esc(a.paddy_niche)}</p>` : ''}</div>`;
   if (a.documentedCrops && a.documentedCrops.length) H += `<div class="sec"><h3>Crops with records</h3><p>${a.documentedCrops.map(esc).join(', ')}</p></div>`;
@@ -233,14 +234,14 @@ function sizeRange(m) {
 function renderRuler() {
   const W = 960, x0 = 150, x1 = W - 20, lmin = -1, lmax = 3.4;
   const X = um => x0 + (Math.log10(um) - lmin) / (lmax - lmin) * (x1 - x0);
-  const rows = [['bacterium', 'Bacteria'], ['actino', 'Actinomycetes'], ['yeast', 'Yeasts'], ['fungus', 'Fungi (spores, parts)'], ['amf', 'Mycorrhizal spores']];
+  const rows = [['bacterium', 'Bacteria'], ['actino', 'Actinomycetes'], ['yeast', 'Yeasts'], ['fungus', 'Fungi (spores, parts)'], ['amf', 'Mycorrhizal spores'], ['animal', 'Nematodes']];
   let y = 70, s = '';
   s += `<rect class="eye" x="${X(100)}" y="20" width="${x1 - X(100)}" height="100%"/>`;
   s += `<text x="${X(100) + 6}" y="36" style="fill:var(--good);font-weight:700">Visible to the naked eye →</text>`;
   s += `<text x="${X(0.2) + 4}" y="36" style="fill:var(--muted)">← too small for a light microscope</text><line x1="${X(0.2)}" x2="${X(0.2)}" y1="22" y2="100%" stroke="var(--muted)" stroke-dasharray="3 4"/>`;
   const bars = [];
   rows.forEach(([g, name]) => {
-    const ms = MICROBES.filter(m => (g === 'amf' ? /Glomus|Gigaspora|Scutellospora/.test(m.name) : g === 'fungus' ? (m.group === 'fungus' || m.group === 'oomycete') && !/Glomus|Gigaspora|Scutellospora/.test(m.name) : m.group === g)).map(m => ({ m, r: sizeRange(m) })).filter(o => o.r);
+    const ms = MICROBES.filter(m => (g === 'amf' ? /Glomus|Gigaspora|Scutellospora|Acaulospora|Entrophospora/.test(m.name) : g === 'fungus' ? (m.group === 'fungus' || m.group === 'oomycete') && !/Glomus|Gigaspora|Scutellospora|Acaulospora|Entrophospora/.test(m.name) : m.group === g)).map(m => ({ m, r: sizeRange(m) })).filter(o => o.r);
     const lanes = [];
     ms.sort((a, b) => a.r[0] - b.r[0]).forEach(o => {
       const a = X(o.r[0]) - 2, b = X(o.r[1]) + 2;
@@ -249,7 +250,7 @@ function renderRuler() {
     });
     const h = Math.max(lanes.length, 1) * 9 + 14;
     s += `<text class="grp" x="10" y="${y + 12}">${name}</text><line x1="${x0}" x2="${x1}" y1="${y + h - 4}" y2="${y + h - 4}" stroke="var(--line)"/>`;
-    ms.forEach(o => { const a = X(o.r[0]), b = Math.max(X(o.r[1]), a + 4); bars.push(o); s += `<rect class="bar" tabindex="0" role="button" aria-label="${esc(o.m.name)}: ${esc(o.m.size)}" data-slug="${o.m.slug}" x="${a.toFixed(1)}" y="${y + 4 + o.lane * 9}" width="${(b - a).toFixed(1)}" height="7" rx="3.5" fill="${g === 'bacterium' ? '#C24E78' : g === 'actino' ? '#5B3C99' : g === 'yeast' ? '#B5802A' : g === 'amf' ? '#3A57A8' : '#4E9F62'}"/>`; });
+    ms.forEach(o => { const a = X(o.r[0]), b = Math.max(X(o.r[1]), a + 4); bars.push(o); s += `<rect class="bar" tabindex="0" role="button" aria-label="${esc(o.m.name)}: ${esc(o.m.size)}" data-slug="${o.m.slug}" x="${a.toFixed(1)}" y="${y + 4 + o.lane * 9}" width="${(b - a).toFixed(1)}" height="7" rx="3.5" fill="${g === 'bacterium' ? '#C24E78' : g === 'actino' ? '#5B3C99' : g === 'yeast' ? '#B5802A' : g === 'amf' ? '#3A57A8' : g === 'animal' ? '#8A6A3A' : '#4E9F62'}"/>`; });
     y += h + 8;
   });
   // references
