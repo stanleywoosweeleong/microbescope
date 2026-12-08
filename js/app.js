@@ -423,7 +423,7 @@ const makesAntifungal = m => (m.group === 'bacterium' || m.group === 'actino') &
 const gramOf = m => drawing(m, m.views[0]).gram;
 /* ---- Published evidence (data/compat.js), checked against papers, extension guides and product labels ---- */
 const EVID = window.MS_COMPAT || [];
-const SYNONYM = { Rhizophagus: 'Glomus', Funneliformis: 'Glomus', Cordyceps: 'Isaria', Paecilomyces: 'Purpureocillium', Serendipita: 'Piriformospora', Verticillium: 'Lecanicillium', Bt: 'Bacillus thuringiensis', 'Rhizophagus irregularis': 'Glomus intraradices', 'Funneliformis mosseae': 'Glomus mosseae', 'Cordyceps fumosorosea': 'Isaria fumosorosea', 'Paecilomyces lilacinus': 'Purpureocillium lilacinum', 'Serendipita indica': 'Piriformospora indica', 'Verticillium lecanii': 'Lecanicillium lecanii' };
+const SYNONYM = { Rhizophagus: 'Glomus', Funneliformis: 'Glomus', Cordyceps: 'Isaria', Paecilomyces: 'Purpureocillium', Serendipita: 'Piriformospora', Verticillium: 'Lecanicillium', Bt: 'Bacillus thuringiensis', 'Rhizophagus irregularis': 'Glomus intraradices', 'Funneliformis mosseae': 'Glomus mosseae', 'Cordyceps fumosorosea': 'Isaria fumosorosea', 'Paecilomyces lilacinus': 'Purpureocillium lilacinum', 'Serendipita indica': 'Piriformospora indica', 'Verticillium lecanii': 'Lecanicillium lecanii', 'Azolla-Anabaena': 'Anabaena azollae', Azolla: 'Anabaena azollae' };
 /* How closely an evidence term names this microbe: 3 species, 2 genus, 1 group, 0 no match. */
 function termFit(term, m) {
   return Math.max(...term.replace(/\([^)]*\)/g, '').split(/\s*[\/,]\s*|\s+or\s+/).map(t => t.trim()).filter(Boolean).map(t => {
@@ -432,6 +432,7 @@ function termFit(term, m) {
     const mg = m.name.split(' ')[0];
     if (/^(all|all microbes|all biological agents|microbial inoculants|biologicals?)$/i.test(tg)) return 0.5;
     if (/^(AMF|arbuscular mycorrhizal fungi|mycorrhiza[el]?)$/i.test(tg)) return AMF_RE.test(m.name) ? 1 : 0;
+    if (/^(yeasts?)$/i.test(tg)) return m.group === 'yeast' ? 1 : 0;
     if (/^cyanobacteria$/i.test(tg)) return /^(Cyanobacteria|Anabaena)/.test(m.name) ? 1 : 0;
     if (/^(EM|effective microorganisms)/i.test(tg)) return /^Consortium: EM/.test(m.name) ? 2 : 0;
     if (/^(nitrifiers|nitrifying bacteria)$/i.test(tg)) return /^(Nitrosomonas|Nitrobacter)/.test(m.name) ? 1 : 0;
@@ -457,7 +458,7 @@ function evidAdd(m, key) {
   EVID.forEach(e => { if (e.b !== key) return; const s = termFit(e.a, m); if (s > bs) { bs = s; best = e; } });
   return best;
 }
-const srcHtml = e => e && e.sources && e.sources.length ? ' <span class="srcs">Sources: ' + e.sources.map(s => `<a href="${esc(s.url)}" target="_blank" rel="noopener">${esc(s.title)}</a>`).join('; ') + '</span>' : '';
+const srcHtml = e => !e ? '' : (e.note && e.rating !== 'unknown' ? `<span class="srcs"><b>Evidence:</b> ${esc(e.note)}</span>` : '') + (e.sources && e.sources.length ? '<span class="srcs"><b>Sources:</b> ' + e.sources.map(s => `<a href="${esc(s.url)}" target="_blank" rel="noopener">${esc(s.title)}</a>`).join('; ') + '</span>' : '');
 const STATE_OF = { good: 'ok', ok: 'ok', care: 'weak', bad: 'dead' };
 /* What the additive does to one microbe: {lvl:'ok'|'care'|'bad', why, state, ev} */
 function addEffect(m, key) {
@@ -465,7 +466,7 @@ function addEffect(m, key) {
   const A = ADDS.find(x => x[0] === key), nm = m.name, e = evidAdd(m, key);
   if (e && e.rating !== 'unknown') {
     const lvl = e.rating === 'good' ? 'ok' : e.rating;
-    return { lvl, state: STATE_OF[lvl], why: e.why + (e.note ? ' ' + e.note : ''), ev: e };
+    return { lvl, state: STATE_OF[lvl], why: e.why, ev: e };
   }
   const listed = (m.amis.avoid_with || []).some(x => A[2] && A[2].test(x));
   return { lvl: 'care', state: 'ok', unknown: true, ev: e, why: `We found no published test of ${nm} with ${A[1].split(' (')[0].toLowerCase()}.` + (listed ? ' AMIS lists it among things to keep away from this microbe, but we could not confirm that.' : '') + ' Do the jar test, or spray them a few days apart.' };
@@ -484,7 +485,7 @@ function pairEffect(A, B) {
   };
   if (e && e.rating !== 'unknown') {
     const f = e.rating === 'bad' || e.rating === 'care' && /inhibit|zone|overgr|antagon|suppress|kill|parasit/i.test(e.why + ' ' + e.note) ? fight() : { rel: 'meet', prod: null };
-    return Object.assign({ lvl: e.rating, why: e.why + (e.note ? ' ' + e.note : ''), ev: e }, f);
+    return Object.assign({ lvl: e.rating, why: e.why, ev: e }, f);
   }
   const f = (tri(A) !== tri(B) && (tri(A) ? isFungal(B) : isFungal(A))) || (makesAntifungal(A) && isFungal(B)) || (makesAntifungal(B) && isFungal(A)) ? fight() : { rel: 'meet', prod: null };
   return Object.assign({ lvl: 'care', unknown: true, ev: e, why: `We found no published test of ${A.name} with ${B.name}.` + (f.rel !== 'meet' ? ` ${tri(A) || tri(B) ? 'Trichoderma attacks many other fungi' : (makesAntifungal(A) ? A.name : B.name) + ' makes antifungal compounds'}, so a clash is possible.` : '') + ' Test them on one dish first, or apply them at different times or places.' }, f);
