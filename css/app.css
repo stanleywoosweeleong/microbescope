@@ -226,6 +226,7 @@ footer{border-top:1px solid var(--line);padding:18px 0 calc(24px + env(safe-area
 .il .fho{fill:none;stroke:var(--hyo);stroke-linecap:round;stroke-linejoin:round}
 .il .fh{fill:var(--hyf);stroke:var(--hyo);stroke-width:1}
 .il[data-stain="natural"]{--fb:#EEF0E6}
+.il[data-stain="em"]{--fb:#2E2E33}
 .il[data-stain="cotton"]{--fb:#E9EEF6;--hy:#5C78C8;--hyo:#26408A;--hyf:#7189D0}
 .il[data-stain="stained"],.il[data-stain="field"]{--fb:#F6F1E2}
 .il[data-stain="plate"]{--fb:#3A332B}

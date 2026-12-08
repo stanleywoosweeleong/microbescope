@@ -109,19 +109,21 @@
   <section class="view" id="v-about" hidden aria-labelledby="aboutH">
     <div class="card prose">
       <h2 id="aboutH">About MicrobeScope</h2>
-      <p>Farm microbe products are sold by name: <i>Bacillus subtilis</i>, <i>Trichoderma harzianum</i>, mycorrhiza. MicrobeScope shows what each of the <span id="count"></span> microbes actually looks like under a microscope, so the names become things you can picture, and so you know what to expect if you look at a product or a sample yourself. It also shows the crop diseases and ferment spoilers they work against, so you can tell friend from foe.</p>
+      <p>Farm microbe products are sold by name: <i>Bacillus subtilis</i>, <i>Trichoderma harzianum</i>, mycorrhiza. MicrobeScope shows what each of the <span id="count"></span> microbes actually looks like under a microscope, so the names become things you can picture, and so you know what to expect if you look at a product or a sample yourself. It also shows the crop diseases and ferment spoilers they work against, so you can tell friend from foe: over 200 tropical crop diseases, from blights and mildews to rusts, nematodes and plant viruses.</p>
       <h3>How to use it</h3>
       <ul>
         <li><b>Pick a microbe</b> from the slide tray. Filter by kind or by its job on the farm.</li>
         <li><b>Look at</b> switches between the cells, a petri dish, and the microbe at work: in a root nodule, on an insect, inside a root.</li>
         <li><b>Stain</b> changes how the slide was prepared. The Gram stain splits bacteria into purple and pink. <b>Live</b> shows living cells, and the swimmers move. Spore, flagella and capsule stains each show one hidden part.</li>
         <li><b>Zoom</b> to look closer. The scale bar changes with it, so you can always read the true size.</li>
+        <li>Viruses, viroids and phytoplasmas are too small for a light microscope. They are shown as an <b>electron microscope</b> picture, with the scale bar in nanometres.</li>
         <li>Use ← and → to step through the slides.</li>
       </ul>
       <h3>Where it comes from</h3>
       <ul>
         <li>The drawings started as the "Under the microscope" picture in the <a href="https://stanleywoosweeleong.github.io/soilimprovement/" rel="noopener">Soil Recovery</a> app (AMF, PSB, <i>Bacillus</i>, <i>Rhizobium</i> and <i>Trichoderma</i>), and were extended in the same style to every microbe.</li>
         <li>The list of microbes and the farm facts (jobs, temperature and pH ranges, safety warnings, strains) come from the AMIS microbe database.</li>
+        <li>The crop diseases (which crops, what you see on the plant, how it spreads, prevention) come from the Fieldwise tropical crop-health library.</li>
         <li>Shapes, sizes and stain reactions follow standard descriptions in <i>Bergey's Manual of Systematics of Archaea and Bacteria</i> and published species descriptions. Real cells vary with age, strain and growing conditions.</li>
       </ul>
       <h3>Please note</h3>
@@ -136,10 +138,13 @@
 <footer><div class="wrap">MicrobeScope · drawings and text are simplified for teaching · farm data from AMIS · works offline once loaded</div></footer>
 
 <script src="data/amis.js"></script>
+<script src="data/fieldwise.js"></script>
 <script src="js/art.js"></script>
 <script src="js/art2.js"></script>
+<script src="js/art3.js"></script>
 <script src="js/specimens.js"></script>
 <script src="js/extras.js"></script>
+<script src="js/pathogens.js"></script>
 <script src="js/app.js"></script>
 <script src="js/pwa.js"></script>
 </body>

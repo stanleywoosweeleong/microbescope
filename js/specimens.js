@@ -148,7 +148,7 @@ add(55, { group: 'yeast', look: 'Oval cells plus true threads', size: '3–5 × 
 add(80, { group: 'mix', look: 'Yeast, lactic acid rods and purple bacteria together', size: 'Yeast 5–10 µm; bacteria 1–5 µm', views: [{ id: 'cells', label: 'Mixed sample', draw: V.consortium(), cap: 'A drop of EM-type culture: big oval yeast cells, chains of lactic acid rods that do not move, and smaller purple non-sulfur bacteria that bud and swim. A healthy batch smells sweet-sour.' }] });
 
 global.MS_SPECIMENS = S;
-global.MS_MODES = { gram: LB.gram, live: LB.live, spore: LB.spore, flag: LB.flag, caps: LB.caps, natural: 'Unstained', cotton: 'Cotton blue', mb: 'Methylene blue', stained: 'Stained root', plate: 'Plate', field: 'View' };
+global.MS_MODES = { gram: LB.gram, live: LB.live, spore: LB.spore, flag: LB.flag, caps: LB.caps, natural: 'Unstained', cotton: 'Cotton blue', mb: 'Methylene blue', stained: 'Stained root', plate: 'Plate', field: 'View', em: 'Electron microscope' };
 global.MS_MODE_NOTES = {
   gram: 'Gram stain: Gram-positive cells hold the purple dye; Gram-negative cells lose it and pick up the pink counterstain. The cells are dead and fixed to the slide.',
   live: 'Live wet mount under phase contrast: unstained, living cells, so you can see which ones swim. Spores look bright.',
@@ -157,6 +157,7 @@ global.MS_MODE_NOTES = {
   caps: 'Capsule stain: India ink darkens the background; the slime capsule keeps it out and shows as a clear halo around each cell.',
   natural: 'Unstained: as you see it in a drop of water.',
   cotton: 'Lactophenol cotton blue: the standard mount for fungi. Clear fungal parts turn blue; coloured spores keep their colour.',
-  mb: 'Methylene blue: live yeast cells break the dye down and stay clear; dead cells turn blue.'
+  mb: 'Methylene blue: live yeast cells break the dye down and stay clear; dead cells turn blue.',
+  em: 'Transmission electron microscope, negative stain: the particles show pale against a dark stain. Magnified tens of thousands of times, far beyond any light microscope.'
 };
 })(window);

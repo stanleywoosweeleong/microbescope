@@ -4,7 +4,7 @@
 const fs = require('fs'), path = require('path'), crypto = require('crypto');
 const root = path.join(__dirname, '..');
 const extra = ['tools/sw.template.js'];
-const files = ['index.html', 'manifest.webmanifest', 'css/app.css', 'data/amis.js', 'js/art.js', 'js/art2.js', 'js/specimens.js', 'js/extras.js', 'js/app.js', 'js/pwa.js',
+const files = ['index.html', 'manifest.webmanifest', 'css/app.css', 'data/amis.js', 'data/fieldwise.js', 'js/art.js', 'js/art2.js', 'js/art3.js', 'js/specimens.js', 'js/extras.js', 'js/pathogens.js', 'js/app.js', 'js/pwa.js',
   'icons/icon-192.png', 'icons/icon-512.png', 'icons/icon-maskable-512.png', 'icons/apple-touch-icon.png', 'icons/favicon-32.png'];
 const h = crypto.createHash('sha256');
 [...files, ...extra].forEach(f => h.update(fs.readFileSync(path.join(root, f))));
