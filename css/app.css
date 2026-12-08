@@ -315,3 +315,18 @@ footer{border-top:1px solid var(--line);padding:18px 0 calc(24px + env(safe-area
 .eyepiece canvas.m3d{display:block;width:100%;aspect-ratio:340/284;cursor:grab;border-radius:10px}
 .eyepiece canvas.m3d:active{cursor:grabbing}
 .eyepiece canvas.m3d:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+
+/* Live views (js/live.js): growing threads, streaming, flipbook frames */
+.il[data-stain="live"]{--hy:#DAD7C8;--hyo:#4F524B;--hyf:#CFCBB8}
+.il .an-pose{opacity:0}
+.il .an-pose.p0{opacity:1}
+@media (prefers-reduced-motion:no-preference){
+  .il[data-stain="live"] .an-grow{stroke-dasharray:1 1;animation:ms-grow calc(var(--d,6s) / var(--sp,1)) ease-out calc(var(--dl,0s) / var(--sp,1)) infinite}
+  .il[data-stain="live"] .an-flow{animation:ms-flow calc(var(--d,3s) / var(--sp,1)) linear 0s infinite}
+  .il[data-stain="live"] .an-flow.rev{animation-direction:reverse}
+  .il[data-stain="live"] .an-pose{animation:ms-pose calc(var(--d,4s) / var(--sp,1)) step-end calc(var(--dl,0s) / var(--sp,1)) infinite}
+  .il.still .an-grow,.il.still .an-flow,.il.still .an-pose,.il.frozen .an-grow,.il.frozen .an-flow,.il.frozen .an-pose{animation-play-state:paused}
+}
+@keyframes ms-grow{0%{stroke-dashoffset:1}75%,100%{stroke-dashoffset:0}}
+@keyframes ms-flow{to{stroke-dashoffset:-16}}
+@keyframes ms-pose{0%{opacity:1}25%,100%{opacity:0}}

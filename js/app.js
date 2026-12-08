@@ -32,6 +32,11 @@ const MICROBES = AMIS.filter(m => SPEC[m.id]).map(m => {
   const seen = {}; MICROBES.forEach(m => { if (seen[m.slug]) m.slug += '-' + m.id.replace(/^fw-/, ''); seen[m.slug] = 1; });
   MICROBES.sort((a, b) => (GROUP_ORDER[a.group] - GROUP_ORDER[b.group]) || a.name.localeCompare(b.name));
 }
+/* A Live view for every organism that has no Live stain (js/live.js). */
+if (window.MSLive) MICROBES.forEach(m => {
+  if (['bacterium', 'actino', 'mix'].includes(m.group) && !/^(Anabaena|Cyanobacteria)|Liberibacter/.test(m.name)) return;
+  const lv = MSLive.viewFor(m); if (lv) m.views = m.views.concat(lv);
+});
 const BY_SLUG = Object.fromEntries(MICROBES.map(m => [m.slug, m]));
 {
   const names = new Set();
@@ -220,7 +225,7 @@ function renderEyepiece() {
   const note = NOTES[state.mode];
   $('#modeNote').hidden = !note || d.modes.length < 2;
   $('#modeNote').textContent = note || '';
-  const moving = /class="u (mv|gl)/.test(d.field) && (state.mode === 'live' || state.mode === 'natural');
+  const moving = /class="u (mv|gl)|an-(grow|flow|pose)/.test(d.field) && (state.mode === 'live' || state.mode === 'natural');
   $('#stillWrap').hidden = !moving;
   renderTemp(moving, d);
   $('#cap').innerHTML = sciText(v.cap || '') + (d.note ? ` <span class="small-note">${esc(d.note)}</span>` : '');
