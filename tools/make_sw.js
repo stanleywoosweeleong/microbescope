@@ -3,10 +3,11 @@
    installed copies. Run after editing: node tools/make_sw.js */
 const fs = require('fs'), path = require('path'), crypto = require('crypto');
 const root = path.join(__dirname, '..');
+const extra = ['tools/sw.template.js'];
 const files = ['index.html', 'manifest.webmanifest', 'css/app.css', 'data/amis.js', 'js/art.js', 'js/specimens.js', 'js/app.js', 'js/pwa.js',
   'icons/icon-192.png', 'icons/icon-512.png', 'icons/icon-maskable-512.png', 'icons/apple-touch-icon.png', 'icons/favicon-32.png'];
 const h = crypto.createHash('sha256');
-files.forEach(f => h.update(fs.readFileSync(path.join(root, f))));
+[...files, ...extra].forEach(f => h.update(fs.readFileSync(path.join(root, f))));
 const v = h.digest('hex').slice(0, 12);
 const tpl = fs.readFileSync(path.join(__dirname, 'sw.template.js'), 'utf8');
 fs.writeFileSync(path.join(root, 'sw.js'), tpl.replace('__VERSION__', v).replace('__PRECACHE__', JSON.stringify(files.map(f => './' + f))));

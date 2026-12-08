@@ -60,15 +60,21 @@ self.addEventListener('fetch', (event) => {
     return;
   }
   if (url.origin !== self.location.origin || !url.pathname.startsWith(new URL(self.registration.scope).pathname)) return;
-  if (req.mode === 'navigate') {
+  // The app page itself: a navigation, or any request for the folder (Chrome's offline
+  // check fetches start_url "./" as a plain request) is answered with the cached index.html.
+  if (req.mode === 'navigate' || url.pathname.endsWith('/') || url.pathname.endsWith('/index.html')) {
     event.respondWith((async () => {
       const cache = await caches.open(CACHE);
-      return (await cache.match('./index.html')) || fetch(req);
+      const hit = await cache.match('./index.html');
+      if (hit) return hit;
+      try { return await fetch(req); } catch (e) { return new Response('Offline and not saved yet. Open MicrobeScope once while online.', { status: 503, headers: { 'Content-Type': 'text/plain; charset=utf-8' } }); }
     })());
     return;
   }
   event.respondWith((async () => {
     const cache = await caches.open(CACHE);
-    return (await cache.match(req, { ignoreSearch: true })) || fetch(req);
+    const hit = await cache.match(req, { ignoreSearch: true });
+    if (hit) return hit;
+    try { return await fetch(req); } catch (e) { return Response.error(); }
   })());
 });
