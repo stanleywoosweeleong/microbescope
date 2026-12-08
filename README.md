@@ -24,7 +24,7 @@ Live site (once GitHub Pages is on): https://stanleywoosweeleong.github.io/micro
 ## Where it comes from
 
 - The drawing style comes from the "Under the microscope" figure in the [Soil Recovery app](https://github.com/stanleywoosweeleong/soilimprovement) (`F_SCOPE`: AMF, PSB, *Bacillus*, *Rhizobium*, *Trichoderma*). Its five drawings were ported and the same style was extended to every microbe.
-- Only the microbe names come from [AMIS](https://github.com/stanleywoosweeleong/AMIS) (`data/amis.js`). The facts were researched from published sources (`data/facts.js`, built by `tools/build_facts.js`). `docs/amis-audit.md` lists where the AMIS records disagree with those sources. The 13 *Bacillus*/*Paenibacillus* records are not yet researched and show no facts.
+- Only the microbe names come from [AMIS](https://github.com/stanleywoosweeleong/AMIS) (`data/amis.js`). The facts were researched from published sources (`data/facts.js`, built by `tools/build_facts.js`). `docs/amis-audit.md` lists where the AMIS records disagree with those sources. All 83 microbes, including the 13 *Bacillus*/*Paenibacillus* records, are researched.
 - The crop diseases come from the Fieldwise crop-health library (`data/fieldwise.js`, built with `tools/extract_fieldwise.js`): crops, what you see on the plant, how it spreads, prevention.
 - Shapes, sizes and stain reactions follow standard descriptions (Bergey's Manual, species descriptions). Drawings are simplified for teaching and are not a way to identify a microbe.
 
@@ -65,6 +65,12 @@ To refresh the microbe names from AMIS and the Fieldwise pathogen facts:
 ```bash
 node tools/extract_amis.js ../AMIS/index.html
 node tools/extract_fieldwise.js ../agripathogenlibrary
+```
+
+To add or update researched facts (JSON arrays of fact records, one object per AMIS microbe). Entries already in `data/facts.js` are kept; a record with the same AMIS id replaces the old one:
+
+```bash
+node tools/build_facts.js research/new_records.json
 ```
 
 To redraw icons: `python3 tools/make_icons.py` (needs Pillow).
