@@ -428,18 +428,19 @@ const SYNONYM = { Rhizophagus: 'Glomus', Funneliformis: 'Glomus', Cordyceps: 'Is
 function termFit(term, m) {
   return Math.max(...term.replace(/\([^)]*\)/g, '').split(/\s*[\/,]\s*|\s+or\s+/).map(t => t.trim()).filter(Boolean).map(t => {
     t = SYNONYM[t] || t;
-    const g0 = t.split(' ')[0], tg = SYNONYM[g0] ? SYNONYM[g0] + t.slice(g0.length) : t;
-    const mg = m.name.split(' ')[0];
-    if (/^(all|all microbes|all biological agents|microbial inoculants|biologicals?)$/i.test(tg)) return 0.5;
+    const g0 = t.split(' ')[0]; let tg = SYNONYM[g0] ? SYNONYM[g0] + t.slice(g0.length) : t;
+    const mg = m.name.split(' ')[0], mn = m.name.replace(/ (var|subsp)\. /, ' ');
+    tg = tg.replace(/ (var|subsp)\. /, ' ');
+    if (/^(all|all microbes|all biological agents|biological agents|microbial inoculants|biologicals?|biological products)$/i.test(tg)) return 0.5;
     if (/^(AMF|arbuscular mycorrhizal fungi|mycorrhiza[el]?)$/i.test(tg)) return AMF_RE.test(m.name) ? 1 : 0;
     if (/^(yeasts?)$/i.test(tg)) return m.group === 'yeast' ? 1 : 0;
     if (/^cyanobacteria$/i.test(tg)) return /^(Cyanobacteria|Anabaena)/.test(m.name) ? 1 : 0;
-    if (/^(EM|effective microorganisms)/i.test(tg)) return /^Consortium: EM/.test(m.name) ? 2 : 0;
+    if (/^(EM|effective microorganisms)/i.test(tg)) return /^(Consortium: )?EM\b/.test(m.name) ? 2 : 0;
     if (/^(nitrifiers|nitrifying bacteria)$/i.test(tg)) return /^(Nitrosomonas|Nitrobacter)/.test(m.name) ? 1 : 0;
     if (/^(rhizobia)$/i.test(tg)) return /^(Rhizobium|Bradyrhizobium|Sinorhizobium|Mesorhizobium)/.test(m.name) ? 1 : 0;
     if (/^(lactic acid bacteria|LAB)$/i.test(tg)) return /^Lactobacillus/.test(m.name) ? 1 : 0;
-    if (/\bspp?\.?$/.test(tg) || !tg.includes(' ')) return mg === tg.split(' ')[0] ? 2 : 0;
-    return m.name === tg || m.name.startsWith(tg + ' ') ? 3 : 0;
+    if (/\bspp?\.?$/.test(tg) || !tg.includes(' ')) return mg === tg.split(' ')[0] ? 2 : /^(Rhizobium|Bradyrhizobium)$/.test(tg) && /^(Sinorhizobium|Mesorhizobium)/.test(mg) ? 1 : 0;
+    return mn === tg || mn.startsWith(tg + ' ') ? 3 + tg.length / 1000 : 0;
   }), 0);
 }
 const ADD_KEYS = ['copper', 'fungicide', 'metalaxyl', 'insecticide', 'nematicide', 'antibiotic', 'herbicide', 'urea', 'nitrif', 'chlorine'];
@@ -466,7 +467,7 @@ function addEffect(m, key) {
   const A = ADDS.find(x => x[0] === key), nm = m.name, e = evidAdd(m, key);
   if (e && e.rating !== 'unknown') {
     const lvl = e.rating === 'good' ? 'ok' : e.rating;
-    return { lvl, state: STATE_OF[lvl], why: e.why, ev: e };
+    return { lvl, state: e.state || STATE_OF[lvl], why: e.why, ev: e };
   }
   const listed = (m.amis.avoid_with || []).some(x => A[2] && A[2].test(x));
   return { lvl: 'care', state: 'ok', unknown: true, ev: e, why: `We found no published test of ${nm} with ${A[1].split(' (')[0].toLowerCase()}.` + (listed ? ' AMIS lists it among things to keep away from this microbe, but we could not confirm that.' : '') + ' Do the jar test, or spray them a few days apart.' };
@@ -530,7 +531,7 @@ function renderMix() {
   const head = { good: B ? 'Good partners' : 'Fine', ok: 'Should mix fine', care: 'Use with care: test first', bad: 'Keep them apart' }[worst];
   const what = [A.name, B && B.name, key !== 'none' && ADDS.find(x => x[0] === key)[1].split(' (')[0].toLowerCase()].filter(Boolean);
   const unk = [pr, ea, eb].filter(x => x && x.lvl !== 'ok' && x.lvl !== 'good').every(x => x.unknown) && [pr, ea, eb].some(x => x && x.unknown);
-  const sub = worst === 'bad' ? 'Do not put these in one tank.' : worst === 'care' ? (unk ? 'We found no published test of this mix. Do the jar test below before you fill the tank.' : 'Do the jar test below before you fill the tank.') : worst === 'good' ? 'Published trials show they work well together.' : 'Published tests found no harm.';
+  const sub = worst === 'bad' ? 'Do not use these together.' : worst === 'care' ? (unk ? 'We found no published test of this mix. Do the jar test below before you fill the tank.' : 'Do the jar test below before you fill the tank.') : worst === 'good' ? 'Published trials show they work well together.' : 'Published tests found no harm.';
   $('#mixVerdict').innerHTML = !B && key === 'none' ? `<div class="verdict ok"><b>What else goes in the tank?</b><span>Choose a second microbe or a farm input above to check them together.</span></div>` : `<div class="verdict ${worst}"><b>${head}</b><span>${sciText(what.join(' + '))}. ${sciText(sub)}</span></div>`;
   // the drop
   const items = [{ m: A, state: ea ? ea.state : 'ok' }].concat(B && B !== A ? [{ m: B, state: eb ? eb.state : 'ok' }] : []);
@@ -643,5 +644,5 @@ function init() {
   if (!state.view) { state.view = state.m.views[0].id; renderStage(); }
 }
 init();
-window.MS_debug = { MICROBES, eyepiece, drawing };
+window.MS_debug = { MICROBES, eyepiece, drawing, pairEffect, addEffect, evidFor, evidAdd, MIXABLE };
 })();
