@@ -140,3 +140,14 @@ informahealthcare, connectsci, doaj, okstate.edu, Google Patents, and abstract-o
 | 83 | Akanthomyces lecanii | `.safety.risk_group` | TRBA 460 page (baua.de) returns HTTP 403 |
 | 83 | Akanthomyces lecanii | `.safety.human_health` | Relies on TRBA 460, which returns HTTP 403 |
 | 83 | Akanthomyces lecanii | `.nameNote` | Kepler et al. 2017 and the 2024 revival of Lecanicillium are not covered by any source opened |
+
+## Currency check (December 2026)
+After the fact check, names, classification, product registrations and company names were checked against current sources (LPSN, Species Fungorum / Catalogue of Life, the US EPA product database, the Bio-Pesticides DataBase, company pages). 25 changes:
+
+- **Name:** *Mortierella elongata* (id 82) is now shown as *Linnemannia elongata*, with the old name as a synonym.
+- **Classification (LPSN):** family Bartonellaceae for *Mesorhizobium*; order Rhodospirillales for *Gluconobacter*; order Spirillales for *Nitrosomonas*; family Nodulariaceae for *Trichormus*.
+- **Registrations:** Binab T WP (EPA Reg. 61463-2) was cancelled in 2022 (ids 2 and 4). Actinovate is now EPA Reg. 73314-20 held by Novozymes BioAg (Novonesis), with a 24-month shelf life (id 32). *P. fluorescens*: EPA opened a new registration review in 2021 (id 23).
+- **EU approvals added:** *T. atroviride* SC1 (Vintec, Certis Belchim, approved to 2031) and *Pythium oligandrum* M1 (Polyversum WP).
+- **Companies:** Novozymes is now Novonesis, sold in Canada by FMC (rhizobia ids 21, 22, 61, 62; *P. bilaiae*); Valent BioSciences is now Sumitomo Biorational (MycoApply, ids 26, 27).
+
+Not verified (sites block scripts or gave no answer): EU status of the *Bacillus* strains, Canadian registrations, Lallemand products, Polyversum's US registration, and the current owner of Prophyta. Novonesis has announced that Rovensa Next will sell Cell-Tech, TagTeam and Optimize in the US from the 2027 season; not reflected yet.
