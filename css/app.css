@@ -342,3 +342,5 @@ footer{border-top:1px solid var(--line);padding:18px 0 calc(24px + env(safe-area
 .tag .sidetag{font-weight:700}
 .tag .sidetag.good{color:#3E8E55}.tag .sidetag.bad{color:#B5452D}
 @media (prefers-color-scheme:dark){.tag .sidetag.good{color:#7CC68E}.tag .sidetag.bad{color:#EE8A72}}
+.mix-why .srcs{display:block;margin-top:4px;font-size:.76rem;color:var(--muted)}
+.mix-why .srcs a{color:inherit;text-decoration:underline;text-underline-offset:2px}
