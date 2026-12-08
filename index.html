@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>MicrobeScope</title>
+<meta name="description" content="Farm microbes under the microscope: what Bacillus, Trichoderma, mycorrhizal fungi, rhizobia and 80 other farm microbes look like, stain by stain. Works offline.">
+<meta name="theme-color" content="#1E1A16">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icons/favicon-32.png" sizes="32x32">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,700;12..96,800&family=Instrument+Sans:ital,wght@0,400..700;1,400..700&family=JetBrains+Mono:wght@400;700&display=swap">
+<link rel="stylesheet" href="css/app.css">
+</head>
+<body>
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="#/">
+      <svg viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="19" fill="#3A332B"/><circle cx="20" cy="20" r="15" fill="#F6F1E2"/><rect x="9" y="15" width="12" height="4.6" rx="2.3" fill="#5E3796" transform="rotate(-20 15 17)"/><rect x="19" y="22" width="11" height="4.2" rx="2.1" fill="#D2577F" transform="rotate(25 24 24)"/><ellipse cx="13.5" cy="16.4" rx="2" ry="1.3" fill="#F3EEF7" transform="rotate(-20 13.5 16.4)"/><circle cx="27" cy="13" r="2.4" fill="#4E9F62"/></svg>
+      <span><b>MicrobeScope</b><small>Farm microbes under the microscope</small></span>
+    </a>
+    <nav class="tabs" aria-label="Sections">
+      <a href="#/" data-tab="scope">Microscope</a>
+      <a href="#/ruler" data-tab="ruler">Size ruler</a>
+      <a href="#/quiz" data-tab="quiz">Quiz</a>
+      <a href="#/about" data-tab="about">About</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+  <!-- MICROSCOPE -->
+  <section class="view" id="v-scope" aria-label="Microscope">
+    <div class="scope-grid">
+      <aside class="tray" id="tray" aria-label="Slide tray">
+        <div class="tray-h">
+          <label class="search"><span class="vh">Search microbes</span>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
+            <input id="q" type="search" placeholder="Search: Bacillus, nitrogen, spores…" autocomplete="off">
+          </label>
+          <div class="chips" id="kinds" role="group" aria-label="Kind of microbe"></div>
+          <div class="chips" id="jobs" role="group" aria-label="Job on the farm"></div>
+          <div class="tray-count" id="trayCount" aria-live="polite"></div>
+        </div>
+        <ul id="trayList"></ul>
+      </aside>
+
+      <div class="stage" id="stage">
+        <div class="card">
+          <div class="stage-h">
+            <div class="tag" id="tag"></div>
+            <h2 id="name"></h2>
+            <div class="nav">
+              <button class="icon-btn" id="prev" type="button" aria-label="Previous microbe"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>
+              <button class="icon-btn" id="next" type="button" aria-label="Next microbe"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
+            </div>
+          </div>
+          <p class="renamed" id="renamed" hidden></p>
+          <p class="look" id="look"></p>
+          <a class="to-tray" href="#tray" id="toTray">Choose another microbe ↓</a>
+        </div>
+
+        <div class="card scope-box">
+          <div class="ctl-row"><span class="lbl">Look at</span><div class="seg" id="views" role="group" aria-label="What to look at"></div></div>
+          <div class="eyepiece" id="eyepiece"></div>
+          <div class="ctl-row"><span class="lbl">Stain</span><div class="seg" id="stains" role="group" aria-label="Stain or lighting"></div></div>
+          <div class="ctl-row">
+            <label class="zoom"><span class="lbl">Zoom</span><input id="zoom" type="range" min="1" max="3" step="0.1" value="1" aria-label="Zoom"><output id="zoomOut">×1.0</output></label>
+            <label class="toggle"><input type="checkbox" id="labels" checked> Labels</label>
+            <label class="toggle" id="stillWrap" hidden><input type="checkbox" id="still"> Pause motion</label>
+          </div>
+          <p class="cap" id="cap" aria-live="polite"></p>
+          <p class="mode-note" id="modeNote" hidden></p>
+          <p class="small-note">Simplified drawings: very small parts are drawn a little larger so you can see them. Check the scale bar for true size.</p>
+        </div>
+
+        <div class="card" id="info"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SIZE RULER -->
+  <section class="view" id="v-ruler" hidden aria-labelledby="rulerH">
+    <div class="card" style="display:grid;gap:12px">
+      <h2 id="rulerH">How big is each microbe?</h2>
+      <p>Every bar is one microbe, from its smallest to its largest typical size. The scale jumps ×10 at each step, so a mycorrhizal spore on the right is about 100 times longer than a <i>Bacillus</i> cell on the left. Tap a bar to see which microbe it is.</p>
+      <div class="ruler-wrap ruler" id="ruler"></div>
+      <p class="ruler-pick" id="rulerPick" aria-live="polite">Tap a bar.</p>
+    </div>
+  </section>
+
+  <!-- QUIZ -->
+  <section class="view" id="v-quiz" hidden aria-labelledby="quizH">
+    <div class="quiz">
+      <div class="card" style="display:grid;gap:12px">
+        <div style="display:flex;align-items:baseline;gap:12px;flex-wrap:wrap"><h2 id="quizH">Name that microbe</h2><span class="score" id="quizScore"></span></div>
+        <p>Here is a slide with the labels hidden. Which microbe is it?</p>
+        <div class="eyepiece" id="quizArt"></div>
+        <div class="opts" id="quizOpts"></div>
+        <div id="quizFb" aria-live="polite"></div>
+        <div><button class="btn" id="quizNext" type="button" hidden>Next slide</button></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ABOUT -->
+  <section class="view" id="v-about" hidden aria-labelledby="aboutH">
+    <div class="card prose">
+      <h2 id="aboutH">About MicrobeScope</h2>
+      <p>Farm microbe products are sold by name: <i>Bacillus subtilis</i>, <i>Trichoderma harzianum</i>, mycorrhiza. MicrobeScope shows what each of the <span id="count"></span> microbes actually looks like under a microscope, so the names become things you can picture, and so you know what to expect if you look at a product or a sample yourself.</p>
+      <h3>How to use it</h3>
+      <ul>
+        <li><b>Pick a microbe</b> from the slide tray. Filter by kind or by its job on the farm.</li>
+        <li><b>Look at</b> switches between the cells, a petri dish, and the microbe at work: in a root nodule, on an insect, inside a root.</li>
+        <li><b>Stain</b> changes how the slide was prepared. The Gram stain splits bacteria into purple and pink. <b>Live</b> shows living cells, and the swimmers move. Spore, flagella and capsule stains each show one hidden part.</li>
+        <li><b>Zoom</b> to look closer. The scale bar changes with it, so you can always read the true size.</li>
+        <li>Use ← and → to step through the slides.</li>
+      </ul>
+      <h3>Where it comes from</h3>
+      <ul>
+        <li>The drawings started as the "Under the microscope" picture in the <a href="https://stanleywoosweeleong.github.io/soilimprovement/" rel="noopener">Soil Recovery</a> app (AMF, PSB, <i>Bacillus</i>, <i>Rhizobium</i> and <i>Trichoderma</i>), and were extended in the same style to every microbe.</li>
+        <li>The list of microbes and the farm facts (jobs, temperature and pH ranges, safety warnings, strains) come from the AMIS microbe database.</li>
+        <li>Shapes, sizes and stain reactions follow standard descriptions in <i>Bergey's Manual of Systematics of Archaea and Bacteria</i> and published species descriptions. Real cells vary with age, strain and growing conditions.</li>
+      </ul>
+      <h3>Please note</h3>
+      <ul>
+        <li>These are teaching drawings, not a way to identify a microbe. Many bacteria look alike under a microscope; telling them apart takes lab tests or DNA.</li>
+        <li>Some microbes here can cause disease in people with weak immunity. Their pages carry a warning. Buy registered products and never brew those at home.</li>
+      </ul>
+    </div>
+  </section>
+</main>
+
+<footer><div class="wrap">MicrobeScope · drawings and text are simplified for teaching · farm data from AMIS · works offline once loaded</div></footer>
+
+<script src="data/amis.js"></script>
+<script src="js/art.js"></script>
+<script src="js/specimens.js"></script>
+<script src="js/app.js"></script>
+<script src="js/pwa.js"></script>
+</body>
+</html>
