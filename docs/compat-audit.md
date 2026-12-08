@@ -148,3 +148,15 @@ These AMIS claims are **confirmed**:
 - Most microbe pairs in the app (about 87 %) have never been tested together in any study found. For those, the app asks for a jar test and a dish test.
 
 Some searches were blocked by the research tools' content filters, mostly on Bt and insect-killing fungi with other agents. Some of these gaps may be filled by a manual library search.
+
+## 5. Fixed in AMIS too
+
+The same corrections were made in the AMIS app itself, in English, Malay and Chinese (AMIS commit `2ec067c`). They cover:
+
+- the synergy table, with source links on each card
+- the "keep away from" lists and pesticide ratings
+- the copper, chlorothalonil and strobilurin notes in the tank-mix catalogue and the FRAC list
+- the "never mix with copper" rule
+- the copper lines in the durian guides
+
+MicrobeScope's copy of the AMIS data (`data/amis.js`) was refreshed from it.
