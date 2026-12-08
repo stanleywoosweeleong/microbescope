@@ -456,7 +456,7 @@ function evidFor(A, B) {
 }
 function evidAdd(m, key) {
   let best = null, bs = 0;
-  EVID.forEach(e => { if (e.b !== key) return; const s = termFit(e.a, m); if (s > bs) { bs = s; best = e; } });
+  EVID.forEach(e => { if (e.b !== key) return; let s = termFit(e.a, m); if (s && e.rating !== 'unknown') s += 10; if (s > bs) { bs = s; best = e; } });
   return best;
 }
 const srcHtml = e => !e ? '' : (e.note && e.rating !== 'unknown' ? `<span class="srcs"><b>Evidence:</b> ${esc(e.note)}</span>` : '') + (e.sources && e.sources.length ? '<span class="srcs"><b>Sources:</b> ' + e.sources.map(s => `<a href="${esc(s.url)}" target="_blank" rel="noopener">${esc(s.title)}</a>`).join('; ') + '</span>' : '');
