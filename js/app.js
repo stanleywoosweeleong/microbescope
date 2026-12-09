@@ -172,14 +172,8 @@ function applyTheme(t, save) {
   THEME = t; const r = document.documentElement;
   if (t === 'auto') r.removeAttribute('data-theme'); else r.setAttribute('data-theme', t);
   if (save) { try { if (t === 'auto') localStorage.removeItem('ms-theme'); else localStorage.setItem('ms-theme', t); } catch (e) {} }
-  const SHORT = { auto: 'Auto', light: 'Light', dark: 'Dark' };
-  document.querySelectorAll('[data-theme-btn]').forEach(b => {
-    b.innerHTML = THEME_ICON[t] + (b.classList.contains('dk-act') ? `<span>Theme: ${SHORT[t]}</span>` : '');
-    b.setAttribute('aria-label', THEME_LABEL[t]); b.title = THEME_LABEL[t].split('.')[0];
-  });
-  document.querySelectorAll('[data-theme-set]').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.themeSet === t)));
+  document.querySelectorAll('[data-theme-btn]').forEach(b => { b.innerHTML = THEME_ICON[t]; b.setAttribute('aria-label', THEME_LABEL[t]); b.title = THEME_LABEL[t].split('.')[0]; });
 }
-document.querySelectorAll('[data-theme-set]').forEach(b => b.addEventListener('click', () => applyTheme(b.dataset.themeSet, true)));
 document.querySelectorAll('[data-theme-btn]').forEach(b => b.addEventListener('click', () => {
   applyTheme({ auto: 'light', light: 'dark', dark: 'auto' }[THEME], true);
   const say = document.getElementById('dkSay'); if (say) say.textContent = THEME_LABEL[THEME].split('.')[0];
@@ -191,15 +185,14 @@ addEventListener('storage', e => { if (e.key === 'ms-theme' || e.key === null) {
 /* ---------- Share sheet: QR code, WhatsApp, copy link (as in the Soil Recovery app) ---------- */
 const APP_URL = 'https://stanleywoosweeleong.github.io/microbescope/';
 const SHARE_MSG = 'MicrobeScope: see what farm microbes and crop pathogens look like under the microscope, with sourced facts. Works offline.';
-let shareReturn = null, shareFromSheet = false;
+let shareReturn = null;
 // everything behind the share sheet, so keyboard focus cannot leave it
 const shareParts = () => [...document.body.children].filter(el => el.id !== 'shareDlg' && el.tagName !== 'SCRIPT');
 function setShareStatus(msg, err) { const st = document.getElementById('shareStatus'); st.classList.toggle('err', !!err); st.textContent = msg; }
 function openShare() {
   const sh = document.getElementById('dkSheet');
-  shareFromSheet = !!(sh && !sh.hidden);
-  shareReturn = shareFromSheet ? document.getElementById('dkWhere') : document.activeElement;
-  if (shareFromSheet) dkSheet(false);
+  shareReturn = sh && !sh.hidden ? document.getElementById('dkWhere') : document.activeElement;
+  if (sh && !sh.hidden && typeof dkSheet === 'function') dkSheet(false);
   document.getElementById('shareWa').href = 'https://wa.me/?text=' + encodeURIComponent(SHARE_MSG + ' ' + APP_URL);
   let canNative = false; try { canNative = !!navigator.share && window.top === window; } catch (e) {}
   document.getElementById('shareMore').hidden = !canNative; setShareStatus('');
@@ -211,8 +204,6 @@ function openShare() {
 function closeShare() {
   const d = document.getElementById('shareDlg'); if (d.hidden) return; d.hidden = true;
   shareParts().forEach(el => { el.inert = el.dataset.shareInert === '1'; delete el.dataset.shareInert; });
-  // opened from the microbe list: go back to the list, not to the page behind it
-  if (shareFromSheet) { shareFromSheet = false; dkSheet(true); return; }
   if (shareReturn && shareReturn.focus) shareReturn.focus({ preventScroll: true });
 }
 document.querySelectorAll('[data-share-btn]').forEach(b => b.addEventListener('click', openShare));
@@ -818,11 +809,11 @@ function route() {
 }
 
 /* ---------- Dock (phones and tablets) ----------
-   At the bottom: a tab bar for the five sections, always there, with icons and words.
-   On the microscope only, a strip above it shows the microbe on the slide with previous and next;
-   tapping the microbe opens the microbe list (search, filters, share, theme). Previous and next
-   only ever step through microbes, never through sections. */
+   One bar at the bottom: where you are, previous, next, and a thin progress line.
+   Tapping "where" opens a sheet with the sections and, on the microscope, the slide tray.
+   Same pattern as the Soil Recovery app, so nothing needs scrolling to the end of the page. */
 const SMALL = matchMedia('(max-width:900px)');
+const SECS = [...document.querySelectorAll('nav.tabs a')].map(a => ({ tab: a.dataset.tab, name: a.textContent.trim(), href: a.getAttribute('href') }));
 let trayHome = null;
 function dkPool() { const list = MICROBES.filter(matches); return list.length ? list : MICROBES; }
 function placeTray() {
@@ -835,19 +826,33 @@ function placeTray() {
 }
 function dkPaint() {
   const dock = $('#dock'); if (!dock || !state.m) return;
-  const scope = state.tab === 'scope';
-  document.querySelectorAll('#dkTabs a').forEach(a => { if (a.dataset.tab === state.tab) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current'); });
-  $('#dkStrip').hidden = !scope;
-  if (!scope) { dkSheet(false); return; }
-  const pool = dkPool(), i = pool.indexOf(state.m), n = pool.length;
-  $('#dkWhereLbl').innerHTML = state.m.sci ? `<i>${esc(state.m.name)}</i>` : esc(state.m.name);
-  const th = $('#dkThumb'); th.hidden = false;
-  if (th.dataset.thumb !== state.m.slug) { th.dataset.thumb = state.m.slug; th.innerHTML = ''; fillThumb(th); }
-  $('#dkCount').textContent = i >= 0 ? `${i + 1}/${n}` : '';
-  $('#dkProg').style.width = (n > 1 && i >= 0 ? i / (n - 1) * 100 : 0) + '%';
-  $('#dkPrev').setAttribute('aria-label', 'Previous microbe'); $('#dkNext').setAttribute('aria-label', 'Next microbe');
-  $('#dkPrev').title = 'Previous microbe'; $('#dkNext').title = 'Next microbe';
-  $('#dkWhere').setAttribute('aria-label', `Choose a microbe. Now showing ${state.m.name}` + (i >= 0 ? `, ${i + 1} of ${n}` : ''));
+  const scope = state.tab === 'scope', where = $('#dkWhere'), lbl = $('#dkWhereLbl');
+  $('#dkSheet').classList.toggle('has-tray', scope);
+  $('#dkTrayHost').hidden = !scope;
+  $('#dkSecs').innerHTML = SECS.map((x, i) => `<a href="${x.href}"${x.tab === state.tab ? ' aria-current="page"' : ''}><span class="num">${i + 1}</span><span>${esc(x.name)}</span></a>`).join('');
+  if (scope) {
+    const pool = dkPool(), i = pool.indexOf(state.m), n = pool.length;
+    lbl.innerHTML = state.m.sci ? `<i>${esc(state.m.name)}</i>` : esc(state.m.name);
+    const th = $('#dkThumb'); th.hidden = false;
+    if (th.dataset.thumb !== state.m.slug) { th.dataset.thumb = state.m.slug; th.innerHTML = ''; fillThumb(th); }
+    $('#dkCount').textContent = i >= 0 ? `${i + 1}/${n}` : '';
+    $('#dkProg').style.width = (n > 1 && i >= 0 ? i / (n - 1) * 100 : 0) + '%';
+    $('#dkPrev').disabled = $('#dkNext').disabled = false;
+    $('#dkPrev').setAttribute('aria-label', 'Previous microbe'); $('#dkNext').setAttribute('aria-label', 'Next microbe');
+    $('#dkPrev').title = 'Previous microbe'; $('#dkNext').title = 'Next microbe';
+    where.setAttribute('aria-label', `Choose a microbe or section. Now showing ${state.m.name}` + (i >= 0 ? `, ${i + 1} of ${n}` : ''));
+    $('#dkSheetT').innerHTML = '<span class="t-long">Choose a microbe</span><span class="t-short">Microbes</span>';
+  } else {
+    const i = Math.max(0, SECS.findIndex(x => x.tab === state.tab)), n = SECS.length;
+    lbl.textContent = `${i + 1}. ${SECS[i].name}`;
+    $('#dkThumb').hidden = true; $('#dkCount').textContent = '';
+    $('#dkProg').style.width = (i / (n - 1) * 100) + '%';
+    $('#dkPrev').disabled = i === 0; $('#dkNext').disabled = i === n - 1;
+    $('#dkPrev').setAttribute('aria-label', 'Previous section'); $('#dkNext').setAttribute('aria-label', 'Next section');
+    $('#dkPrev').title = 'Previous section'; $('#dkNext').title = 'Next section';
+    where.setAttribute('aria-label', `All sections. Now showing section ${i + 1} of ${n}, ${SECS[i].name}`);
+    $('#dkSheetT').innerHTML = '<span class="t-long">All sections</span><span class="t-short">Sections</span>';
+  }
 }
 function dkSheet(open) {
   const sh = $('#dkSheet'); if (!sh) return;
@@ -857,8 +862,10 @@ function dkSheet(open) {
   document.body.classList.toggle('dk-open', open);
   // the page behind is out of reach while the sheet is open; the dock stays usable
   document.querySelectorAll('header.top, main, footer').forEach(el => { el.inert = open; });
-  if (open) { const cur = $('#trayList button[aria-current]'); revealInTray(cur, true); (cur || $('#q')).focus({ preventScroll: true }); }
-  else if (sh.contains(document.activeElement)) $('#dkWhere').focus({ preventScroll: true });
+  if (open) {
+    if (state.tab === 'scope') { const cur = $('#trayList button[aria-current]'); revealInTray(cur, true); (cur || $('#q')).focus({ preventScroll: true }); }
+    else { const a = $('#dkSecs [aria-current="page"]'); if (a) a.focus(); }
+  } else if (sh.contains(document.activeElement)) $('#dkWhere').focus({ preventScroll: true });
 }
 // A short slide so flipping feels like moving a slide under the lens
 function dkFlip(kind) {
@@ -918,11 +925,13 @@ function init() {
   $('#dkClose').onclick = () => dkSheet(false);
   $('#dkFind').onclick = () => { $('#dkSheet').scrollTop = 0; $('#q').focus(); };
   $('#dkBack').onclick = () => dkSheet(false);
-  $('#dkTabs').onclick = e => { const a = e.target.closest('a'); if (!a) return; dkSheet(false); window.scrollTo(0, 0); };
-  // previous / next / swipe: microbes only (they live on the microscope page)
+  $('#dkSecs').onclick = e => { const a = e.target.closest('a'); if (!a) return; dkSheet(false); window.scrollTo(0, 0); };
   const dkGo = dir => {
-    if (state.tab !== 'scope') return;
-    dkSheet(false); step(dir); window.scrollTo(0, 0); dkFlip(dir > 0 ? 'next' : 'prev'); dkTip(false); dkSay(state.m.name);
+    dkSheet(false);
+    if (state.tab === 'scope') { step(dir); window.scrollTo(0, 0); dkFlip(dir > 0 ? 'next' : 'prev'); dkTip(false); dkSay(state.m.name); return; }
+    const i = SECS.findIndex(x => x.tab === state.tab), j = i + dir;
+    if (j < 0 || j >= SECS.length) return;
+    location.hash = SECS[j].href; window.scrollTo(0, 0); dkSay(SECS[j].name);
   };
   $('#dkPrev').onclick = () => dkGo(-1); $('#dkNext').onclick = () => dkGo(1);
   // Swipe sideways on the microscope page to flip to the next or previous microbe
@@ -937,8 +946,6 @@ function init() {
   }, { passive: true });
   document.addEventListener('keydown', e => { if (e.key === 'Escape' && !$('#dkSheet').hidden) { e.preventDefault(); dkSheet(false); } });
   SMALL.addEventListener('change', placeTray);
-  // the page keeps room for the dock at the bottom, whatever its height (strip + tabs, or tabs only)
-  if (window.ResizeObserver) new ResizeObserver(() => { document.documentElement.style.setProperty('--dock-h', ($('#dock').hidden ? 0 : $('#dock').offsetHeight) + 'px'); }).observe($('#dock'));
   placeTray();
   if (SMALL.matches) setTimeout(() => { if (state.tab === 'scope' && !document.body.classList.contains('dk-open')) dkTip(true); }, 1200);
   // "Top" button once a long page has been scrolled
