@@ -511,7 +511,7 @@ button,a,select,input,label,.dock,.dk-sheet{touch-action:manipulation}
   .dk-tools{display:flex;gap:8px}
   @media (max-width:440px){.dk-head{gap:8px}.dk-tools{gap:5px}.dk-tools .dk-x{width:42px;height:42px}.dk-head h3{font-size:clamp(.95rem,4.3vw,1.08rem)}}
   @media (max-width:360px){.dk-tools{gap:4px}.dk-tools .dk-x{width:40px;height:40px}}
-  @media (max-width:340px){.dk-head{gap:6px;padding-left:2px}.dk-tools{gap:3px}.dk-tools .dk-x{width:38px;height:38px}.dk-tools .dk-x svg{width:18px;height:18px}.dk-head h3{font-size:.875rem}}
+  @media (max-width:340px){.dk-head{gap:6px;padding-left:2px}.dk-tools{gap:2px}.dk-tools .dk-x{width:36px;height:36px}.dk-tools .dk-x svg{width:18px;height:18px}.dk-head h3{font-size:.875rem}}
   #dkFind{display:none}
   .has-tray #dkFind{display:grid}
   @media (prefers-color-scheme:dark){:where(:root:not([data-theme="light"])) .dk-pri{color:#1A1530}:where(:root:not([data-theme="light"])) .dk-secs a[aria-current="page"]{color:#1A1530}:where(:root:not([data-theme="light"])) .dk-secs a[aria-current="page"] .num{color:#1A1530}}
@@ -617,6 +617,7 @@ footer .more-apps{margin:6px auto 0;font-size:.875rem}
 .srcs{overflow-wrap:anywhere}
 .dk-x.dk-lang{width:auto;min-width:44px;border-radius:999px;padding:0 11px 0 9px;display:inline-flex;gap:5px;font-weight:700;font-size:.875rem}
 .dk-x.dk-lang svg{width:20px;height:20px}
+@media (max-width:340px){.dk-x.dk-lang{padding:0 8px 0 6px;gap:3px;min-width:40px}}
 .dk-tools .langmenu{z-index:40}
 :root:lang(zh-Hans) .dk-tray .tray li button[aria-current="true"] .nm::before{content:"当前载玻片上";letter-spacing:.04em}
 :root:lang(zh-Hant) .dk-tray .tray li button[aria-current="true"] .nm::before{content:"目前載玻片上";letter-spacing:.04em}
