@@ -431,7 +431,7 @@ function renderRuler() {
   $('#ruler').classList.toggle('compact', compact);
   $('#ruler').dataset.compact = compact ? '1' : '';
   const W = compact ? 360 : 960, x0 = compact ? 8 : 150, x1 = W - (compact ? 8 : 20), lmin = -2, lmax = 3.4;
-  const BH = compact ? 8 : 7, LANE = compact ? 10 : 9, TOP = compact ? 88 : 70;
+  const BH = compact ? 9 : 7, LANE = compact ? 12 : 9, TOP = compact ? 88 : 70;
   const X = um => x0 + (Math.log10(um) - lmin) / (lmax - lmin) * (x1 - x0);
   const rows = [['bacterium', 'Bacteria'], ['actino', 'Actinomycetes'], ['yeast', 'Yeasts'], ['fungus', 'Fungi (spores, parts)'], ['amf', 'Mycorrhizal spores'], ['animal', 'Nematodes'], ['virus', 'Viruses (electron microscope)']];
   let y = TOP, s = '';
@@ -456,7 +456,7 @@ function renderRuler() {
     const h = Math.max(lanes.length, 1) * LANE + 14;
     if (!compact) s += `<text class="grp" x="10" y="${y + 12}">${name}</text>`;
     s += `<line x1="${x0}" x2="${x1}" y1="${y + h - 4}" y2="${y + h - 4}" stroke="var(--line)"/>`;
-    ms.forEach(o => { const a = X(o.r[0]), b = Math.max(X(o.r[1]), a + 4); bars.push(o); s += `<rect class="bar" data-g="${g}" tabindex="0" role="button" aria-label="${esc(o.m.name)}: ${esc(o.m.size)}" data-slug="${o.m.slug}" x="${a.toFixed(1)}" y="${y + 4 + o.lane * LANE}" width="${(b - a).toFixed(1)}" height="${BH}" rx="${BH / 2}" fill="${g === 'bacterium' ? '#C24E78' : g === 'actino' ? '#5B3C99' : g === 'yeast' ? '#B5802A' : g === 'amf' ? '#3A57A8' : g === 'animal' ? '#8A6A3A' : g === 'virus' ? '#6A6A7A' : '#4E9F62'}"/>`; });
+    ms.forEach(o => { const a = X(o.r[0]), b = Math.max(X(o.r[1]), a + 4); Object.assign(o, { g, x: a, w: b - a, y: y + 4 + o.lane * LANE }); bars.push(o); s += `<rect class="bar" data-g="${g}" tabindex="0" role="button" aria-label="${esc(o.m.name)}: ${esc(o.m.size)}" data-slug="${o.m.slug}" x="${a.toFixed(1)}" y="${y + 4 + o.lane * LANE}" width="${(b - a).toFixed(1)}" height="${BH}" rx="${BH / 2}" fill="${g === 'bacterium' ? '#C24E78' : g === 'actino' ? '#5B3C99' : g === 'yeast' ? '#B5802A' : g === 'amf' ? '#3A57A8' : g === 'animal' ? '#8A6A3A' : g === 'virus' ? '#6A6A7A' : '#4E9F62'}"/>`; });
     y += h + 8;
   });
   // references
@@ -476,13 +476,43 @@ function renderRuler() {
   [0.2, 0.5, 2, 5, 20, 50, 200, 500, 2000].forEach(v => { if (Math.log10(v) <= lmax) s += `<line class="ax" x1="${X(v)}" x2="${X(v)}" y1="${y}" y2="${y + 3}"/>`; });
   const H = y + 30;
   $('#ruler').innerHTML = `<svg viewBox="0 0 ${W} ${H}" role="group" aria-label="Sizes of the microbes on a log scale from 0.1 micrometre to 2 millimetres">${s.replace('height="100%"', `height="${y - 20}"`).replace('y2="100%"', `y2="${y}"`)}</svg>`;
-  const show = sl => {
-    const m = BY_SLUG[sl]; if (!m) return;
-    document.querySelectorAll('#ruler .bar').forEach(b => b.classList.toggle('on', b.dataset.slug === sl));
-    $('#rulerPick').innerHTML = `<b>${m.sci ? `<i>${esc(m.name)}</i>` : esc(m.name)}</b>: ${esc(m.size)}. ${esc(m.look)}. <a href="#/m/${m.slug}">Look at it →</a>`;
+  const svgEl = $('#ruler svg');
+  let cur = -1;
+  // ‹ › step through every microbe from smallest to biggest (middle of its size range)
+  const order = bars.map((o, i) => i).sort((a, b) => bars[a].r[0] * bars[a].r[1] - bars[b].r[0] * bars[b].r[1]);
+  // A name label drawn on the chart next to the chosen bar
+  const tip = (o) => {
+    const old = $('#rlTip'); if (old) old.remove();
+    const NS = 'http://www.w3.org/2000/svg', gEl = document.createElementNS(NS, 'g'); gEl.id = 'rlTip'; gEl.setAttribute('aria-hidden', 'true');
+    const r = document.createElementNS(NS, 'rect'), t = document.createElementNS(NS, 'text');
+    t.textContent = o.m.name; t.setAttribute('class', 'tiptx'); if (o.m.sci) t.setAttribute('font-style', 'italic');
+    gEl.append(r, t); svgEl.appendChild(gEl);
+    const fs = 12, pad = 7, tw = t.getComputedTextLength(), bw = tw + pad * 2, bh = fs + 10;
+    let bx = o.x + o.w / 2 - bw / 2; bx = Math.max(4, Math.min(W - bw - 4, bx));
+    let by = o.y - bh - 5; if (by < 4) by = o.y + BH + 5;
+    r.setAttribute('x', bx); r.setAttribute('y', by); r.setAttribute('width', bw); r.setAttribute('height', bh); r.setAttribute('rx', 6); r.setAttribute('class', 'tipbox');
+    t.setAttribute('x', bx + pad); t.setAttribute('y', by + bh / 2 + fs * 0.35);
   };
-  $('#ruler').onclick = e => { const b = e.target.closest('.bar'); if (b) show(b.dataset.slug); };
-  $('#ruler').onkeydown = e => { const b = e.target.closest('.bar'); if (b && (e.key === 'Enter' || e.key === ' ')) { e.preventDefault(); show(b.dataset.slug); } };
+  const show = (i, scroll) => {
+    const o = bars[i]; if (!o) return; cur = order.indexOf(i); const m = o.m;
+    document.querySelectorAll('#ruler .bar').forEach(b => b.classList.toggle('on', b.dataset.slug === m.slug));
+    tip(o);
+    $('#rulerPick').classList.add('has');
+    $('#rulerPick').innerHTML = `<span class="rp-sw" data-g="${o.g}"></span><span class="rp-txt"><b>${m.sci ? `<i>${esc(m.name)}</i>` : esc(m.name)}</b><span class="rp-size">${esc(m.size)}</span><span class="rp-look">${esc(m.look)}. <a href="#/m/${m.slug}">Look at it →</a></span></span><span class="rp-nav"><button type="button" class="rp-prev" aria-label="Next smaller microbe"${cur > 0 ? '' : ' disabled'}>‹</button><button type="button" class="rp-next" aria-label="Next bigger microbe"${cur < order.length - 1 ? '' : ' disabled'}>›</button></span>`;
+    if (scroll) { const rb = svgEl.querySelector(`.bar[data-slug="${m.slug}"]`).getBoundingClientRect(); if (rb.top < 20 || rb.bottom > innerHeight - 220) window.scrollBy({ top: rb.top - innerHeight / 3, behavior: 'smooth' }); }
+  };
+  // Pick the bar nearest the tap, so a thumb does not have to hit a thin stripe exactly
+  const nearest = e => {
+    const pt = svgEl.createSVGPoint(); pt.x = e.clientX; pt.y = e.clientY;
+    const p = pt.matrixTransform(svgEl.getScreenCTM().inverse());
+    let best = -1, bd = Infinity;
+    bars.forEach((o, i) => { const dx = p.x < o.x ? o.x - p.x : p.x > o.x + o.w ? p.x - o.x - o.w : 0, dy = p.y < o.y ? o.y - p.y : p.y > o.y + BH ? p.y - o.y - BH : 0, d = dx * dx + dy * dy * 2; if (d < bd) { bd = d; best = i; } });
+    return bd <= (compact ? 30 : 18) ** 2 ? best : -1;
+  };
+  $('#ruler').onclick = e => { const b = e.target.closest('.bar'); const i = b ? bars.findIndex(o => o.m.slug === b.dataset.slug) : nearest(e); if (i >= 0) show(i); };
+  $('#ruler').onkeydown = e => { const b = e.target.closest('.bar'); if (b && (e.key === 'Enter' || e.key === ' ')) { e.preventDefault(); show(bars.findIndex(o => o.m.slug === b.dataset.slug)); } };
+  $('#rulerPick').onclick = e => { if (e.target.closest('.rp-prev')) show(order[cur - 1], true); else if (e.target.closest('.rp-next')) show(order[cur + 1], true); };
+  $('#rulerPick').classList.remove('has'); $('#rulerPick').textContent = compact ? 'Tap a bar, or near one, to see which microbe it is.' : 'Click a bar to see which microbe it is.';
 }
 
 /* ---------- Quiz ---------- */
@@ -861,7 +891,7 @@ function init() {
   document.addEventListener('keydown', e => { if (e.key === 'Escape' && !$('#dkSheet').hidden) { e.preventDefault(); dkSheet(false); } });
   SMALL.addEventListener('change', placeTray);
   placeTray();
-  if (SMALL.matches && state.tab === 'scope') setTimeout(() => dkTip(true), 1200);
+  if (SMALL.matches) setTimeout(() => { if (state.tab === 'scope' && !document.body.classList.contains('dk-open')) dkTip(true); }, 1200);
   // "Top" button once a long page has been scrolled
   const tt = $('#totop'); tt.onclick = () => window.scrollTo({ top: 0, behavior: 'smooth' });
   addEventListener('scroll', () => { tt.hidden = scrollY < 700; }, { passive: true });

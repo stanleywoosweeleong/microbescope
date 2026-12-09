@@ -150,6 +150,19 @@ main{padding:18px 0 48px}
 }
 .ruler .eye{fill:var(--good);opacity:.08}
 .ruler-pick{min-height:3em;font-size:.95rem}
+.ruler .tipbox{fill:var(--ink);opacity:.94}
+.ruler .tiptx{fill:var(--surface);font-size:12px;font-weight:700}
+.ruler-pick.has{display:flex;align-items:center;gap:10px}
+.rp-sw{flex:none;width:12px;align-self:stretch;border-radius:6px;background:#4E9F62}
+.rp-sw[data-g="bacterium"]{background:#C24E78}.rp-sw[data-g="actino"]{background:#5B3C99}.rp-sw[data-g="yeast"]{background:#B5802A}.rp-sw[data-g="amf"]{background:#3A57A8}.rp-sw[data-g="animal"]{background:#8A6A3A}.rp-sw[data-g="virus"]{background:#6A6A7A}
+.rp-txt{flex:1;min-width:0;display:grid;gap:1px}
+.rp-txt b{font-size:1.02rem}
+.rp-size{font:600 .85rem var(--f-mono)}
+.rp-look{font-size:.85rem;color:var(--muted)}
+.rp-nav{flex:none;display:flex;gap:6px}
+.rp-nav button{width:44px;height:44px;border-radius:50%;border:1px solid var(--line);background:var(--surface);color:var(--ink);font-size:1.5rem;line-height:1;cursor:pointer;display:grid;place-items:center;padding:0 0 3px}
+.rp-nav button:disabled{opacity:.35;cursor:default}
+.rp-nav button:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
 
 /* ---------- Quiz ---------- */
 .quiz{max-width:720px;margin:0 auto;display:grid;gap:14px}
@@ -393,6 +406,9 @@ footer{border-top:1px solid var(--line);padding:18px 0 calc(24px + env(safe-area
   .ruler.compact svg{min-width:0}
   /* Keep the tapped bar's name in view above the bottom bar */
   .ruler-pick{position:sticky;bottom:calc(80px + env(safe-area-inset-bottom,0px));background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:8px 10px;box-shadow:0 4px 14px rgba(0,0,0,.12);min-height:0}
+  .ruler-pick.has{padding:8px 8px 8px 10px;border-radius:14px}
+  body:has(#v-ruler:not([hidden]) .ruler-pick.has) #totop{display:none}
+  .rp-look{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
   .quiz .opts{grid-template-columns:1fr}
   .mix-art{grid-template-columns:1fr}
   .prose h2{font-size:1.45rem}
