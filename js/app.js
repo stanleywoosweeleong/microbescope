@@ -992,10 +992,14 @@ function init() {
   if (!state.view) { state.view = state.m.views[0].id; renderStage(); }
 }
 I18N.onChange(() => {
-  renderEyepiece(); renderTray(); dkPaint();
+  // redraw everything the app translated itself (drawings, their descriptions, name tags, the bottom bar)
+  if (state.view) renderStage();
+  renderTray();
+  const th = $('#dkThumb'); if (th) th.dataset.thumb = '';
+  dkPaint();
   if ($('#ruler').firstChild) renderRuler();
-  if (state.tab === 'mix') renderMix();
-  if (state.tab === 'scope') { const cn = state.m.sci ? I18N.name(state.m.name) : ''; $('#name').innerHTML = (state.m.sci ? `<i>${esc(state.m.name)}</i>` : esc(state.m.name)) + (cn ? ` <span class="cname" data-noi18n>${esc(cn)}</span>` : ''); }
+  if (mix.a) renderMix();
+  if (quiz.cur) { const v = quiz.cur.views[0], d = drawing(quiz.cur, v); $('#quizArt').innerHTML = quiz.done ? eyepiece(quiz.cur, v, d.modes[0], 1) : eyepiece(quiz.cur, v, d.modes[0], 1, { cls: 'nolabels', aria: 'A microbe under the microscope. Which one is it?' }); }
   document.title = state.tab === 'scope' ? T(state.m.name) + ' · MicrobeScope' : T({ ruler: 'Size ruler', quiz: 'Quiz', about: 'About', mix: 'Tank mix' }[state.tab]) + ' · MicrobeScope';
 });
 init();
