@@ -151,9 +151,11 @@ function eyepiece(m, view, mode, z, opts = {}) {
 const FN = { antifungal: 'Fights fungal disease', biocontrol: 'Biocontrol', root: 'Root growth', pgpr: 'Plant growth promoter', compost_activator: 'Compost starter', stress_tolerance: 'Stress tolerance', phytohormone: 'Plant hormones', nematode_control: 'Nematode control', phosphate: 'Frees phosphorus', p_solubiliser: 'Frees phosphorus', potassium: 'Frees potassium', insect_control: 'Kills pest insects', nitrogen_fixation: 'Fixes nitrogen', bioremediation: 'Breaks down pollutants', mycorrhizal: 'Mycorrhiza-related', photosynthetic: 'Photosynthetic', mineral_solubiliser: 'Dissolves minerals', nitrogen_cycling: 'Nitrogen cycling', soil_health: 'Soil health', pathogen: 'Causes crop disease', spoiler: 'Spoils ferments' };
 const OXY = { aerobic: 'Needs oxygen', facultative: 'With or without oxygen', microaerophilic: 'Likes a little oxygen', anaerobic: 'No oxygen', aerotolerant: 'Tolerates oxygen but does not use it' };
 const cap1 = s => s ? s[0].toUpperCase() + s.slice(1) : s;
-function rangeBar(lo, opt, hi, min, max, unit) {
-  const p = v => ((v - min) / (max - min) * 100).toFixed(1) + '%';
-  return `<div class="range" aria-hidden="true"><i style="left:${p(lo)};width:calc(${p(hi)} - ${p(lo)})"></i><em style="left:${p(opt)}"></em></div><div class="range-l"><span>${lo}${unit}</span><span>best ${opt}${unit}</span><span>${hi}${unit}</span></div>`;
+// Best can be one value or a range (opt to optHi, e.g. 28-30 °C)
+const bestTxt = (o, unit) => (typeof o.optHi === 'number' && o.optHi !== o.opt ? `${o.opt}–${o.optHi}` : `${o.opt}`) + unit;
+function rangeBar(o, min, max, unit) {
+  const p = v => ((v - min) / (max - min) * 100).toFixed(1) + '%', hiB = typeof o.optHi === 'number' ? o.optHi : o.opt;
+  return `<div class="range" aria-hidden="true"><i style="left:${p(o.min)};width:calc(${p(o.max)} - ${p(o.min)})"></i><em style="left:${p(o.opt)};width:max(4px,calc(${p(hiB)} - ${p(o.opt)}))"></em></div><div class="range-l"><span>${o.min}${unit}</span><span>best ${bestTxt(o, unit)}</span><span>${o.max}${unit}</span></div>`;
 }
 const WARN_IC = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3 2 20h20L12 3z"/><path d="M12 10v4M12 17.5v.01"/></svg>';
 
@@ -348,15 +350,17 @@ function renderEyepiece() {
 function tempState(t, T) {
   if (t < T.min) return { sp: 0, k: 'cold' };
   if (t > T.max) return { sp: 0, k: 'hot' };
-  const f = t <= T.opt ? (t - T.min) / Math.max(1, T.opt - T.min) : (T.max - t) / Math.max(1, T.max - T.opt);
-  return { sp: 0.15 + 0.85 * f, k: Math.abs(t - T.opt) <= 2 ? 'best' : t < T.opt ? 'cool' : 'warm' };
+  const lo = T.opt, hi = typeof T.optHi === 'number' ? T.optHi : T.opt;
+  const f = t < lo ? (t - T.min) / Math.max(1, lo - T.min) : t > hi ? (T.max - t) / Math.max(1, T.max - hi) : 1;
+  const best = hi > lo ? t >= lo && t <= hi : Math.abs(t - lo) <= 2;
+  return { sp: 0.15 + 0.85 * f, k: best ? 'best' : t < lo ? 'cool' : 'warm' };
 }
 function renderTemp(moving, d) {
   const T = state.m.amis.temp, wrap = $('#tempWrap');
   wrap.hidden = !(moving && T);
   const svg = $('#eyepiece svg');
   if (wrap.hidden) return;
-  if (state.temp == null) state.temp = T.opt;
+  if (state.temp == null) state.temp = Math.round(T.opt);
   const t = state.temp, st = tempState(t, T);
   $('#temp').value = t; rangeFill($('#temp')); $('#tempOut').textContent = t + ' °C';
   wrap.style.setProperty('--t-col', st.k === 'cold' ? '#4A7FC1' : st.k === 'hot' ? '#C2452D' : st.k === 'best' ? '#3E8E55' : '#B5802A');
@@ -364,7 +368,7 @@ function renderTemp(moving, d) {
   svg.classList.toggle('frozen', st.sp === 0);
   svg.classList.toggle('cold', st.k === 'cold'); svg.classList.toggle('hot', st.k === 'hot');
   const sporer = state.m.views.some(v => drawing(state.m, v).modes.includes('spore'));
-  const rng = `It grows between ${T.min} and ${T.max} °C, best at ${T.opt} °C.`;
+  const rng = `It grows between ${T.min} and ${T.max} °C, best at ${bestTxt(T, ' °C')}.`;
   $('#tempNote').innerHTML = {
     cold: `<b>Too cold.</b> Below ${T.min} °C the cells stop swimming and stop dividing. Most survive and start again when it warms up. ${rng}`,
     hot: `<b>Too hot.</b> Above ${T.max} °C the cells stop. ${sporer ? 'Spore-formers like this one turn into heat-proof spores and wait.' : 'Most cells die if it stays this hot, so keep products and brews out of the sun.'} ${rng}`,
@@ -407,7 +411,7 @@ function renderStage() {
   if (warns.length) H += `<div class="sec">${warns.join('')}</div>`;
   if (!m.facts && !(m.fw && !a.taxonomy) && a.functions && a.functions.length) H += `<div class="sec"><h3>What it does on the farm</h3><div class="jobs">${[...new Set(a.functions.map(f => FN[f] || f))].map(f => `<span class="job">${esc(f)}</span>`).join('')}</div>${a.benefits && a.benefits.length ? `<ul style="margin-top:10px">${a.benefits.map(b => `<li>${sciText(b)}</li>`).join('')}</ul>` : ''}</div>`;
   if (typeof m.id === 'number') H += sprayHtml(m);
-  if (a.temp || a.ph) H += `<div class="sec"><h3>Where it grows best</h3><div class="facts">${a.temp ? `<div class="fact"><b>Temperature</b>${rangeBar(a.temp.min, a.temp.opt, a.temp.max, 0, 60, '°C')}</div>` : ''}${a.ph ? `<div class="fact"><b>Soil pH</b>${rangeBar(a.ph.min, a.ph.opt, a.ph.max, 3, 10, '')}</div>` : ''}</div></div>`;
+  if (a.temp || a.ph) H += `<div class="sec"><h3>Where it grows best</h3><div class="facts">${a.temp ? `<div class="fact"><b>Temperature</b>${rangeBar(a.temp, 0, 60, '°C')}</div>` : ''}${a.ph ? `<div class="fact"><b>Soil pH</b>${rangeBar(a.ph, 3, 10, '')}</div>` : ''}</div></div>`;
   if (a.application && a.application.length) H += `<div class="sec"><h3>How it is applied</h3><p>${a.application.map(esc).join(' · ')}</p>${a.paddy_niche ? `<p class="small-note" style="margin-top:6px">In rice paddies: ${esc(a.paddy_niche)}</p>` : ''}</div>`;
   if (a.documentedCrops && a.documentedCrops.length) H += `<div class="sec"><h3>Crops with records</h3><p>${a.documentedCrops.map(esc).join(', ')}</p></div>`;
   if (a.strains && a.strains.length) H += `<div class="sec"><h3>Known strains and products</h3><div class="strains">${a.strains.map(s => `<div><b class="mono">${esc(s.id)}</b> ${esc(s.product)} <span>· ${esc(s.company)}</span></div>`).join('')}</div><p class="small-note" style="margin-top:6px">Listed for identification only. Check that a product is registered in your country.</p></div>`;
@@ -435,7 +439,7 @@ const numOr = v => typeof v === 'number';
 function partRange(o, unit) {
   if (!o) return '';
   if (numOr(o.min) && numOr(o.opt) && numOr(o.max)) return null;
-  const t = [numOr(o.min) ? `from ${o.min}${unit}` : '', numOr(o.max) ? `up to ${o.max}${unit}` : '', numOr(o.opt) ? `best near ${o.opt}${unit}` : ''].filter(Boolean).join(', ');
+  const t = [numOr(o.min) ? `from ${o.min}${unit}` : '', numOr(o.max) ? `up to ${o.max}${unit}` : '', numOr(o.opt) ? `best near ${bestTxt(o, unit)}` : ''].filter(Boolean).join(', ');
   return t ? cap1(t) : '';
 }
 /* 'Ensifer meliloti (Dangeard 1926) Young 2003 (...)' -> 'Ensifer meliloti'. Returns '' for mixtures and notes. */
@@ -460,7 +464,7 @@ function factsHtml(m, F, d0) {
   if (typeof m.id === 'number') H += sprayHtml(m);
   const gr = F.growth, a = m.amis;
   const tP = partRange(gr.temp, ' °C'), pP = partRange(gr.ph, '');
-  if (a.temp || a.ph || tP || pP || gr.note) H += `<div class="sec mix-why"><h3>Where it grows best</h3><div class="facts">${a.temp ? `<div class="fact"><b>Temperature</b>${rangeBar(a.temp.min, a.temp.opt, a.temp.max, 0, 60, '°C')}</div>` : tP ? row('Temperature', tP) : ''}${a.ph ? `<div class="fact"><b>pH</b>${rangeBar(a.ph.min, a.ph.opt, a.ph.max, 3, 10, '')}</div>` : pP ? row('pH', pP) : ''}</div>${gr.note ? `<p class="small-note" style="margin-top:6px">${sciText(gr.note)}</p>` : ''}${srcLinks(gr.sources)}</div>`;
+  if (a.temp || a.ph || tP || pP || gr.note) H += `<div class="sec mix-why"><h3>Where it grows best</h3><div class="facts">${a.temp ? `<div class="fact"><b>Temperature</b>${rangeBar(a.temp, 0, 60, '°C')}</div>` : tP ? row('Temperature', tP) : ''}${a.ph ? `<div class="fact"><b>pH</b>${rangeBar(a.ph, 3, 10, '')}</div>` : pP ? row('pH', pP) : ''}</div>${gr.note ? `<p class="small-note" style="margin-top:6px">${sciText(gr.note)}</p>` : ''}${srcLinks(gr.sources)}</div>`;
   if (F.applied) H += `<div class="sec mix-why"><h3>How it is applied</h3><p>${sciText(F.applied.text)}</p>${srcLinks(F.applied.sources)}</div>`;
   if (F.crops) H += `<div class="sec mix-why"><h3>Crops with published records</h3><p>${F.crops.list.map(esc).join(', ')}</p>${srcLinks(F.crops.sources)}</div>`;
   if (F.products.length) H += `<div class="sec mix-why"><h3>Known strains and products</h3><div class="strains">${F.products.map(p => `<div><b>${esc(p.product)}</b>${p.strain ? ` <span class="mono">${esc(p.strain)}</span>` : ''}${p.company ? ` <span>· ${esc(p.company)}</span>` : ''}${p.note ? ` <span>· ${sciText(p.note)}</span>` : ''}${p.source ? ` <a class="srcs" style="display:inline" href="${esc(p.source.url)}" target="_blank" rel="noopener">source</a>` : ''}</div>`).join('')}</div><p class="small-note" style="margin-top:6px">Listed for identification only. Check that a product is registered in your country.</p></div>`;
