@@ -456,7 +456,7 @@ function renderRuler() {
     const h = Math.max(lanes.length, 1) * LANE + 14;
     if (!compact) s += `<text class="grp" x="10" y="${y + 12}">${name}</text>`;
     s += `<line x1="${x0}" x2="${x1}" y1="${y + h - 4}" y2="${y + h - 4}" stroke="var(--line)"/>`;
-    ms.forEach(o => { const a = X(o.r[0]), b = Math.max(X(o.r[1]), a + 4); bars.push(o); s += `<rect class="bar" tabindex="0" role="button" aria-label="${esc(o.m.name)}: ${esc(o.m.size)}" data-slug="${o.m.slug}" x="${a.toFixed(1)}" y="${y + 4 + o.lane * LANE}" width="${(b - a).toFixed(1)}" height="${BH}" rx="${BH / 2}" fill="${g === 'bacterium' ? '#C24E78' : g === 'actino' ? '#5B3C99' : g === 'yeast' ? '#B5802A' : g === 'amf' ? '#3A57A8' : g === 'animal' ? '#8A6A3A' : g === 'virus' ? '#6A6A7A' : '#4E9F62'}"/>`; });
+    ms.forEach(o => { const a = X(o.r[0]), b = Math.max(X(o.r[1]), a + 4); bars.push(o); s += `<rect class="bar" data-g="${g}" tabindex="0" role="button" aria-label="${esc(o.m.name)}: ${esc(o.m.size)}" data-slug="${o.m.slug}" x="${a.toFixed(1)}" y="${y + 4 + o.lane * LANE}" width="${(b - a).toFixed(1)}" height="${BH}" rx="${BH / 2}" fill="${g === 'bacterium' ? '#C24E78' : g === 'actino' ? '#5B3C99' : g === 'yeast' ? '#B5802A' : g === 'amf' ? '#3A57A8' : g === 'animal' ? '#8A6A3A' : g === 'virus' ? '#6A6A7A' : '#4E9F62'}"/>`; });
     y += h + 8;
   });
   // references
