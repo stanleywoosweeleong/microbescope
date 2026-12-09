@@ -155,7 +155,7 @@ const cap1 = s => s ? s[0].toUpperCase() + s.slice(1) : s;
 const bestTxt = (o, unit) => (typeof o.optHi === 'number' && o.optHi !== o.opt ? `${o.opt}–${o.optHi}` : `${o.opt}`) + unit;
 function rangeBar(o, min, max, unit) {
   const p = v => ((v - min) / (max - min) * 100).toFixed(1) + '%', hiB = typeof o.optHi === 'number' ? o.optHi : o.opt;
-  return `<div class="range" aria-hidden="true"><i style="left:${p(o.min)};width:calc(${p(o.max)} - ${p(o.min)})"></i><em style="left:${p(o.opt)};width:max(4px,calc(${p(hiB)} - ${p(o.opt)}))"></em></div><div class="range-l"><span>${o.min}${unit}</span><span>best ${bestTxt(o, unit)}</span><span>${o.max}${unit}</span></div>`;
+  return `<div class="range" aria-hidden="true"><i style="left:${p(o.min)};width:calc(${p(o.max)} - ${p(o.min)})"></i><em style="left:${p(o.opt)}${hiB > o.opt ? `;margin-left:0;width:calc(${p(hiB)} - ${p(o.opt)})` : ''}"></em></div><div class="range-l"><span>${o.min}${unit}</span><span>best ${bestTxt(o, unit)}</span><span>${o.max}${unit}</span></div>`;
 }
 const WARN_IC = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3 2 20h20L12 3z"/><path d="M12 10v4M12 17.5v.01"/></svg>';
 
