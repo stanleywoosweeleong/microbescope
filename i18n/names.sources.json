@@ -1,0 +1,2015 @@
+{
+ "Acaulospora": {
+  "zh": "无梗囊霉属",
+  "status": "confirmed",
+  "source_url": "https://search.napstic.cn/literature/periodical/010hnrdnydxxb201503020",
+  "source_title": "无梗囊霉属真菌的分类特征及国内分布 (热带生物学报 2015)",
+  "evidence": "无梗囊霉属(Acaulospora)是丛枝菌根真菌重要属之一"
+ },
+ "Acetobacter aceti": {
+  "zh": "醋酸醋杆菌",
+  "status": "changed",
+  "source_url": "https://zh.wikipedia.org/zh-cn/Acetobacter",
+  "source_title": "醋杆菌属 - 维基百科，自由的百科全书",
+  "evidence": "醋酸醋杆菌 Acetobacter aceti (Pasteur 1864) Beijerinck 1898",
+  "note": "Guess 醋化醋杆菌 not seen on an opened page. Source is a zh.wikipedia genus species list; no journal page could be opened (web search budget exhausted, cnki/ijournals/Baidu blocked or behind verification)."
+ },
+ "Acidovorax citrulli": {
+  "zh": "西瓜食酸菌",
+  "status": "changed",
+  "source_url": "https://zh.wikipedia.org/zh-cn/Acidovorax",
+  "source_title": "食酸菌属 - 维基百科，自由的百科全书",
+  "evidence": "西瓜食酸菌 Acidovorax citrulli (Schaad et al., 1978) Schaad et al., 2009",
+  "also": "瓜类果斑病菌 (for Acidovorax avenae citrulli, same page); 西瓜上果斑病菌 (patent CN102492779A, https://patents.google.com/patent/CN102492779A/zh)",
+  "note": "Guess 西瓜噬酸菌 not seen on an opened page; worth re-checking against a Chinese journal. Source is a zh.wikipedia genus species list; no journal page could be opened (web search budget exhausted, cnki/ijournals/Baidu blocked or behind verification)."
+ },
+ "Albugo candida": {
+  "zh": "白锈菌",
+  "status": "confirmed",
+  "source_url": "https://manu40.magtech.com.cn/Jwxb/article/2022/1672-6472/1672-6472-41-3-361.shtml",
+  "source_title": "中国农业植物病原菌物常见种属名录 (菌物学报 Mycosystema 2022, 41(3): 361-386)",
+  "evidence": "Albugo candida (Pers. ex J.F. Gmel.) Roussel 白锈菌(白锈病)",
+  "note": "zh.wikipedia 白锈菌属 also: 白锈菌 Albugo candida"
+ },
+ "Albugo ipomoeae-panduratae": {
+  "zh": "旋花白锈菌",
+  "status": "changed",
+  "source_url": "https://zh.wikipedia.org/zh-hans/%E7%99%BD%E9%8A%B9%E8%8F%8C%E5%B1%AC",
+  "source_title": "白锈菌属 - 维基百科",
+  "evidence": "旋花白锈菌 Albugo ipomoeae-panduratae (Schwein.) Swingle",
+  "also": "蕹菜白锈菌 (for Albugo ipomoeae-aquaticae Sawada)",
+  "note": "Same zh.wikipedia page and the Mycosystema 2022 list (Albugo ipomoeae-aquaticae Sawada 蕹菜白锈菌(蕹菜白锈病)) give 蕹菜白锈菌 to A. ipomoeae-aquaticae, the name Chinese sources use for the kangkung white-rust pathogen. Neither page states the two are synonyms. If the app keeps A. ipomoeae-panduratae, the source-backed name is 旋花白锈菌."
+ },
+ "Alternaria brassicicola": {
+  "zh": "芸薹生链格孢",
+  "status": "confirmed",
+  "source_url": "https://www.ahs.ac.cn/CN/10.16420/j.issn.0513-353x.2025-0509",
+  "source_title": "甘蓝黑斑病菌鉴定、生物学特性分析及抗性种质资源筛选 (园艺学报)",
+  "evidence": "明确BJA1是芸薹生链格孢（Alternaria brassicicola）的典型菌株",
+  "also": "芸苔生链格孢 (Mycosystema 2022 list: 芸苔生链格孢(油菜黑斑病))",
+  "note": "zh.wikipedia 链格孢属 also lists 芸薹生链格孢"
+ },
+ "Alternaria cucumerina": {
+  "zh": "瓜链格孢",
+  "status": "confirmed",
+  "source_url": "https://manu40.magtech.com.cn/Jwxb/article/2022/1672-6472/1672-6472-41-3-361.shtml",
+  "source_title": "中国农业植物病原菌物常见种属名录 (菌物学报 Mycosystema 2022, 41(3): 361-386)",
+  "evidence": "Alternaria cucumerina (Ellis & Everh.) J.A. Elliott 瓜链格孢(瓜类黑斑病、叶枯病)"
+ },
+ "Alternaria dauci": {
+  "zh": "胡萝卜链格孢",
+  "status": "confirmed",
+  "source_url": "https://manu40.magtech.com.cn/Jwxb/article/2022/1672-6472/1672-6472-41-3-361.shtml",
+  "source_title": "中国农业植物病原菌物常见种属名录 (菌物学报 Mycosystema 2022, 41(3): 361-386)",
+  "evidence": "Alternaria dauci (J.G. Kühn) J.W. Groves & Skolko 胡萝卜链格孢(胡萝卜黑斑病)",
+  "note": "zh.wikipedia 链格孢属 agrees"
+ },
+ "Alternaria passiflorae": {
+  "status": "not_found",
+  "note": "zh.wikipedia 链格孢属 lists Alternaria passiflorae with no Chinese name; not in the Mycosystema 2022 list.",
+  "zh": ""
+ },
+ "Alternaria porri": {
+  "zh": "葱链格孢",
+  "status": "confirmed",
+  "source_url": "https://manu40.magtech.com.cn/Jwxb/article/2022/1672-6472/1672-6472-41-3-361.shtml",
+  "source_title": "中国农业植物病原菌物常见种属名录 (菌物学报 Mycosystema 2022, 41(3): 361-386)",
+  "evidence": "Alternaria porri (Ellis) Cif. 葱链格孢(葱紫斑病)",
+  "note": "zh.wikipedia 链格孢属 agrees"
+ },
+ "Alternaria solani": {
+  "zh": "茄链格孢",
+  "status": "confirmed",
+  "source_url": "https://manu40.magtech.com.cn/Jwxb/article/2022/1672-6472/1672-6472-41-3-361.shtml",
+  "source_title": "中国农业植物病原菌物常见种属名录 (菌物学报 Mycosystema 2022, 41(3): 361-386)",
+  "evidence": "Alternaria solani Sorauer 茄链格孢(早疫病)",
+  "note": "zh.wikipedia 链格孢属 agrees"
+ },
+ "Anabaena azollae": {
+  "zh": "满江红鱼腥藻",
+  "status": "confirmed",
+  "source_url": "https://xbna.pku.edu.cn/CN/Y2000/V36/I6/783",
+  "source_title": "稀土元素镧对满江红鱼腥藻的生理影响 (北京大学学报自然科学版 2000, 36(6))",
+  "evidence": "对稀土元素镧(La)对满江红鱼腥藻(Anabaena azollae)的生理影响",
+  "also": "满江红念珠藻 (Nostoc azollae), 水生生物学报 2020 doi:10.7541/2020.150 (https://files.sciengine.com/pdfs/1000-3207/AEB9E0B572614E71BB0457DE482C6EB4.pdf): \"一般称为满江红念珠藻(Nostoc azollae)\"",
+  "note": "Newer name Nostoc/Trichormus azollae."
+ },
+ "Aphelenchoides besseyi": {
+  "zh": "贝西滑刃线虫",
+  "status": "confirmed",
+  "source_url": "https://zh.wikipedia.org/wiki/Aphelenchoides_besseyi",
+  "source_title": "贝西滑刃线虫 - 维基百科",
+  "evidence": "贝西滑刃线虫（學名：Aphelenchoides besseyi），亦作水稻干尖线虫",
+  "also": "水稻干尖线虫"
+ },
+ "Aphelenchoides pseudobesseyi": {
+  "status": "not_found",
+  "source_url": "https://zh.wikipedia.org/wiki/滑刃线虫属",
+  "source_title": "葉芽線蟲屬 - 维基百科",
+  "evidence": "A. pseudobesseyi appears in the GBIF species list with Latin name only",
+  "note": "Species described 2020; no Chinese name found. Do not use a translated name.",
+  "zh": ""
+ },
+ "Arthrobacter globiformis": {
+  "zh": "球形节杆菌",
+  "status": "confirmed",
+  "source_url": "https://files.sciengine.com/pdfs/0253-2654/50F7FEE617F3411AA83951B2EDCEF53D.pdf",
+  "source_title": "生物胺降解酶研究进展及其应用 (微生物学通报 2021, 48(11))",
+  "evidence": "发现球形节杆菌(Arthrobacter globiformis)含铜胺氧化酶的活性"
+ },
+ "Aspergillus awamori": {
+  "zh": "泡盛曲霉",
+  "status": "confirmed",
+  "source_url": "https://zh.wikipedia.org/wiki/泡盛曲霉",
+  "source_title": "泡盛曲霉 - 维基百科",
+  "evidence": "泡盛曲霉（学名：Aspergillus awamori）是属于散囊菌目发菌科曲霉属的一种真菌"
+ },
+ "Aspergillus niger": {
+  "zh": "黑曲霉",
+  "status": "confirmed",
+  "source_url": "https://manu40.magtech.com.cn/Jwxb/article/2022/1672-6472/1672-6472-41-3-361.shtml",
+  "source_title": "中国农业植物病原菌物常见种属名录 (菌物学报 Mycosystema 2022, 41(3): 361-386)",
+  "evidence": "Aspergillus niger Tiegh. 黑曲霉(腐烂病、花生黑霉病)",
+  "note": "zh.wikipedia 黑曲霉: 黑曲霉（学名：Aspergillus niger）"
+ },
+ "Asperisporium caricae": {
+  "status": "not_found",
+  "note": "Not in Mycosystema 2022 list; no zh.wikipedia page; web search budget ran out before other sources could be tried.",
+  "zh": ""
+ },
+ "Athelia rolfsii": {
+  "zh": "罗尔无乳头菌",
+  "status": "changed",
+  "source_url": "https://manu40.magtech.com.cn/Jwxb/article/2022/1672-6472/1672-6472-41-3-361.shtml",
+  "source_title": "中国农业植物病原菌物常见种属名录 (菌物学报 Mycosystema 2022, 41(3): 361-386)",
+  "evidence": "Athelia rolfsii (Curzi) C.C. Tu & Kimbr. 罗尔无乳头菌(白绢病、根腐病)",
+  "also": "齐整小核菌 (=Sclerotium rolfsii, anamorph name, very common in Chinese literature); 罗尔薄膜革菌 (≡Pellicularia rolfsii)",
+  "note": "Guess 罗耳阿太菌 not seen on any opened page (could not search for it: search budget exhausted). For farmers 齐整小核菌 may be the most recognisable name."
+ },
+ "Azospirillum brasilense": {
+  "zh": "巴西固氮螺菌",
+  "status": "confirmed",
+  "source_url": "https://zh.wikipedia.org/zh-cn/Azospirillum",
+  "source_title": "固氮螺菌属 - 维基百科，自由的百科全书",
+  "evidence": "巴西固氮螺菌 Azospirillum brasilense Tarrand et al. 1979",
+  "note": "Source is a zh.wikipedia genus species list; no journal page could be opened (web search budget exhausted, cnki/ijournals/Baidu blocked or behind verification)."
+ },
+ "Azospirillum lipoferum": {
+  "zh": "生脂固氮螺菌",
+  "status": "confirmed",
+  "source_url": "https://zh.wikipedia.org/zh-cn/Azospirillum",
+  "source_title": "固氮螺菌属 - 维基百科，自由的百科全书",
+  "evidence": "该属的模式种为生脂固氮螺菌（Azospirillum lipoferum）",
+  "note": "Source is a zh.wikipedia genus species list; no journal page could be opened (web search budget exhausted, cnki/ijournals/Baidu blocked or behind verification)."
+ },
+ "Azotobacter chroococcum": {
+  "zh": "圆褐固氮菌",
+  "status": "changed",
+  "source_url": "https://zh.wikipedia.org/zh-cn/Azotobacter",
+  "source_title": "固氮菌属 - 维基百科，自由的百科全书",
+  "evidence": "圆褐固氮菌 Azotobacter chroococcum Beijerinck 1901",
+  "note": "Guess 褐球固氮菌 not seen on an opened page. Source is a zh.wikipedia genus species list; no journal page could be opened (web search budget exhausted, cnki/ijournals/Baidu blocked or behind verification)."
+ },
+ "Azotobacter vinelandii": {
+  "zh": "维涅兰德固氮菌",
+  "status": "confirmed",
+  "source_url": "https://zh.wikipedia.org/zh-cn/Azotobacter",
+  "source_title": "固氮菌属 - 维基百科，自由的百科全书",
+  "evidence": "维涅兰德固氮菌 Azotobacter vinelandii Lipman 1903，棕包固氮菌",
+  "also": "棕包固氮菌",
+  "note": "Source is a zh.wikipedia genus species list; no journal page could be opened (web search budget exhausted, cnki/ijournals/Baidu blocked or behind verification)."
+ },
+ "Bacillus amyloliquefaciens": {
+  "zh": "解淀粉芽孢杆菌",
+  "status": "confirmed",
+  "source_url": "https://zh.wikipedia.org/zh-cn/Bacillus",
+  "source_title": "芽孢杆菌属 - 维基百科，自由的百科全书",
+  "evidence": "解淀粉芽孢杆菌 Bacillus amyloliquefaciens (ex Fukumoto 1943) Priest et al., 1987"
+ },
+ "Bacillus cereus": {
+  "zh": "蜡样芽孢杆菌",
+  "status": "confirmed",
+  "source_url": "https://zh.wikipedia.org/zh-cn/Bacillus",
+  "source_title": "芽孢杆菌属 - 维基百科，自由的百科全书",
+  "evidence": "蜡样芽孢杆菌 Bacillus cereus Frankland and Frankland 1887",
+  "also": "仙人掌杆菌 (Taiwan usage; title of zh.wikipedia species page https://zh.wikipedia.org/zh-cn/Bacillus_cereus: \"仙人掌杆菌（学名：Bacillus cereus）又称蜡样芽孢杆菌\")",
+  "note": "Chinese pesticide registrations reportedly use 蜡质芽孢杆菌 (seen only in a search summary, not on an opened page)."
+ },
+ "Bacillus coagulans": {
+  "zh": "凝结芽孢杆菌",
+  "status": "confirmed",
+  "source_url": "https://zh.wikipedia.org/zh-cn/Bacillus_coagulans",
+  "source_title": "凝结芽孢杆菌 - 维基百科，自由的百科全书",
+  "evidence": "凝结芽孢杆菌（学名：Heyndrickxia coagulans），又称芽孢乳酸菌",
+  "also": "芽孢乳酸菌",
+  "note": "Current name Heyndrickxia coagulans."
+ },
+ "Bacillus licheniformis": {
+  "zh": "地衣芽孢杆菌",
+  "status": "confirmed",
+  "source_url": "https://zh.wikipedia.org/zh-cn/Bacillus_licheniformis",
+  "source_title": "地衣芽孢杆菌 - 维基百科，自由的百科全书",
+  "evidence": "地衣芽孢杆菌（学名：Bacillus licheniformis）是一种在土壤中常见的细菌。"
+ },
+ "Bacillus megaterium": {
+  "zh": "巨大芽孢杆菌",
+  "status": "confirmed",
+  "source_url": "https://www.casb.org.cn/CN/10.11924/j.issn.1000-6850.casb2021-0678",
+  "source_title": "一株巨大芽孢杆菌发酵培养基的优化及解磷效果研究 (中国农学通报)",
+  "evidence": "巨大芽孢杆菌(Bacillus megaterium)解磷机理的研究 (reference cited on the page)",
+  "also": "巨大普里斯特氏菌 (Priestia megaterium, zh.wikipedia 普里斯特氏菌属)",
+  "note": "Current name Priestia megaterium."
+ },
+ "Bacillus pumilus": {
+  "zh": "短小芽孢杆菌",
+  "status": "confirmed",
+  "source_url": "https://zh.wikipedia.org/zh-cn/Bacillus",
+  "source_title": "芽孢杆菌属 - 维基百科，自由的百科全书",
+  "evidence": "短小芽孢杆菌 Bacillus pumilus Meyer and Gottheil， 1901",
+  "note": "Source is a zh.wikipedia genus species list; no journal page could be opened (web search budget exhausted, cnki/ijournals/Baidu blocked or behind verification)."
+ },
+ "Bacillus subtilis": {
+  "zh": "枯草芽孢杆菌",
+  "status": "confirmed",
+  "source_url": "https://zh.wikipedia.org/zh-cn/Bacillus_subtilis",
+  "source_title": "枯草杆菌 - 维基百科，自由的百科全书",
+  "evidence": "枯草芽孢杆菌（学名：Bacillus subtilis）也称枯草杆菌、枯草菌",
+  "also": "枯草杆菌, 枯草菌"
+ },
+ "Bacillus thuringiensis": {
+  "zh": "苏云金芽孢杆菌",
+  "status": "confirmed",
+  "source_url": "https://zh.wikipedia.org/zh-cn/Bacillus_thuringiensis",
+  "source_title": "苏云金芽孢杆菌 - 维基百科，自由的百科全书",
+  "evidence": "苏云金芽孢杆菌（学名：Bacillus thuringiensis，专著中简称为Bt），又称苏力菌",
+  "also": "苏力菌; 苏云金杆菌 (pesticide common name, seen only in a search summary)"
+ },
+ "Bacillus thuringiensis var. israelensis": {
+  "zh": "苏云金芽孢杆菌以色列亚种",
+  "status": "confirmed",
+  "source_url": "https://zh.wikipedia.org/zh-cn/Bacillus_thuringiensis",
+  "source_title": "苏云金芽孢杆菌 - 维基百科，自由的百科全书",
+  "evidence": "苏云金芽孢杆菌的以色列亚种 … 广泛用于杀灭孑孓（蚊子幼虫）",
+  "note": "Page names it only in running text (no Latin subspecies name given beside it); weak confirmation."
+ },
+ "Bacillus velezensis": {
+  "zh": "贝莱斯芽孢杆菌",
+  "status": "confirmed",
+  "source_url": "https://search.napstic.cn/literature/periodical/010zgwstxzz202403019",
+  "source_title": "贝莱斯芽孢杆菌的研究现状与应用展望",
+  "evidence": "贝莱斯芽孢杆菌(Bacillus velezensis)是一株新定义的芽孢菌种,已应用于农业生产中",
+  "note": "Chinese journal review (2024) indexed on napstic.cn."
+ },
+ "Beauveria bassiana": {
+  "zh": "球孢白僵菌",
+  "status": "confirmed",
+  "source_url": "https://zh.wikipedia.org/wiki/白僵菌",
+  "source_title": "白僵菌属 - 维基百科",
+  "evidence": "球孢白僵菌 Beauveria bassiana (Bals.-Criv.) Vuill., 1912",
+  "also": "巴氏蚕白僵菌 (same page)"
+ },
+ "Bipolaris cactivora": {
+  "zh": "仙人掌平脐蠕孢",
+  "status": "changed",
+  "source_url": "https://www.rdzwxb.com/CN/Y2013/V34/I9",
+  "source_title": "热带作物学报 2013, 34(9) 目录: 李敏 等. 火龙果黑斑病菌[Bipolaris cactivora（Petrak）Alcorn]生物学特性研究, pp.1770-1776",
+  "evidence": "引起该火龙果病害的病原菌为仙人掌平脐蠕孢[Bipolaris cactivora（Petrak）Alcorn]",
+  "note": "Abstract page: https://www.rdzwxb.com/CN/Y2013/V34/I9/1770 (text read from the issue page)."
+ },
+ "Bipolaris maydis": {
+  "zh": "玉蜀黍平脐蠕孢",
+  "status": "confirmed",
+  "source_url": "https://manu40.magtech.com.cn/Jwxb/article/2022/1672-6472/1672-6472-41-3-361.shtml",
+  "source_title": "中国农业植物病原菌物常见种属名录 (菌物学报 Mycosystema 2022, 41(3): 361-386)",
+  "evidence": "Bipolaris maydis (Y. Nisik. & C. Miyake) Shoemaker 玉蜀黍平脐蠕孢(玉米小斑病)",
+  "note": "zh.wikipedia 平脐蠕孢属 agrees"
+ },
+ "Bipolaris oryzae": {
+  "zh": "稻平脐蠕孢",
+  "status": "confirmed",
+  "source_url": "https://manu40.magtech.com.cn/Jwxb/article/2022/1672-6472/1672-6472-41-3-361.shtml",
+  "source_title": "中国农业植物病原菌物常见种属名录 (菌物学报 Mycosystema 2022, 41(3): 361-386)",
+  "evidence": "Bipolaris oryzae (Breda de Haan) Shoemaker 稻平脐蠕孢(水稻胡麻斑病)",
+  "note": "zh.wikipedia 平脐蠕孢属 agrees"
+ },
+ "Botrytis cinerea": {
+  "zh": "灰葡萄孢",
+  "status": "confirmed",
+  "source_url": "https://manu40.magtech.com.cn/Jwxb/article/2022/1672-6472/1672-6472-41-3-361.shtml",
+  "source_title": "中国农业植物病原菌物常见种属名录 (菌物学报 Mycosystema 2022, 41(3): 361-386)",
+  "evidence": "Botrytis cinerea Pers. 灰葡萄孢(灰霉病)",
+  "also": "灰葡萄孢菌 (zh.wikipedia page title)"
+ },
+ "Bradyrhizobium japonicum": {
+  "zh": "大豆慢生根瘤菌",
+  "status": "changed",
+  "source_url": "https://zh.wikipedia.org/zh-cn/Bradyrhizobium",
+  "source_title": "慢生根瘤菌属 - 维基百科，自由的百科全书",
+  "evidence": "大豆慢生根瘤菌 Bradyrhizobium japonicum (Kirchner 1896) Jordan 1982，曾称为大豆根瘤菌。",
+  "also": "大豆根瘤菌 (former)",
+  "note": "Guess 日本慢生根瘤菌 not seen on an opened page. Source is a zh.wikipedia genus species list; no journal page could be opened (web search budget exhausted, cnki/ijournals/Baidu blocked or behind verification)."
+ },
+ "Bremia lactucae": {
+  "zh": "莴苣盘梗霉",
+  "status": "confirmed",
+  "source_url": "https://manu40.magtech.com.cn/Jwxb/article/2022/1672-6472/1672-6472-41-3-361.shtml",
+  "source_title": "中国农业植物病原菌物常见种属名录 (菌物学报 Mycosystema 2022, 41(3): 361-386)",
+  "evidence": "Bremia lactucae Regel 莴苣盘梗霉(霜霉病)"
+ },
+ "Burkholderia cepacia": {
+  "zh": "洋葱伯克霍尔德菌",
+  "status": "confirmed",
+  "source_url": "https://zh.wikipedia.org/zh-cn/Burkholderia",
+  "source_title": "伯克霍尔德菌属 - 维基百科，自由的百科全书",
+  "evidence": "洋葱伯克霍尔德菌 Burkholderia cepacia (Palleroni and Holmes 1981 ex Burkholder 1950) Yabuuchi et al. 1993，洋葱腐烂病菌",
+  "also": "洋葱腐烂病菌"
+ },
+ "Burkholderia glumae": {
+  "zh": "荚壳伯克霍尔德菌",
+  "status": "changed",
+  "source_url": "https://zh.wikipedia.org/zh-cn/Burkholderia",
+  "source_title": "伯克霍尔德菌属 - 维基百科，自由的百科全书",
+  "evidence": "荚壳伯克霍尔德菌 Burkholderia glumae (Kurita and Tabei 1967) Urakami et al. 1994，水稻细菌性谷枯病菌",
+  "also": "水稻细菌性谷枯病菌",
+  "note": "Guess 颖壳伯克霍尔德菌 not seen on an opened page. Source is a zh.wikipedia genus species list; no journal page could be opened (web search budget exhausted, cnki/ijournals/Baidu blocked or behind verification)."
+ },
+ "Candida tropicalis": {
+  "zh": "热带假丝酵母",
+  "status": "confirmed",
+  "source_url": "https://jmi.fudan.edu.cn/CN/Y2017/V12/I6/381",
+  "source_title": "热带假丝酵母唑类耐药相关基因的研究进展 (微生物与感染 2017)",
+  "evidence": "临床上热带假丝酵母(又称热带念珠菌)的分离率越来越高 / Candida tropicalis",
+  "also": "热带念珠菌"
+ },
+ "Candidatus Liberibacter asiaticus": {
+  "zh": "亚洲种韧皮部杆菌",
+  "status": "changed",
+  "source_url": "https://journal.scau.edu.cn/article/doi/10.7671/j.issn.1001-411X.202112047?viewType=HTML",
+  "source_title": "黄龙病菌在4个品种柑橘果枝内的时空分布 (华南农业大学学报 2022)",
+  "evidence": "亚洲种韧皮部杆菌(‘Candidatus Liberibacter asiaticus’, CLas)是引起柑橘黄龙病(Citrus Huanglongbing, HLB)的优势种",
+  "also": "柑橘黄龙病菌亚洲种 (园艺学报 2024, 51(4):737, https://search.napstic.cn/literature/periodical/010yyxb202404004: '利用34个柑橘黄龙病菌亚洲种“Candidatus Liberibacter asiaticus”(CLas)基因组'); short form 黄龙病菌",
+  "note": "Guess 亚洲韧皮部杆菌 appeared only in a search-engine summary, not on any page opened; opened journal pages use 亚洲种韧皮部杆菌 or 柑橘黄龙病菌亚洲种."
+ },
+ "Cellulomonas fimi": {
+  "status": "not_found",
+  "source_url": "https://zh.wikipedia.org/zh-cn/Cellulomonas",
+  "source_title": "纤维素单胞菌属 - 维基百科，自由的百科全书",
+  "evidence": "Cellulomonas fimi (McBeth and Scales 1913) Bergey et al. 1923 (listed without Chinese name)",
+  "note": "Guess 粪纤维单胞菌 not verified; no page opened gives a Chinese name.",
+  "zh": ""
+ },
+ "Cephaleuros virescens": {
+  "zh": "头霉藻",
+  "status": "changed",
+  "source_url": "https://zh.wikipedia.org/wiki/Cephaleuros",
+  "source_title": "头霉藻属 - 维基百科",
+  "evidence": "头霉藻属（学名：Cephaleuros）也称头孢藻属 ... 头霉藻 (Cephaleuros virescens)",
+  "also": "genus also called 头孢藻属",
+  "note": "Only source is a zh.wikipedia genus list; weak. Worth a second check against a Chinese plant-pathology source."
+ },
+ "Ceratobasidium theobromae": {
+  "status": "not_found",
+  "note": "Not in Mycosystema 2022 list; no zh.wikipedia page; search budget exhausted.",
+  "zh": ""
+ },
+ "Ceratocystis fimbriata": {
+  "zh": "甘薯长喙壳",
+  "status": "confirmed",
+  "source_url": "https://manu40.magtech.com.cn/Jwxb/article/2022/1672-6472/1672-6472-41-3-361.shtml",
+  "source_title": "中国农业植物病原菌物常见种属名录 (菌物学报 Mycosystema 2022, 41(3): 361-386)",
+  "evidence": "Ceratocystis fimbriata Ellis & Halst. 甘薯长喙壳(甘薯黑斑病)"
+ },
+ "Cercospora averrhoae": {
+  "status": "not_found",
+  "note": "Not in Mycosystema 2022 list or zh.wikipedia 尾孢菌属.",
+  "zh": ""
+ },
+ "Cercospora capsici": {
+  "zh": "辣椒尾孢",
+  "status": "confirmed",
+  "source_url": "https://manu40.magtech.com.cn/Jwxb/article/2022/1672-6472/1672-6472-41-3-361.shtml",
+  "source_title": "中国农业植物病原菌物常见种属名录 (菌物学报 Mycosystema 2022, 41(3): 361-386)",
+  "evidence": "Cercospora capsici Heald & F.A. Wolf 辣椒尾孢(辣椒褐斑病)"
+ },
+ "Cercospora citrullina": {
+  "zh": "瓜类尾孢",
+  "status": "changed",
+  "source_url": "https://manu40.magtech.com.cn/Jwxb/article/2022/1672-6472/1672-6472-41-3-361.shtml",
+  "source_title": "中国农业植物病原菌物常见种属名录 (菌物学报 Mycosystema 2022, 41(3): 361-386)",
+  "evidence": "Cercospora citrullina Cooke 瓜类尾孢(黄瓜灰斑病)",
+  "note": "Guess 西瓜尾孢 not seen on opened pages."
+ },
+ "Cercospora coffeicola": {
+  "zh": "咖啡生尾孢",
+  "status": "confirmed",
+  "source_url": "https://www.rdzwxb.com/CN/abstract/article/1000-2561/6336",
+  "source_title": "咖啡腐皮镰孢黑果病病原鉴定及其生物学特性测定. 热带作物学报 2021, 42(3): 822-829",
+  "evidence": "以及咖啡生尾孢（Cercospora coffeicola）危害咖啡浆果发病",
+  "also": "咖啡生尾孢菌",
+  "note": "disease_zh from Baidu Baike search snippet only (the Baike page did not load)."
+ },
+ "Cercospora ipomoeae": {
+  "status": "not_found",
+  "note": "Not in Mycosystema 2022 list or zh.wikipedia 尾孢菌属.",
+  "zh": ""
+ },
+ "Cercospora kikuchii": {
+  "zh": "菊池尾孢",
+  "status": "confirmed",
+  "source_url": "https://manu40.magtech.com.cn/Jwxb/article/2022/1672-6472/1672-6472-41-3-361.shtml",
+  "source_title": "中国农业植物病原菌物常见种属名录 (菌物学报 Mycosystema 2022, 41(3): 361-386)",
+  "evidence": "Cercospora kikuchii (Tak. Matsumoto & Tomoy.) M.W. Gardner 菊池尾孢(大豆紫斑病)",
+  "note": "zh.wikipedia 尾孢菌属 agrees"
+ },
+ "Cercospora lactucae-sativae": {
+  "status": "not_found",
+  "note": "Not in Mycosystema 2022 list or zh.wikipedia 尾孢菌属.",
+  "zh": ""
+ },
+ "Cercospora sojina": {
+  "zh": "大豆尾孢",
+  "status": "confirmed",
+  "source_url": "https://manu40.magtech.com.cn/Jwxb/article/2022/1672-6472/1672-6472-41-3-361.shtml",
+  "source_title": "中国农业植物病原菌物常见种属名录 (菌物学报 Mycosystema 2022, 41(3): 361-386)",
+  "evidence": "Cercospora sojina Hara 大豆尾孢(大豆灰斑病)",
+  "note": "zh.wikipedia 尾孢菌属 agrees"
+ },
+ "Cerotelium fici": {
+  "status": "not_found",
+  "note": "Not in Mycosystema 2022 list. zh.wikipedia 层锈菌属 lists only 榕层锈菌 Phakopsora fici Nishida, not stated to be the same organism. Guess 无花果层锈菌 unverified.",
+  "zh": ""
+ },
+ "Choanephora cucurbitarum": {
+  "zh": "瓜笄霉",
+  "status": "confirmed",
+  "source_url": "https://manu40.magtech.com.cn/Jwxb/article/2022/1672-6472/1672-6472-41-3-361.shtml",
+  "source_title": "中国农业植物病原菌物常见种属名录 (菌物学报 Mycosystema 2022, 41(3): 361-386)",
+  "evidence": "Choanephora cucurbitarum (Berk. & Ravenel) Thaxt. 瓜笄霉(花腐病)"
+ },
+ "Chryseobacterium indologenes": {
+  "zh": "产吲哚金黄杆菌",
+  "status": "confirmed",
+  "source_url": "https://zh.wikipedia.org/zh-cn/Chryseobacterium",
+  "source_title": "金黄杆菌属 - 维基百科，自由的百科全书",
+  "evidence": "产吲哚金黄杆菌 Chryseobacterium indologenes (Yabuuchi et al. 1983) Vandamme et al. 1994，产吲哚黄杆菌，吲哚金黄杆菌",
+  "also": "产吲哚黄杆菌, 吲哚金黄杆菌",
+  "note": "Source is a zh.wikipedia genus species list; no journal page could be opened (web search budget exhausted, cnki/ijournals/Baidu blocked or behind verification)."
+ },
+ "Cladosporium colocasiae": {
+  "zh": "芋枝孢",
+  "status": "changed",
+  "source_url": "https://manu40.magtech.com.cn/Jwxb/article/2022/1672-6472/1672-6472-41-3-361.shtml",
+  "source_title": "中国农业植物病原菌物常见种属名录 (菌物学报 Mycosystema 2022, 41(3): 361-386)",
+  "evidence": "Cladosporium colocasiae Sawada 芋枝孢(芋头污斑病)"
+ },
+ "Clavibacter michiganensis": {
+  "zh": "密执根棍状杆菌",
+  "status": "changed",
+  "source_url": "https://zh.wikipedia.org/zh-cn/Clavibacter",
+  "source_title": "棍状杆菌属 - 维基百科，自由的百科全书",
+  "evidence": "密执根棍状杆菌 Clavibacter michiganensis (Smith 1910) Davis et al. 1984",
+  "also": "番茄溃疡病菌 (subsp. michiganensis), 密执根棒形杆菌密歇根亚种 (same page)",
+  "note": "Guess 密歇根棒形杆菌 not seen on an opened page; page uses both 棍状杆菌/棒形杆菌 genus forms. Source is a zh.wikipedia genus species list; no journal page could be opened (web search budget exhausted, cnki/ijournals/Baidu blocked or behind verification)."
+ },
+ "Clonostachys rosea": {
+  "zh": "粉红螺旋聚孢霉",
+  "status": "confirmed",
+  "source_url": "https://zh.wikipedia.org/wiki/Clonostachys_rosea",
+  "source_title": "粉红粘帚霉 - 维基百科，自由的百科全书",
+  "evidence": "粉红粘帚霉 (英語：Gliocladium roseum) 是一种真菌,无性型为: 粉红螺旋聚孢霉 (英語：Clonostachys rosea)。",
+  "also": "粉红粘帚霉 (Gliocladium roseum)",
+  "note": "Also in Mycosystema paper title 粉红螺旋聚孢霉67-1厚垣孢子生物学特性的研究 / Clonostachys rosea 67-1 (https://manu40.magtech.com.cn/Jwxb/CN/10.13346/j.mycosystema.130103)."
+ },
+ "Clostridium": {
+  "zh": "梭菌属",
+  "status": "confirmed",
+  "source_url": "https://zh.wikipedia.org/zh-cn/Clostridium",
+  "source_title": "梭菌属 - 维基百科，自由的百科全书",
+  "evidence": "梭菌属（学名：Clostridium），菌体呈梭状，又称梭状芽孢杆菌属或厌氧芽孢杆菌属",
+  "also": "梭状芽孢杆菌属, 厌氧芽孢杆菌属"
+ },
+ "Colletotrichum falcatum": {
+  "zh": "镰形刺盘孢",
+  "status": "confirmed",
+  "source_url": "https://zh.wikipedia.org/wiki/炭疽菌属",
+  "source_title": "毛盘孢属 - 维基百科，自由的百科全书 (redirect from 炭疽菌属)",
+  "evidence": "镰形刺盘孢 Colletotrichum falcatum Went",
+  "note": "Disease name from opaj.napstic.cn page 甘蔗赤腐病菌生物学特性研究 (organism called only 甘蔗赤腐病菌 there)."
+ },
+ "Colletotrichum gloeosporioides": {
+  "zh": "胶孢炭疽菌",
+  "status": "confirmed",
+  "source_url": "https://zh.wikipedia.org/wiki/炭疽菌属",
+  "source_title": "毛盘孢属 - 维基百科，自由的百科全书 (redirect from 炭疽菌属)",
+  "evidence": "盘长孢状刺盘孢 Colletotrichum gloeosporioides (Penz.) Penz. & Sacc.，胶孢炭疽菌",
+  "also": "盘长孢状刺盘孢; 胶孢刺盘孢 (中国柑橘菌物病原名录, 菌物学报 2022)"
+ },
+ "Colletotrichum higginsianum": {
+  "zh": "希金斯刺盘孢",
+  "status": "confirmed",
+  "source_url": "https://zh.wikipedia.org/wiki/炭疽菌属",
+  "source_title": "毛盘孢属 - 维基百科，自由的百科全书 (redirect from 炭疽菌属)",
+  "evidence": "希金斯刺盘孢 Colletotrichum higginsianum Sacc."
+ },
+ "Colletotrichum lindemuthianum": {
+  "zh": "菜豆炭疽菌",
+  "status": "confirmed",
+  "source_url": "https://zh.wikipedia.org/wiki/炭疽菌属",
+  "source_title": "毛盘孢属 - 维基百科，自由的百科全书 (redirect from 炭疽菌属)",
+  "evidence": "菜豆炭疽菌 Colletotrichum lindemuthianum (Sacc. & Magnus) Briosi & Cavara"
+ },
+ "Colletotrichum musae": {
+  "zh": "香蕉炭疽菌",
+  "status": "confirmed",
+  "source_url": "https://zh.wikipedia.org/wiki/炭疽菌属",
+  "source_title": "毛盘孢属 - 维基百科，自由的百科全书 (redirect from 炭疽菌属)",
+  "evidence": "香蕉炭疽菌 Colletotrichum musae (Berk. & M.A.Curtis) Arx"
+ },
+ "Colletotrichum orbiculare": {
+  "zh": "瓜类炭疽菌",
+  "status": "changed",
+  "source_url": "https://zh.wikipedia.org/wiki/炭疽菌属",
+  "source_title": "毛盘孢属 - 维基百科，自由的百科全书 (redirect from 炭疽菌属)",
+  "evidence": "瓜类炭疽菌 Colletotrichum orbiculare (Berk.) Arx, 1957 与Colletotrichum olagenarium (Pass.)Ell. et Halst同种异名",
+  "note": "Guess was empty."
+ },
+ "Colletotrichum spp.": {
+  "zh": "炭疽菌属",
+  "status": "confirmed",
+  "source_url": "https://zh.wikipedia.org/wiki/炭疽菌属",
+  "source_title": "毛盘孢属 - 维基百科，自由的百科全书 (redirect from 炭疽菌属)",
+  "evidence": "毛盘孢属（学名：Colletotrichum）也称刺盘孢属、炭疽菌属，是小叢殼科下的一个属。",
+  "also": "刺盘孢属; 毛盘孢属 (Wikipedia article title); 刺盘孢属 also used in 中国柑橘菌物病原名录"
+ },
+ "Colletotrichum truncatum": {
+  "zh": "平头刺盘孢",
+  "status": "changed",
+  "source_url": "https://zh.wikipedia.org/wiki/炭疽菌属",
+  "source_title": "毛盘孢属 - 维基百科，自由的百科全书 (redirect from 炭疽菌属)",
+  "evidence": "平头刺盘孢 Colletotrichum truncatum (Schwein.) Andrus & W.D.Moore",
+  "note": "Same name 平头刺盘孢 in 中国柑橘菌物病原名录 (菌物学报 2022). Guess 平头炭疽菌 not seen on any opened page."
+ },
+ "Corynespora cassiicola": {
+  "zh": "多主棒孢",
+  "status": "confirmed",
+  "source_url": "https://search.napstic.cn/literature/periodical/010nyxxb202406015",
+  "source_title": "河北省多主棒孢对3种常用杀菌剂的抗性及替代药剂对黄瓜棒孢叶斑病的防治效果",
+  "evidence": "Chinese title 河北省多主棒孢对3种常用杀菌剂的抗性… paired with English title 'Resistance of Corynespora cassiicola of Hebei Province…'",
+  "note": "Pairing is via Chinese/English titles of the same article."
+ },
+ "Curvularia oryzae": {
+  "zh": "稻米弯孢",
+  "status": "changed",
+  "source_url": "https://zh.wikipedia.org/wiki/Curvularia",
+  "source_title": "弯孢属 - 维基百科，自由的百科全书",
+  "evidence": "稻米弯孢 Curvularia oryzae Bugnic.",
+  "note": "Guess 稻弯孢 not seen."
+ },
+ "Curvularia spp.": {
+  "zh": "弯孢属",
+  "status": "confirmed",
+  "source_url": "https://zh.wikipedia.org/wiki/Curvularia",
+  "source_title": "弯孢属 - 维基百科，自由的百科全书",
+  "evidence": "弯孢属（学名：Curvularia）是格孢腔菌科的一属真菌。"
+ },
+ "Cuscuta campestris": {
+  "zh": "原野菟丝子",
+  "status": "confirmed",
+  "source_url": "https://zh.wikipedia.org/wiki/菟丝子属",
+  "source_title": "菟絲子屬 - 维基百科",
+  "evidence": "[原野菟絲子] Cuscuta campestris Yuncker (或稱平原菟絲子、田野菟丝子)",
+  "also": "平原菟丝子 (title of the species article), 田野菟丝子"
+ },
+ "Cytophaga hutchinsonii": {
+  "zh": "哈氏噬纤维菌",
+  "status": "confirmed",
+  "source_url": "https://zh.wikipedia.org/zh-cn/Cytophaga",
+  "source_title": "噬纤维菌属 - 维基百科，自由的百科全书",
+  "evidence": "该属的模式种为哈氏噬纤维菌（Cytophaga hutchinsonii）",
+  "note": "Source is a zh.wikipedia genus species list; no journal page could be opened (web search budget exhausted, cnki/ijournals/Baidu blocked or behind verification)."
+ },
+ "Dendrophthoe spp.": {
+  "zh": "五蕊寄生属",
+  "status": "confirmed",
+  "source_url": "https://zh.wikipedia.org/wiki/Dendrophthoe",
+  "source_title": "五蕊寄生属 - 维基百科",
+  "evidence": "五蕊寄生属（学名：Dendrophthoe）是桑寄生科下的一个属，为半寄生灌木植物。"
+ },
+ "Diaporthe citri": {
+  "zh": "柑橘间座壳",
+  "status": "confirmed",
+  "source_url": "https://manu40.magtech.com.cn/Jwxb/article/2022/1672-6472/1672-6472-41-3-387.shtml",
+  "source_title": "中国柑橘菌物病原名录 (菌物学报 2022, 41(3):387)",
+  "evidence": "柑橘间座壳Diaporthe citri为害幼嫩枝梢、叶片和果实引起沙皮病"
+ },
+ "Diaporthe spp.": {
+  "zh": "间座壳属",
+  "status": "confirmed",
+  "source_url": "https://zh.wikipedia.org/wiki/Diaporthe",
+  "source_title": "间座壳属 - 维基百科，自由的百科全书",
+  "evidence": "间座壳属（学名：Diaporthe）是间座壳科下的一个属。"
+ },
+ "Diaporthe vexans": {
+  "zh": "茄褐纹拟茎点霉",
+  "status": "changed",
+  "source_url": "https://zh.wikipedia.org/wiki/拟茎点霉属",
+  "source_title": "拟茎点霉属 - 维基百科，自由的百科全书",
+  "evidence": "茄褐纹拟茎点霉 Phomopsis vexans (Sacc. et P.Syd.) Harter",
+  "note": "Name is for the synonym/anamorph Phomopsis vexans; no Chinese name found under Diaporthe vexans itself. Guess was empty."
+ },
+ "Dickeya spp.": {
+  "zh": "",
+  "status": "changed",
+  "source_url": "https://www.potatopro.com/zh-hans/topics/迪基氏菌属-黑胫病",
+  "source_title": "迪基氏菌属 / 黑胫病",
+  "evidence": "Page title '迪基氏菌属 / 黑胫病' on a topic page about Dickeya blackleg ('Dickeya blackleg, often just called Dickeya...')",
+  "also": "玉米迪基氏菌 (Dickeya zeae) seen only in a search snippet of a Chinese journal PDF that would not open",
+  "note": "Weak source: potato-industry news site; no sentence pairs 迪基氏菌属 with Dickeya directly, only the page topic. Name for genus; use as genus name for 'Dickeya spp.' (e.g. 迪基氏菌). Left blank: the page does not pair the Chinese and Latin names."
+ },
+ "Ditylenchus angustus": {
+  "zh": "水稻茎线虫",
+  "status": "confirmed",
+  "source_url": "https://zh.wikipedia.org/wiki/茎线虫属",
+  "source_title": "莖線蟲屬 - 维基百科",
+  "evidence": "水稻茎线虫 Ditylenchus angustus (Butler, 1913) Filipjev, 1936，稻茎线虫，窄茎线虫",
+  "also": "稻茎线虫, 窄茎线虫"
+ },
+ "Dolabra nepheliae": {
+  "status": "not_found",
+  "note": "No Chinese source found (web search budget ran out before a dedicated search).",
+  "zh": ""
+ },
+ "Elsinoe batatas": {
+  "zh": "",
+  "status": "confirmed",
+  "source_url": "https://manu40.magtech.com.cn/Jwxb/article/2022/1672-6472/1672-6472-41-3-361.shtml",
+  "source_title": "中国农业植物病原菌物常见种属名录 (菌物学报 2022, 41(3): 361)",
+  "evidence": "Elsinoe batatas Viégas & Jenkins 番茄痂囊腔菌(甘薯疮痂病)",
+  "note": "CAUTION: the list literally prints 番茄痂囊腔菌 for E. batatas, which looks like a typo (genus name 痂囊腔菌 and disease 甘薯疮痂病 match; neighbouring entries follow host+痂囊腔菌, e.g. 葡萄痂囊腔菌, 柑橘痂囊腔菌). No opened page shows 甘薯痂囊腔菌 literally; the first pass's 甘薯痂圆孢菌 (GBIF) remains unverified. Review before use. Left blank: the source prints 番茄痂囊腔菌 (likely a typo); no page shows the name exactly."
+ },
+ "Elsinoë fawcettii": {
+  "zh": "柑橘痂囊腔菌",
+  "status": "confirmed",
+  "source_url": "https://manu40.magtech.com.cn/Jwxb/article/2022/1672-6472/1672-6472-41-3-387.shtml",
+  "source_title": "中国柑橘菌物病原名录 (菌物学报 2022, 41(3):387)",
+  "evidence": "Elsinoe fawcettii Bitanc. & Jenkins (syn. Sphaceloma fawcettii Jenkins柑橘痂圆孢) | 柑橘痂囊腔菌",
+  "also": "柑橘痂圆孢 (Sphaceloma fawcettii)",
+  "note": "Also on zh.wikipedia 痂囊腔菌属: 柑橘痂囊腔菌 Elsinoe fawcettii Bitanc. & Jenkins"
+ },
+ "Elsinoë mangiferae": {
+  "status": "not_found",
+  "note": "zh.wikipedia 痂囊腔菌属 lists 'Elsinoe mangiferae Bitanc. & Jenkins' with no Chinese name. Guess 芒果痂囊腔菌 unverified.",
+  "zh": ""
+ },
+ "Enterobacter cloacae": {
+  "zh": "阴沟肠杆菌",
+  "status": "confirmed",
+  "source_url": "https://zh.wikipedia.org/zh-cn/Enterobacter",
+  "source_title": "肠杆菌属 - 维基百科，自由的百科全书",
+  "evidence": "阴沟肠杆菌 Enterobacter cloacae (Jordan 1890) Hormaeche and Edwards 1960"
+ },
+ "Entrophospora": {
+  "zh": "内养囊霉属",
+  "status": "confirmed",
+  "source_url": "https://zh.wikipedia.org/wiki/球囊菌門",
+  "source_title": "球囊菌門 - 维基百科，自由的百科全书",
+  "evidence": "內養囊霉屬真菌則是在球囊狀構造的柄中發育產生孢子，有文獻將此分為另一類孢子（Entrophosporoid spore），得名自內養囊霉屬; 內養囊霉目 Entrophosporales",
+  "note": "Page is in Traditional characters (內養囊霉屬); the genus is not paired with 'Entrophospora' in a single line but with Entrophosporoid/Entrophosporales."
+ },
+ "Erwinia mallotivora": {
+  "zh": "",
+  "status": "changed",
+  "source_url": "https://zh.wikipedia.org/zh-cn/Erwinia",
+  "source_title": "欧文氏菌属 - 维基百科，自由的百科全书",
+  "evidence": "马洛蒂沃拉欧文氏菌 Erwinia mallotivora Goto 1976",
+  "note": "Low confidence: looks like a phonetic rendering in a Wikipedia species list; not seen in any journal page. Consider leaving blank in the app. Source is a zh.wikipedia genus species list; no journal page could be opened (web search budget exhausted, cnki/ijournals/Baidu blocked or behind verification). Left blank: the only source is a transliteration."
+ },
+ "Erysiphe diffusa": {
+  "status": "not_found",
+  "note": "zh.wikipedia 白粉菌属 lists Erysiphe diffusa with no Chinese name (red link). Genus 白粉菌属 (Erysiphe).",
+  "zh": ""
+ },
+ "Erysiphe quercicola": {
+  "zh": "栎生白粉菌",
+  "status": "changed",
+  "source_url": "https://manu40.magtech.com.cn/Jwxb/article/2022/1672-6472/1672-6472-41-3-361.shtml",
+  "source_title": "中国农业植物病原菌物常见种属名录 (菌物学报 2022, 41(3): 361)",
+  "evidence": "Erysiphe quercicola S. Takam. & U. Braun 栎生白粉菌(栎白粉病) = Oidium mangiferae Berthet 芒果粉孢(芒果白粉病)",
+  "also": "橡胶树白粉菌 (used in rubber-tree papers: https://castjournals.cast.org.cn/joweb/rdzwxb/CN/1276175563551277375 '橡胶树白粉菌（Erysiphe quercicola）'); 芒果粉孢 (synonym Oidium mangiferae)"
+ },
+ "Erythricium salmonicolor": {
+  "zh": "鲑色赤衣菌",
+  "status": "changed",
+  "source_url": "https://manu40.magtech.com.cn/Jwxb/article/2022/1672-6472/1672-6472-41-3-387.shtml",
+  "source_title": "中国柑橘菌物病原名录 (菌物学报 2022, 41(3):387)",
+  "evidence": "Erythricium salmonicolor (Berk. & Broome) Burds. 鲑色赤衣菌;Corticium salmonicolor Berk. & Broome鲑色伏革菌",
+  "also": "鲑色伏革菌 (old name Corticium salmonicolor)",
+  "note": "Guess 鲑色伏革菌 is the name for the synonym Corticium salmonicolor. Also zh.wikipedia 赤衣菌属: 鲑色赤衣菌 Erythricium salmonicolor."
+ },
+ "Escherichia coli": {
+  "zh": "大肠杆菌",
+  "status": "confirmed",
+  "source_url": "https://zh.wikipedia.org/zh-cn/Escherichia_coli",
+  "source_title": "大肠杆菌 - 维基百科，自由的百科全书",
+  "evidence": "大肠杆菌（学名：Escherichia coli，通常简写：E. coli，又称可丽菌、大肠埃希菌）",
+  "also": "大肠埃希菌, 大肠埃希氏菌"
+ },
+ "Exserohilum turcicum": {
+  "zh": "大斑凸脐蠕孢",
+  "status": "confirmed",
+  "source_url": "https://zh.wikipedia.org/wiki/凸脐蠕孢属",
+  "source_title": "凸脐蠕孢属 - 维基百科，自由的百科全书",
+  "evidence": "大斑凸脐蠕孢 Exserohilum turcicum (Pass.) K.J.Leonard & Suggs，异名：Helminthosporium turcicum Pass.",
+  "also": "玉米大斑病菌 (吉林大学学报 2012 article)"
+ },
+ "Frankia alni": {
+  "zh": "桤木弗兰克氏菌",
+  "status": "changed",
+  "source_url": "https://zh.wikipedia.org/wiki/Frankia",
+  "source_title": "弗兰克氏菌属 - 维基百科，自由的百科全书",
+  "evidence": "桤木弗兰克氏菌 Frankia alni (Woronin 1866) Von Tubeuf, 1895",
+  "note": "Single source (a Wikipedia species list)."
+ },
+ "Fulvia fulva": {
+  "zh": "褐孢霉",
+  "status": "changed",
+  "source_url": "https://zh.wikipedia.org/wiki/枝孢属",
+  "source_title": "枝孢菌屬 - 维基百科，自由的百科全书",
+  "evidence": "褐孢霉 Fulvia fulva (Cooke) Cifferri; 黄枝孢菌 Cladosporium fulvum ：又名番茄叶霉菌、黄枝孢。",
+  "also": "黄枝孢菌 / 黄枝孢 / 番茄叶霉菌 (under synonym Cladosporium fulvum)",
+  "note": "Guess 黄枝孢 appears on the same page but under the synonym Cladosporium fulvum; under Fulvia fulva the page gives 褐孢霉. Caller may prefer 黄枝孢菌 if using the Cladosporium name."
+ },
+ "Fusarium ananatum": {
+  "zh": "凤梨镰孢菌",
+  "status": "changed",
+  "source_url": "https://manu40.magtech.com.cn/Jwxb/CN/abstract/abstract3261.shtml",
+  "source_title": "谷会 等. 凤梨小果芯腐病病原菌凤梨镰孢菌在中国的首次发现. 菌物学报 2016, 35(2): 131-137",
+  "evidence": "凤梨小果芯腐病病原菌凤梨镰孢菌在中国的首次发现 / The finding of Fusarium ananatum in China, the pathogen of pineapple fruitlet core rot",
+  "note": "Name pairing is via the Chinese and English titles of the same paper; abstract text not shown on the page."
+ },
+ "Fusarium fujikuroi": {
+  "zh": "藤仓镰孢",
+  "status": "changed",
+  "source_url": "https://www.chinaagrisci.com/CN/Y2026/V59/I2/305",
+  "source_title": "黑龙江省水稻恶苗病致病群体 (中国农业科学 2026, 59(2):305)",
+  "evidence": "其中优势致病菌为FFSC复合种中的藤仓镰孢（Fusarium fujikuroi）",
+  "also": "藤倉赤霉 (Gibberella fujikuroi, zh.wikipedia), 水稻徒長病菌",
+  "note": "Guess 藤仓镰刀菌 differs only in suffix (镰刀菌 vs 镰孢); not seen on an opened page."
+ },
+ "Fusarium mangiferae": {
+  "zh": "芒果镰孢菌",
+  "status": "changed",
+  "source_url": "https://search.napstic.cn/literature/periodical/010ahnykx201601077",
+  "source_title": "基于IGS和Histone基因的我国芒果镰孢菌遗传多样性分析",
+  "evidence": "从云南、广西、海南等芒果主产区芒果花序上分离得到芒果镰孢菌",
+  "note": "Guess 芒果镰刀菌 is the informal form; journal uses 芒果镰孢菌 (镰孢 = formal genus term). disease_zh from search context, not the opened page."
+ },
+ "Fusarium oxysporum": {
+  "zh": "尖孢镰刀菌",
+  "status": "confirmed",
+  "source_url": "https://zh.wikipedia.org/wiki/尖孢镰刀菌",
+  "source_title": "尖孢镰刀菌 - 维基百科，自由的百科全书",
+  "evidence": "尖孢鐮刀菌（Fusarium oxysporum）是镰刀菌属的一種真菌。",
+  "also": "尖镰孢, 尖孢镰孢 (zh.wikipedia 镰刀菌属; 尖孢镰孢 also in 中国柑橘菌物病原名录)"
+ },
+ "Fusarium proliferatum": {
+  "zh": "层出镰刀菌",
+  "status": "confirmed",
+  "source_url": "https://zh.wikipedia.org/wiki/镰刀菌属",
+  "source_title": "鐮孢菌屬 - 维基百科，自由的百科全书",
+  "evidence": "层出镰刀菌 Fusarium proliferatum"
+ },
+ "Fusarium sacchari": {
+  "zh": "甘蔗镰孢菌",
+  "status": "changed",
+  "source_url": "https://castjournals.cast.org.cn/joweb/rdzwxb/CN/1236318331184148554",
+  "source_title": "甘蔗镰孢菌插入突变体库的构建、致病变异突变体筛选及突变基因定位 (热带作物学报 2023)",
+  "evidence": "在广西，甘蔗镰孢菌（Fusarium sacchari）是PBD的优势病原菌。",
+  "note": "Guess 甘蔗镰刀菌 differs only in suffix; not seen."
+ },
+ "Fusarium solani": {
+  "zh": "腐皮镰孢",
+  "status": "changed",
+  "source_url": "https://manu40.magtech.com.cn/Jwxb/article/2022/1672-6472/1672-6472-41-3-387.shtml",
+  "source_title": "中国柑橘菌物病原名录 (菌物学报 2022, 41(3):387)",
+  "evidence": "Fusarium solani (Mart.) Sacc. (syn. Neocosmospora solani (Mart.) L. Lombard & Crous 腐皮新赤壳) 腐皮镰孢",
+  "also": "茄病镰刀菌 (https://cjournal.hep.com.cn/2096-4781/CN/10.19707/j.cnki.jpa.2026.01.005: 病原菌被鉴定为茄病镰刀菌（Fusarium solani）); 茄类镰孢 (zh.wikipedia 镰刀菌属); 腐皮新赤壳 (Neocosmospora solani)",
+  "note": "Guess 腐皮镰刀菌 is a suffix variant of 腐皮镰孢; not seen on an opened page."
+ },
+ "Fusarium verticillioides": {
+  "zh": "拟轮枝镰孢",
+  "status": "changed",
+  "source_url": "https://zwxb.chinacrops.org/CN/Y2024/V50/I9/2279",
+  "source_title": "联合全基因组关联和转录组分析筛选玉米拟轮枝镰孢穗腐病的抗性候选基因 (作物学报 2024)",
+  "evidence": "本研究选用我国玉米穗腐病的优势致病菌拟轮枝镰孢(Fusarium verticillioides)",
+  "also": "轮枝镰刀菌 (zh.wikipedia 镰刀菌属); 串珠镰孢 (old name F. moniliforme, zh.wikipedia)",
+  "note": "Guess 拟轮枝镰刀菌 differs only in suffix; not seen."
+ },
+ "Ganoderma boninense": {
+  "zh": "狭长孢灵芝",
+  "status": "changed",
+  "source_url": "https://manu40.magtech.com.cn/Jwxb/article/2023/1672-6472/1672-6472-42-1-170.shtml",
+  "source_title": "中国灵芝属真菌的多样性与资源 (菌物学报 2023, 42(1): 170-178)",
+  "evidence": "表1: 狭长孢灵芝 | G. boninense | KJ143906 | 海南 Hainan | 王冬梅[2005]"
+ },
+ "Gigaspora margarita": {
+  "zh": "球状巨孢囊霉",
+  "status": "changed",
+  "source_url": "https://manu40.magtech.com.cn/Jwxb/article/2017/1672-6472/1672-6472-36-7-820.shtml",
+  "source_title": "王幼珊, 刘润进. 球囊菌门丛枝菌根真菌最新分类系统菌种名录. 菌物学报 2017, 36(7): 820-850",
+  "evidence": "Gigaspora margarita 球状巨孢囊霉",
+  "note": "Guess 珠状巨孢囊霉 does not match the checklist (球状, not 珠状)."
+ },
+ "Gliocephalotrichum bacillisporum": {
+  "status": "not_found",
+  "note": "No Chinese source found (search budget ran out).",
+  "zh": ""
+ },
+ "Glomus intraradices": {
+  "zh": "根内球囊霉",
+  "status": "confirmed",
+  "source_url": "https://opaj.napstic.cn/periodicalArticle/0120120610394263",
+  "source_title": "接种丛枝菌根真菌对玉米小斑病发生的影响",
+  "evidence": "关键词: AM真菌 / 根内球囊霉 / 小斑病 / 玉米 / 磷; Key words: AMF / Glomus intraradices / ...",
+  "note": "Current name Rhizophagus intraradices; newer papers reportedly use 根内根孢囊霉 (seen only in a search summary, not verified)."
+ },
+ "Glomus mosseae": {
+  "zh": "摩西球囊霉",
+  "status": "confirmed",
+  "source_url": "https://manu40.magtech.com.cn/Jwxb/CN/10.13346/j.mycosystema.210030",
+  "source_title": "混合接种球孢白僵菌与摩西球囊霉对烟草促生抗逆影响 (菌物学报 2021)",
+  "evidence": "混合接种球孢白僵菌与摩西球囊霉对烟草促生抗逆影响 / Effects of mixed inoculation of Beauveria bassiana and Glomus mosseae on tobacco growth and stress resistance",
+  "also": "摩西斗管囊霉 (current name Funneliformis mosseae)",
+  "note": "The current name is Funneliformis mosseae 摩西斗管囊霉: 王幼珊, 刘润进. 球囊菌门丛枝菌根真菌最新分类系统菌种名录. 菌物学报 2017, 36(7): 820-850 (https://manu40.magtech.com.cn/Jwxb/article/2017/1672-6472/1672-6472-36-7-820.shtml) lists 'Funneliformis mosseae 摩西斗管囊霉 = Glomus mosseae Gerd. & Trappe (1974)'."
+ },
+ "Gluconacetobacter diazotrophicus": {
+  "zh": "重氮营养醋杆菌",
+  "status": "changed",
+  "source_url": "https://zh.wikipedia.org/zh-cn/Acetobacter",
+  "source_title": "醋杆菌属 - 维基百科，自由的百科全书",
+  "evidence": "重氮营养醋杆菌 Acetobacter diazotrophicus Gillis et al., 1989",
+  "note": "Name given for the basionym Acetobacter diazotrophicus; zh.wikipedia 葡糖酸醋酸杆菌属 lists G. diazotrophicus without a Chinese name. Guess 重氮营养葡糖醋杆菌 not seen. Source is a zh.wikipedia genus species list; no journal page could be opened (web search budget exhausted, cnki/ijournals/Baidu blocked or behind verification)."
+ },
+ "Gluconobacter oxydans": {
+  "zh": "氧化葡糖杆菌",
+  "status": "changed",
+  "source_url": "https://zh.wikipedia.org/zh-cn/Gluconobacter",
+  "source_title": "葡糖杆菌属 - 维基百科，自由的百科全书",
+  "evidence": "氧化葡糖杆菌 Gluconobacter oxydans (Henneberg， 1897) De Ley， 1961",
+  "note": "Guess 氧化葡萄糖酸杆菌 not seen on an opened page. Source is a zh.wikipedia genus species list; no journal page could be opened (web search budget exhausted, cnki/ijournals/Baidu blocked or behind verification)."
+ },
+ "Helicotylenchus multicinctus": {
+  "zh": "多带螺旋线虫",
+  "status": "confirmed",
+  "source_url": "https://zh.wikipedia.org/wiki/螺旋线虫属",
+  "source_title": "螺旋线虫属 - 维基百科",
+  "evidence": "多带螺旋线虫 Helicotylenchus multicinctus (Cobb, 1893) Golden, 1956",
+  "also": "多环螺旋线虫 (same page lists it a second time under this name)"
+ },
+ "Hemileia vastatrix": {
+  "zh": "咖啡驼孢锈菌",
+  "status": "confirmed",
+  "source_url": "https://zh.wikipedia.org/wiki/咖啡驼孢锈菌",
+  "source_title": "咖啡駝孢銹菌 - 维基百科",
+  "evidence": "咖啡駝孢銹菌（學名：Hemileia vastatrix），是一種能夠造成咖啡銹病的真菌（simplified title 咖啡驼孢锈菌 redirects here）",
+  "note": "zh.wikipedia; no journal page opened"
+ },
+ "Herbaspirillum seropedicae": {
+  "zh": "织片草螺菌",
+  "status": "changed",
+  "source_url": "https://zh.wikipedia.org/zh-cn/Herbaspirillum",
+  "source_title": "草螺菌属 - 维基百科，自由的百科全书",
+  "evidence": "该属的模式种为织片草螺菌（Herbaspirillum seropedicae）",
+  "note": "Guess was empty. Source is a zh.wikipedia genus species list; no journal page could be opened (web search budget exhausted, cnki/ijournals/Baidu blocked or behind verification)."
+ },
+ "Hirschmanniella oryzae": {
+  "zh": "稻潜根线虫",
+  "status": "changed",
+  "source_url": "https://zh.wikipedia.org/wiki/潜根线虫属",
+  "source_title": "潜根线虫属 - 维基百科",
+  "evidence": "稻潜根线虫 Hirschmanniella oryzae (van Breda de Haan, 1902) Luc & Goodey, 1964",
+  "note": "Guess 水稻潜根线虫 not seen on an opened page."
+ },
+ "Hirsutella rhossiliensis": {
+  "zh": "洛斯里被毛孢",
+  "status": "confirmed",
+  "source_url": "https://www.sciengine.com/parse/pdf/0001-6209/858C6498D0E54907AB64493EC6E1C672.pdf",
+  "source_title": "食线虫真菌洛斯里被毛孢线粒体基因组的再分析 (微生物学报 2019, 59(2):280-290)",
+  "evidence": "能够寄生线虫的被毛孢只有3个种，即洛斯里被毛孢 Hirsutella rhossiliensis Minter & Brady 1980"
+ },
+ "Hyaloperonospora parasitica": {
+  "zh": "寄生霜霉",
+  "status": "confirmed",
+  "source_url": "http://journal05.magtech.org.cn/Jwk_ny/CN/abstract/abstract11199.shtml",
+  "source_title": "酵母双杂交系统筛选马铃薯StLURP1基因的互作蛋白 (农业生物技术学报 2019, 27(6))",
+  "evidence": "在植物抵御致病菌寄生霜霉菌(Hyaloperonospora parasitica, Hp)的反应和抗逆中起到关键作用",
+  "also": "寄生霜霉菌; zh.wikipedia 霜霉属 list: \"寄生霜霉 Peronospora parasitica (Pers.) Fr.\"",
+  "note": "Page writes 寄生霜霉菌 (with 菌 suffix). Taxonomic note: the Brassica crop pathogen is now often called H. brassicae."
+ },
+ "Isaria fumosorosea": {
+  "zh": "玫烟色棒束孢",
+  "status": "confirmed",
+  "source_url": "https://manu40.magtech.com.cn/Jwxb/article/2022/1672-6472/1672-6472-41-1-51.shtml",
+  "source_title": "碳源对玫烟色虫草菌丝生长、芽生孢子产生及其耐热性的影响 (菌物学报 2022, 41(1):51-58)",
+  "evidence": "旧称玫烟色棒束孢 Isaria fumosorosea、玫烟色拟青霉 Paecilomyces fumoroseus",
+  "also": "玫烟色拟青霉 (zh.wikipedia title); 玫烟色虫草 (current name Cordyceps fumosorosea)",
+  "note": "Species now Cordyceps fumosorosea (玫烟色虫草)"
+ },
+ "Klebsiella variicola": {
+  "zh": "克雷伯氏变栖杆菌",
+  "status": "changed",
+  "source_url": "https://zh.wikipedia.org/zh-cn/Klebsiella",
+  "source_title": "克雷伯氏菌属 - 维基百科，自由的百科全书",
+  "evidence": "克雷伯氏变栖杆菌 Klebsiella variicola Rosenblueth et al. 2004",
+  "note": "Low confidence; guess 变栖克雷伯菌 not seen on an opened page. Source is a zh.wikipedia genus species list; no journal page could be opened (web search budget exhausted, cnki/ijournals/Baidu blocked or behind verification)."
+ },
+ "Lactobacillus acidophilus": {
+  "zh": "嗜酸乳杆菌",
+  "status": "confirmed",
+  "source_url": "https://zh.wikipedia.org/zh-cn/Lactobacillus_acidophilus",
+  "source_title": "嗜酸乳杆菌 - 维基百科，自由的百科全书",
+  "evidence": "嗜酸乳杆菌（学名：Lactobacillus acidophilus）又称A菌",
+  "also": "A菌"
+ },
+ "Lactobacillus plantarum": {
+  "zh": "植物乳杆菌",
+  "status": "confirmed",
+  "source_url": "https://zh.wikipedia.org/zh-cn/植物乳杆菌",
+  "source_title": "植物乳杆菌 - 维基百科，自由的百科全书",
+  "evidence": "植物乳杆菌（学名：Lactiplantibacillus plantarum）",
+  "note": "Current name Lactiplantibacillus plantarum."
+ },
+ "Lasiodiplodia theobromae": {
+  "zh": "可可毛色二孢",
+  "status": "confirmed",
+  "source_url": "https://m.fx361.com/news/2019/1008/5744877.html",
+  "source_title": "可可毛色二孢相关病害的发生规律及防治概况 (农业研究与应用 2019(3))",
+  "evidence": "可可毛色二孢（Lasiodiplodia theobromae (Pat.) Griffon & Maubl.）是一种全球性的土传病原真菌",
+  "note": "fx361 is a Chinese journal-article aggregator"
+ },
+ "Lecanicillium lecanii": {
+  "zh": "蜡蚧轮枝菌",
+  "status": "confirmed",
+  "source_url": "https://zh.wikipedia.org/wiki/蜡蚧轮枝菌",
+  "source_title": "蠟蚧輪枝菌 - 维基百科",
+  "evidence": "蠟蚧輪枝菌（學名：Lecanicillium lecanii）是子囊菌門蟲草菌科的一種蟲生真菌",
+  "also": "Also used in title of 蜡蚧轮枝菌生物学特性及其与榕母管蓟马毒力的相关性 (西北农林科技大学学报 2016; English title 'Lecanicillium lecanii'), https://search.napstic.cn/literature/periodical/010xbnydxxb201611025"
+ },
+ "Leifsonia xyli subsp. xyli": {
+  "zh": "木质部棒形杆菌木质部亚种",
+  "status": "changed",
+  "source_url": "https://zh.wikipedia.org/zh-cn/Clavibacter",
+  "source_title": "棍状杆菌属 - 维基百科，自由的百科全书",
+  "evidence": "木质部棒形杆菌木质部亚种 Clavibacter xyli subsp. xyli Davis et al.",
+  "note": "Name given for synonym Clavibacter xyli subsp. xyli; zh.wikipedia 雷弗森菌属 lists Leifsonia xyli without a Chinese name. Guess was empty. Disease name (甘蔗宿根矮化病) not found on an opened page. Source is a zh.wikipedia genus species list; no journal page could be opened (web search budget exhausted, cnki/ijournals/Baidu blocked or behind verification)."
+ },
+ "Leuconostoc mesenteroides": {
+  "zh": "肠膜明串珠菌",
+  "status": "confirmed",
+  "source_url": "https://files.sciengine.com/pdfs/1002-0306/F7DF765C5CE942EBAC371181552DB0FA.pdf",
+  "source_title": "肠膜明串珠菌HDE1的分离鉴定及其胞外多糖抗氧化和牛奶凝结特性研究 (食品工业科技 2023, 44(4))",
+  "evidence": "本研究获得了一株肠膜明串珠菌（Leuconostoc mesenteroides）",
+  "note": "Also listed as \"肠膜明串珠菌 Leuconostoc mesenteroides\" on zh.wikipedia Leuconostoc (明串球菌属) page."
+ },
+ "Lysinibacillus sphaericus": {
+  "zh": "球形赖氨酸芽孢杆菌",
+  "status": "confirmed",
+  "source_url": "https://www.spkx.net.cn/fileup/1002-6630/PDF/2023-44-6-021.pdf",
+  "source_title": "1株产VB12球形赖氨酸芽孢杆菌C5.1的分离、全基因组测序及分析 (食品科学 2023, 44(6))",
+  "evidence": "球形赖氨酸芽孢杆菌C5.1（Lysinibacillus sphaericus C5.1）"
+ },
+ "Lysobacter enzymogenes": {
+  "zh": "产酶溶杆菌",
+  "status": "confirmed",
+  "source_url": "https://www.ahs.ac.cn/CN/10.16420/j.issn.0513-353x.2022-0414",
+  "source_title": "产酶溶杆菌LE16对采后柑橘青霉绿霉病的防治作用 (园艺学报)",
+  "evidence": "以自主分离的产酶溶杆菌新株 Lysobacter enzymogenes LE16为对象"
+ },
+ "Macrophomina phaseolina": {
+  "zh": "菜豆壳球孢",
+  "status": "confirmed",
+  "source_url": "https://zh.wikipedia.org/wiki/菌核",
+  "source_title": "菌核 - 维基百科",
+  "evidence": "例如菜豆殼球孢黴（英语：Macrophomina phaseolina）的菌核直徑約為0.1毫米",
+  "also": "菜豆壳球孢霉 (traditional 菜豆殼球孢黴, as written on the page)",
+  "note": "Opened page writes the name with the 霉/黴 suffix; mainland journal page with the exact form 菜豆壳球孢 could not be opened (fruitsci.zzgss.cn returned 503)."
+ },
+ "Marasmiellus scandens": {
+  "status": "not_found",
+  "note": "No opened page (journal or zh.wikipedia, incl. genus list pages) showed a Chinese name for this organism; web-search quota ran out before Chinese journal pages could be found. zh.wikipedia has no entry; Taiwanese/Chinese sources not found.",
+  "zh": ""
+ },
+ "Marasmius palmivorus": {
+  "zh": "棕榈小皮伞",
+  "status": "changed",
+  "source_url": "https://fungi-journal.blogspot.com/2021/08/no1493-marasmius-palmivorus.html",
+  "source_title": "【No.1493】 Marasmius palmivorus 棕櫚小皮傘 (艾~台灣的真菌手札, Taiwan fungi blog)",
+  "evidence": "Marasmius palmivorus 棕櫚小皮傘",
+  "note": "LOW-CONFIDENCE SOURCE: hobbyist Taiwanese fungi blog (traditional 棕櫚小皮傘), no journal/official source found. A Chinese-language Malaysian farm page (alampertanian.com, 油棕果实腐烂的导因) names the fungus only as \"一种称为 Marasmius palmivorus 的真菌\". Treat as provisional."
+ },
+ "Meloidogyne graminicola": {
+  "zh": "拟禾本科根结线虫",
+  "status": "confirmed",
+  "source_url": "https://www.casb.org.cn/CN/Y2024/V40/I12/126",
+  "source_title": "广西水稻产区稻-菜轮作田水稻根结线虫病发生情况调查及病原鉴定 (中国农学通报 2024)",
+  "evidence": "广西水稻根结线虫病病原为拟禾本科根结线虫Meloidogyne graminicola。",
+  "also": "草生根结线虫 (zh.wikipedia 根结线虫属)"
+ },
+ "Meloidogyne incognita": {
+  "zh": "南方根结线虫",
+  "status": "confirmed",
+  "source_url": "https://zh.wikipedia.org/wiki/南方根结线虫",
+  "source_title": "南方根结线虫 - 维基百科",
+  "evidence": "南方根结线虫（學名：Meloidogyne incognita）是一种高度专化型的杂食性植物病原线虫"
+ },
+ "Mesorhizobium ciceri": {
+  "zh": "鹰嘴豆中慢生根瘤菌",
+  "status": "confirmed",
+  "source_url": "https://files.sciengine.com/pdfs/1006-9259/D6aHyEjY87gm57doG.pdf",
+  "source_title": "中国温带地区根瘤菌与山黎豆和棘豆的新共生组合 (中国科学 C辑:生命科学 2008, 38(10): 963-973)",
+  "evidence": "百脉根中慢生根瘤菌(Mesorhizobium loti)、鹰嘴豆中慢生根瘤菌(M. ciceri)",
+  "note": "PDF read via pdftotext."
+ },
+ "Metarhizium anisopliae": {
+  "zh": "金龟子绿僵菌",
+  "status": "confirmed",
+  "source_url": "https://www.chinaagrisci.com/CN/Y2024/V57/I12/2364",
+  "source_title": "中国农业科学 2024, 57(12) article page (reference list)",
+  "evidence": "球孢白僵菌和金龟子绿僵菌不同菌株对黑足角胸叶甲成虫的致病力评价 / Pathogenicity evaluation of the entomopathogenic fungi Beauveria bassiana and Metarhizium anisopliae ... 昆虫学报 2011, 54(11)",
+  "also": "黑殭菌 (zh.wikipedia, Taiwan usage)",
+  "note": "Name shown via a cited reference with Chinese and English titles."
+ },
+ "Micromonospora sp.": {
+  "zh": "小单孢菌",
+  "status": "confirmed",
+  "source_url": "https://zh.wikipedia.org/wiki/Micromonospora",
+  "source_title": "小单孢菌属 - 维基百科",
+  "evidence": "小单孢菌属（学名：Micromonospora），也称小单孢子菌属",
+  "also": "小单孢子菌属",
+  "note": "The page gives the genus name 小单孢菌属; 小单孢菌 is used for an unnamed species of the genus."
+ },
+ "Monosporascus cannonballus": {
+  "zh": "甜瓜黑点根腐病菌",
+  "status": "changed",
+  "source_url": "https://zh.wikipedia.org/wiki/单孢囊菌属",
+  "source_title": "单孢囊菌属 - 维基百科",
+  "evidence": "Monosporascus cannonballus Pollack & Uecker，甜瓜黑点根腐病菌",
+  "note": "Name is a pathogen-descriptive name (\"melon black-spot root-rot fungus\") from the genus page species list; no species-epithet style name found. Genus = 单孢囊菌属."
+ },
+ "Mortierella alpina": {
+  "zh": "高山被孢霉",
+  "status": "confirmed",
+  "source_url": "https://html.rhhz.net/ZGSWGCZZ/html/20160715.htm",
+  "source_title": "高山被孢霉遗传操作系统的构建与应用 (中国生物工程杂志 2016, 36(7))",
+  "evidence": "高山被孢霉遗传操作系统的构建与应用 / Establishment and Application of Genetic Motification System for Mortierella alpina"
+ },
+ "Mortierella elongata": {
+  "zh": "细长被孢霉",
+  "status": "changed",
+  "source_url": "https://www.biodiversity-science.net/CN/10.17520/biods.2019058",
+  "source_title": "大兴安岭地区可培养毛霉门真菌多样性与分布. 生物多样性 2019, 27(8)",
+  "evidence": "表2 常见种: 细长被孢霉 Mortierella elongata | 33 | 4.71",
+  "note": "Now also Linnemannia elongata."
+ },
+ "Mucor": {
+  "zh": "毛霉属",
+  "status": "confirmed",
+  "source_url": "https://zh.wikipedia.org/wiki/毛霉属",
+  "source_title": "毛黴屬 - 维基百科",
+  "evidence": "毛黴屬（學名：Mucor）是一個包含大約有十多個物種的黴菌屬",
+  "note": "Simplified 毛霉属 = traditional 毛黴屬."
+ },
+ "Nalanthamala psidii": {
+  "status": "not_found",
+  "note": "No opened page (journal or zh.wikipedia, incl. genus list pages) showed a Chinese name for this organism; web-search quota ran out before Chinese journal pages could be found. zh.wikipedia only lists genus Nalanthamala under 丛赤壳菌科 without a Chinese name.",
+  "zh": ""
+ },
+ "Neocordana musae": {
+  "zh": "香蕉暗双孢",
+  "status": "changed",
+  "source_url": "https://zh.wikipedia.org/wiki/暗双孢属",
+  "source_title": "暗双孢属 - 维基百科",
+  "evidence": "香蕉暗双孢 Cordana musae (Zimm.) Hoehn",
+  "note": "Found under synonym Cordana musae (genus page species list; species name is a red link)."
+ },
+ "Neopestalotiopsis spp.": {
+  "zh": "新拟盘多毛孢属",
+  "status": "confirmed",
+  "source_url": "https://zh.wikipedia.org/wiki/新拟盘多毛孢属",
+  "source_title": "新拟盘多毛孢属 - 维基百科",
+  "evidence": "新拟盘多毛孢属（学名：Neopestalotiopsis）也称类拟盘多毛孢属，是拟盘多毛孢科的一属真菌",
+  "also": "类拟盘多毛孢属"
+ },
+ "Neopseudocercosporella brassicae": {
+  "zh": "芥假小尾孢",
+  "status": "changed",
+  "source_url": "https://zh.wikipedia.org/wiki/假小尾孢属",
+  "source_title": "假小尾孢属 - 维基百科",
+  "evidence": "芥假小尾孢 Pseudocercosporella capsella (Ell. et Ev.) Deighton = Cercosporella albo-atrans",
+  "note": "Found under synonym Pseudocercosporella capsellae (page spells \"capsella\"); genus-page list only, species name is a red link."
+ },
+ "Neoscytalidium dimidiatum": {
+  "zh": "新暗色柱节孢",
+  "status": "changed",
+  "source_url": "https://castjournals.cast.org.cn/joweb/rdzwxb/CN/1237016046385820550",
+  "source_title": "广东和广西火龙果溃疡病菌新暗色柱节孢遗传多样性分析 (热带作物学报)",
+  "evidence": "火龙果溃疡病菌新暗色柱节孢（Neoscytalidium dimidiatum）",
+  "also": "新暗色柱节孢菌 (广西防城港市火龙果茎溃疡病病原鉴定, 南方农业学报 2015, 46(9))",
+  "note": "Guess 双间柱顶孢 not seen on any opened page."
+ },
+ "Nigrospora sphaerica": {
+  "zh": "球黑孢",
+  "status": "confirmed",
+  "source_url": "https://zh.wikipedia.org/wiki/黑孢霉属",
+  "source_title": "黑孢霉属 - 维基百科",
+  "evidence": "球黑孢 Nigrospora sphaerica (Sacc.) Mason",
+  "note": "Genus-page species list."
+ },
+ "Nitrobacter winogradskyi": {
+  "zh": "维氏硝化杆菌",
+  "status": "confirmed",
+  "source_url": "https://zh.wikipedia.org/zh-hans/%E7%A1%9D%E5%8C%96%E8%8F%8C%E5%B1%AC",
+  "source_title": "硝化菌属 - 维基百科，自由的百科全书",
+  "evidence": "维氏硝化杆菌 Nitrobacter winogradskyi Winslow et al. 1917"
+ },
+ "Nitrosomonas europaea": {
+  "zh": "欧洲亚硝化单胞菌",
+  "status": "confirmed",
+  "source_url": "https://zh.wikipedia.org/wiki/%E4%BA%9A%E7%A1%9D%E5%8C%96%E5%8D%95%E8%83%9E%E8%8F%8C%E5%B1%9E",
+  "source_title": "亚硝化单胞菌属 - 维基百科，自由的百科全书",
+  "evidence": "该属的模式种为欧洲亚硝化单胞菌（Nitrosomonas europaea）。"
+ },
+ "Nocardia asteroides": {
+  "zh": "星形诺卡菌",
+  "status": "confirmed",
+  "source_url": "https://zh.wikipedia.org/zh-hans/%E8%AF%BA%E5%8D%A1%E6%B0%8F%E8%8F%8C%E5%B1%9E",
+  "source_title": "诺卡氏菌属 - 维基百科，自由的百科全书",
+  "evidence": "此科的模式种为星形诺卡氏菌(Nocardia asteroides)",
+  "also": "星形诺卡氏菌; 星状诺卡尔菌 (MeSH-style heading on SinoMed)",
+  "note": "Clinical case report on SinoMed (https://www.sinomed.ac.cn/article.do?ui=2006252161, '星形诺卡菌继发纹带棒杆菌皮下感染1例') uses 星形诺卡菌 (no Latin on that page). 星形诺卡菌 and 星形诺卡氏菌 are the same name with/without 氏."
+ },
+ "Oidium nephelii": {
+  "status": "not_found",
+  "note": "No opened page (journal or zh.wikipedia, incl. genus list pages) showed a Chinese name for this organism; web-search quota ran out before Chinese journal pages could be found.",
+  "zh": ""
+ },
+ "Paenibacillus elgii": {
+  "zh": "埃吉类芽孢杆菌",
+  "status": "changed",
+  "source_url": "https://files.sciengine.com/pdfs/1002-0306/0A7303415B6644EDB1ED5E058FE29DF5.pdf",
+  "source_title": "邹曼 等. 生防芽孢杆菌对果蔬采后病害防治的研究进展. 食品工业科技 2023, 44(4): 488-495",
+  "evidence": "埃吉类芽孢杆菌（Paenibacillus elgii）对白菜软腐病的预防和治疗作用分别为 79.7% 和 64.4%",
+  "note": "Same name is used in the cited primary paper title: 卢美欢 等. 埃吉类芽孢杆菌SWL-W8的鉴定及其对白菜软腐病的生物防治效果 (农药学学报 2020); nyxxb.cn returned 503 so that page was not opened."
+ },
+ "Paenibacillus glucanolyticus": {
+  "zh": "解糖类芽孢杆菌",
+  "status": "changed",
+  "source_url": "https://zh.wikipedia.org/wiki/Paenibacillus",
+  "source_title": "类芽孢杆菌属 - 维基百科，自由的百科全书",
+  "evidence": "解糖类芽孢杆菌 Paenibacillus glucanolyticus (Alexander and Priest 1989) Shida et al. 1997",
+  "note": "Single source (a Wikipedia species list); no journal page found."
+ },
+ "Paenibacillus polymyxa": {
+  "zh": "多粘类芽孢杆菌",
+  "status": "confirmed",
+  "source_url": "https://zh.wikipedia.org/wiki/Paenibacillus",
+  "source_title": "类芽孢杆菌属 - 维基百科，自由的百科全书",
+  "evidence": "多黏类芽孢杆菌 Paenibacillus polymyxa (Prazmowski 1880) Ash et al. 1994",
+  "also": "多黏类芽孢杆菌",
+  "note": "Wikipedia writes 黏, a standard variant of 粘. The 粘 form 多粘类芽孢杆菌 appears on a Beijing microbial-fertiliser registration page (casb.org.cn/EN/Y2026/V42/I5/35), but that page has no Latin name next to it."
+ },
+ "Passalora henningsii": {
+  "status": "not_found",
+  "note": "No opened page (journal or zh.wikipedia, incl. genus list pages) showed a Chinese name for this organism; web-search quota ran out before Chinese journal pages could be found. Also tried Cercosporidium henningsii.",
+  "zh": ""
+ },
+ "Pectobacterium carotovorum": {
+  "zh": "胡萝卜软腐果胶杆菌",
+  "status": "confirmed",
+  "source_url": "https://zh.wikipedia.org/zh-cn/%E5%9D%9A%E5%9B%BA%E6%9D%86%E8%8F%8C%E5%B1%9E",
+  "source_title": "坚固杆菌属 - 维基百科，自由的百科全书",
+  "evidence": "该属的模式种为胡萝卜软腐果胶杆菌（Pectobacterium carotovorum）。",
+  "also": "胡萝卜果胶杆菌 (same Wikipedia page; and 中国农业科学 2017 review: \"导致作物软腐病的胡萝卜果胶杆菌（Pectobacterium carotovorum）\")"
+ },
+ "Pectobacterium spp.": {
+  "zh": "果胶杆菌属",
+  "status": "confirmed",
+  "source_url": "https://www.chinaagrisci.com/CN/PDF/10.3864/j.issn.0578-1752.2017.12.011",
+  "source_title": "植物病原细菌分类最新进展 (冯洁, 中国农业科学 2017, 50(12):2305-2314)",
+  "evidence": "果胶杆菌属（Pectobacterium）",
+  "also": "坚固杆菌属, 解果胶杆菌属, 溶果胶菌属 (zh.wikipedia)",
+  "note": "disease_zh from html.rhhz.net/yrdnyyj/html/20180110.htm: \"白菜类蔬菜细菌性软腐病多为果胶杆菌属(Pectobacterium)\""
+ },
+ "Pellicularia koleroga": {
+  "status": "not_found",
+  "note": "No opened page (journal or zh.wikipedia, incl. genus list pages) showed a Chinese name for this organism; web-search quota ran out before Chinese journal pages could be found. zh.wikipedia 伏革菌属 lists \"Corticium koleroga (Cooke) Höhn.\" without a Chinese name.",
+  "zh": ""
+ },
+ "Penicillium bilaiae": {
+  "status": "not_found",
+  "note": "No opened page (journal or zh.wikipedia, incl. genus list pages) showed a Chinese name for this organism; web-search quota ran out before Chinese journal pages could be found. zh.wikipedia 土壤微生物学 only says \"青霉菌Penicillium bilaiae\" (genus-level, not a species name).",
+  "zh": ""
+ },
+ "Peronosclerospora spp.": {
+  "zh": "指霜霉属",
+  "status": "confirmed",
+  "source_url": "https://zh.wikipedia.org/wiki/指霜霉属",
+  "source_title": "指霜霉属 - 维基百科",
+  "evidence": "指霜霉属（学名：Peronosclerospora）是霜霉科下的一个属。"
+ },
+ "Peronospora destructor": {
+  "zh": "葱霜霉",
+  "status": "confirmed",
+  "source_url": "https://zh.wikipedia.org/wiki/霜霉属",
+  "source_title": "霜霉属 - 维基百科",
+  "evidence": "葱霜霉 Peronospora destructor (Berk.) Casp. ex Berk.，毁坏霜霉",
+  "also": "毁坏霜霉"
+ },
+ "Peronospora manshurica": {
+  "zh": "东北霜霉",
+  "status": "confirmed",
+  "source_url": "https://zh.wikipedia.org/wiki/霜霉属",
+  "source_title": "霜霉属 - 维基百科",
+  "evidence": "东北霜霉 Peronospora manshurica (Naumov) Syd., 1923"
+ },
+ "Pestalotiopsis psidii": {
+  "status": "not_found",
+  "note": "No opened page (journal or zh.wikipedia, incl. genus list pages) showed a Chinese name for this organism; web-search quota ran out before Chinese journal pages could be found. Not in zh.wikipedia 拟盘多毛孢属 species list.",
+  "zh": ""
+ },
+ "Phakopsora pachyrhizi": {
+  "status": "blocked",
+  "note": "WebFetch of a zh.wikipedia search for 豆薯层锈菌 was refused by a content filter ([bio]); per brief, not pursued further. Current guess 豆薯层锈菌 unverified.",
+  "zh": ""
+ },
+ "Phomopsis anonacearum": {
+  "status": "not_found",
+  "note": "No opened page (journal or zh.wikipedia, incl. genus list pages) showed a Chinese name for this organism; web-search quota ran out before Chinese journal pages could be found. zh.wikipedia 拟茎点霉属 lists P. psidii and P. durionis by Latin name only.",
+  "zh": ""
+ },
+ "Phomopsis durionis": {
+  "status": "not_found",
+  "note": "No opened page (journal or zh.wikipedia, incl. genus list pages) showed a Chinese name for this organism; web-search quota ran out before Chinese journal pages could be found. zh.wikipedia 拟茎点霉属 lists P. psidii and P. durionis by Latin name only.",
+  "zh": ""
+ },
+ "Phomopsis psidii": {
+  "status": "not_found",
+  "note": "No opened page (journal or zh.wikipedia, incl. genus list pages) showed a Chinese name for this organism; web-search quota ran out before Chinese journal pages could be found. zh.wikipedia 拟茎点霉属 lists P. psidii and P. durionis by Latin name only.",
+  "zh": ""
+ },
+ "Phyllactinia taurica": {
+  "zh": "鞑靼内丝白粉菌",
+  "status": "changed",
+  "source_url": "https://zh.wikipedia.org/wiki/鞑靼内丝白粉菌",
+  "source_title": "鞑靼内丝白粉菌 - 维基百科",
+  "evidence": "鞑靼内丝白粉菌（学名：Leveillula taurica）是属于白粉菌目白粉菌科内丝白粉菌属的一种真菌",
+  "note": "Found under synonym Leveillula taurica (the page links to en-wiki Phyllactinia taurica). The zh page describes hosts as Zygophyllaceae only; name applies to the species."
+ },
+ "Phyllobacterium brassicacearum": {
+  "zh": "油菜叶杆菌",
+  "status": "changed",
+  "source_url": "https://zh.wikipedia.org/wiki/Phyllobacterium",
+  "source_title": "叶杆菌属 - 维基百科，自由的百科全书",
+  "evidence": "油菜叶杆菌 Phyllobacterium brassicacearum Mantelin et al. 2006",
+  "note": "Single source (a Wikipedia species list)."
+ },
+ "Phyllosticta cavendishii": {
+  "status": "not_found",
+  "note": "No opened page (journal or zh.wikipedia, incl. genus list pages) showed a Chinese name for this organism; web-search quota ran out before Chinese journal pages could be found. zh.wikipedia 叶点霉属 lists the species by Latin name only.",
+  "zh": ""
+ },
+ "Phyllosticta citriasiana": {
+  "zh": "亚洲柑橘叶点霉",
+  "status": "changed",
+  "source_url": "https://manu40.magtech.com.cn/Jwxb/article/2022/1672-6472/1672-6472-41-3-387.shtml",
+  "source_title": "郑芳 等. 中国柑橘菌物病原名录. 菌物学报 2022, 41(3): 387-411",
+  "evidence": "棕褐斑病 Tan spot: Phyllosticta citriasiana Wulandari, Crous & Gruyter 亚洲柑橘叶点霉"
+ },
+ "Phyllosticta dioscoreae": {
+  "status": "not_found",
+  "note": "No opened page (journal or zh.wikipedia, incl. genus list pages) showed a Chinese name for this organism; web-search quota ran out before Chinese journal pages could be found. zh.wikipedia 叶点霉属 lists the species by Latin name only.",
+  "zh": ""
+ },
+ "Phytophthora capsici": {
+  "zh": "辣椒疫霉",
+  "status": "confirmed",
+  "source_url": "https://zh.wikipedia.org/wiki/疫霉属",
+  "source_title": "疫黴屬 - 维基百科",
+  "evidence": "辣椒疫霉 Phytophthora capsici Leonian，辣椒疫霉菌",
+  "also": "辣椒疫霉菌"
+ },
+ "Phytophthora cinnamomi": {
+  "zh": "樟疫霉",
+  "status": "confirmed",
+  "source_url": "https://zh.wikipedia.org/wiki/疫霉属",
+  "source_title": "疫黴屬 - 维基百科",
+  "evidence": "樟疫霉 Phytophthora cinnamomi Rands",
+  "also": "肉桂疫霉, 根腐疫霉菌 (seen only in zh.wikipedia search snippets, not opened)"
+ },
+ "Phytophthora colocasiae": {
+  "zh": "芋疫霉",
+  "status": "confirmed",
+  "source_url": "https://search.napstic.cn/literature/periodical/010fjnyxb202407008",
+  "source_title": "福建省芋疫霉交配型测定及防治药剂筛选（福建农业学报 2024, 39(7)）",
+  "evidence": "明确所分离病原菌均为芋疫霉(Phytophthora colocasiae)"
+ },
+ "Phytophthora heterospora": {
+  "status": "not_found",
+  "note": "Only English sources (Scanu et al. 2021, J. Fungi; EPPO) found; no opened Chinese page names this 2021 species.",
+  "zh": ""
+ },
+ "Phytophthora infestans": {
+  "zh": "致病疫霉",
+  "status": "confirmed",
+  "source_url": "https://zh.wikipedia.org/wiki/致病疫霉",
+  "source_title": "致病疫霉 - 维基百科，自由的百科全书",
+  "evidence": "致病疫霉（学名：Phytophthora infestans）是一种卵菌纲微生物，可引起茄科植物的晚疫病。"
+ },
+ "Phytophthora litchii": {
+  "zh": "荔枝霜疫霉",
+  "status": "confirmed",
+  "source_url": "https://www.casb.org.cn/CN/Y2010/V26/I9/283",
+  "source_title": "环境因子对荔枝霜疫霉生长及侵染的影响（中国农学通报 2010, 26(9)）",
+  "evidence": "Chinese title '环境因子对荔枝霜疫霉生长及侵染的影响'; English title 'Influence of Environmental Factors on the Development and Infestation of Peronophthora litchii'",
+  "note": "Page names the synonym Peronophythora litchii. A 2024 group standard (ttbz.org.cn, T/GDPPS 004-2024) reportedly uses 荔枝疫霉 for Phytophthora litchii with 荔枝霜疫霉 as synonym, but that page timed out (504) and could not be opened, so 荔枝疫霉 is unverified."
+ },
+ "Phytophthora nicotianae": {
+  "zh": "烟草疫霉",
+  "status": "confirmed",
+  "source_url": "https://www.ecoagri.ac.cn/cn/article/pdf/preview/10.12357/cjea.20220519.pdf",
+  "source_title": "芥菜生物熏蒸对烟草疫霉菌的抑制作用（中国生态农业学报 2023, 31(4)）",
+  "evidence": "研究了其对烟草疫霉菌 (Phytophthora nicotianae) 的抑制作用",
+  "also": "烟草疫霉菌"
+ },
+ "Phytophthora palmivora": {
+  "zh": "棕榈疫霉",
+  "status": "confirmed",
+  "source_url": "https://castjournals.cast.org.cn/joweb/rdzwxb/CN/1277330232851956645",
+  "source_title": "澳洲石斛疫病病原菌的鉴定及其杀菌剂毒力测定（热带作物学报 2024, 45(3)）",
+  "evidence": "将引起澳洲石斛疫病的病原菌鉴定为棕榈疫霉（P. palmivora）。"
+ },
+ "Phytopythium vexans": {
+  "zh": "钟器腐霉",
+  "status": "changed",
+  "source_url": "https://www.tbn.org.tw/taxa/8e547869-557a-4218-8e5e-a63fc6e6affd",
+  "source_title": "鐘器腐黴 Phytopythium vexans de Bary | 分類群 | 台灣生物多樣性網絡",
+  "evidence": "鐘器腐黴 Phytopythium vexans de Bary; 別名 Pythium vexans",
+  "note": "Taiwan Biodiversity Network gives the Traditional form 鐘器腐黴; 钟器腐霉 is its Simplified rendering. No mainland Chinese page was opened."
+ },
+ "Pichia": {
+  "zh": "毕赤酵母属",
+  "status": "confirmed",
+  "source_url": "https://zh.wikipedia.org/wiki/毕赤酵母属",
+  "source_title": "毕赤酵母属 - 维基百科",
+  "evidence": "毕赤酵母属（学名：Pichia）为毕赤酵母科的一个属。"
+ },
+ "Piriformospora indica": {
+  "zh": "印度梨形孢",
+  "status": "confirmed",
+  "source_url": "https://www.casb.org.cn/CN/Y2022/V38/I3/102",
+  "source_title": "基于响应面法优化印度梨形孢培养基（中国农学通报 2022, 38(3)）",
+  "evidence": "印度梨形孢(Serendipita indica)是一种能在人工培养基上培养的根内生真菌。",
+  "note": "Page uses the current name Serendipita indica (Piriformospora indica is its synonym)."
+ },
+ "Plasmodiophora brassicae": {
+  "zh": "芸薹根肿菌",
+  "status": "confirmed",
+  "source_url": "https://www.ahs.ac.cn/CN/10.16420/j.issn.0513-353x.2021-0421",
+  "source_title": "芸薹根肿菌单孢亚甲基蓝琼脂糖分离法及其对生理小种的鉴定 (园艺学报)",
+  "evidence": "对传统芸薹根肿菌（Plasmodiophora brassicae）单孢分离的水琼脂法进行改进"
+ },
+ "Pochonia chlamydosporia": {
+  "zh": "厚垣普奇尼亚菌",
+  "status": "changed",
+  "source_url": "https://www.chinaagrisci.com/EN/abstract/abstract17060.shtml",
+  "source_title": "Identification of Fungus Lecanicillium psalliotae and Its Colonization in Different Life Stages of Meloidogyne incognita（中国农业科学 2012, 45(12)）",
+  "evidence": "Reference [5]: 厚垣普奇尼亚菌Pochonia chlamydosporia 产生的几丁质酶对南方根结线虫卵孵化的影响. 中国农业科学, 2009",
+  "note": "Name appears in a cited reference title. A search snippet also showed 厚垣普可尼亚菌 (not opened)."
+ },
+ "Podosphaera xanthii": {
+  "zh": "瓜单囊壳白粉菌",
+  "status": "changed",
+  "source_url": "https://search.napstic.cn/literature/periodical/010zgsc202403011",
+  "source_title": "甜瓜白粉病病原菌鉴定及抗病种质资源筛选",
+  "evidence": "综合判定该病原菌为瓜单囊壳白粉菌(Podosphaera xanthii)的Race 2France生理小种",
+  "also": "瓜类单囊壳 (zh.wikipedia: Podosphaera_xanthii redirects to 瓜类单囊壳, 学名 Sphaerotheca cucurbitae); 瓜类白粉菌 (菌物学报 2011 title)",
+  "note": "The guess 苍耳叉丝单囊壳 was not found on any opened page."
+ },
+ "Pratylenchus coffeae": {
+  "zh": "咖啡短体线虫",
+  "status": "confirmed",
+  "source_url": "https://zh.wikipedia.org/wiki/短体线虫属",
+  "source_title": "短体线虫属 - 维基百科",
+  "evidence": "咖啡短体线虫 Pratylenchus coffeae (Zimmermann, 1898) Filipjev & Schuurmans Stekhoven, 1941",
+  "also": "咖啡根腐线虫"
+ },
+ "Pratylenchus zeae": {
+  "zh": "玉米短体线虫",
+  "status": "confirmed",
+  "source_url": "https://zh.wikipedia.org/wiki/短体线虫属",
+  "source_title": "短体线虫属 - 维基百科",
+  "evidence": "玉米短体线虫 Pratylenchus zeae Graham, 1951",
+  "also": "玉米根斑线虫"
+ },
+ "Pseudocercospora abelmoschi": {
+  "zh": "秋葵假尾孢",
+  "status": "confirmed",
+  "source_url": "https://www.tbn.org.tw/taxa/dbf02cd5-43d2-4ab4-91be-af16637e6830",
+  "source_title": "秋葵假尾孢菌 Pseudocercospora abelmoschi | 分類群 | 台灣生物多樣性網絡",
+  "evidence": "秋葵假尾孢菌 Pseudocercospora abelmoschi",
+  "also": "秋葵假尾孢菌",
+  "note": "Source form adds the suffix 菌 (Taiwan database; same in Simplified)."
+ },
+ "Pseudocercospora cruenta": {
+  "zh": "菜豆假尾孢",
+  "status": "changed",
+  "source_url": "https://zh.wikipedia.org/wiki/假尾孢菌屬",
+  "source_title": "假尾孢菌屬 - 维基百科",
+  "evidence": "菜豆假尾孢 Pseudocercospora cruenta",
+  "note": "Only zh.wikipedia species list (no journal page found). A Baidu Baike search snippet (豇豆煤霉病, page not readable) also gives 菜豆假尾孢; disease_zh from that snippet. Not in Mycosystema 2022 list."
+ },
+ "Pseudocercospora fijiensis": {
+  "zh": "斐济球腔菌",
+  "status": "changed",
+  "source_url": "https://zh.wikipedia.org/wiki/球腔菌属",
+  "source_title": "球腔菌属 - 维基百科，自由的百科全书",
+  "evidence": "斐济球腔菌 Mycosphaerella fijiensis Morelet，香蕉黑条叶斑病菌",
+  "also": "香蕉黑条叶斑病菌",
+  "note": "Name is for the former sexual-state synonym Mycosphaerella fijiensis. Guess 斐济假尾孢 (anamorph name) not seen on any opened page; app may prefer showing 斐济球腔菌 or keep genus-matched form only if verified later."
+ },
+ "Pseudocercospora fuligena": {
+  "status": "not_found",
+  "note": "No Chinese page found using 煤污假尾孢 or another name.",
+  "zh": ""
+ },
+ "Pseudocercospora griseola": {
+  "zh": "灰假尾孢",
+  "status": "changed",
+  "source_url": "https://manu40.magtech.com.cn/Jwxb/article/2022/1672-6472/1672-6472-41-3-361.shtml",
+  "source_title": "中国农业植物病原菌物常见种属名录 (菌物学报 2022, 41(3): 361)",
+  "evidence": "Pseudocercospora griseola (Sacc.) Crous & U. Braun 灰假尾孢(菜豆角斑病)",
+  "also": "灰褐柱丝霉 (≡Phaeoisariopsis griseola)"
+ },
+ "Pseudocercospora musae": {
+  "zh": "香蕉生球腔菌",
+  "status": "changed",
+  "source_url": "https://zh.wikipedia.org/wiki/球腔菌属",
+  "source_title": "球腔菌属 - 维基百科，自由的百科全书",
+  "evidence": "Mycosphaerella musicola R. Leach ex J.L. Mulder，香蕉黄条叶斑病菌 (listed as 香蕉生球腔菌)",
+  "also": "香蕉黄条叶斑病菌",
+  "note": "Name is for the former sexual-state synonym Mycosphaerella musicola. Guess 芭蕉假尾孢 not seen on any opened page."
+ },
+ "Pseudocercospora psophocarpi": {
+  "status": "not_found",
+  "note": "Not searched/insufficiently searched: the shared web-search budget ran out mid-task; no opened page gave a name.",
+  "zh": ""
+ },
+ "Pseudomonas aeruginosa": {
+  "zh": "铜绿假单胞菌",
+  "status": "confirmed",
+  "source_url": "https://zh.wikipedia.org/wiki/Pseudomonas_aeruginosa",
+  "source_title": "綠膿桿菌 - 维基百科，自由的百科全书",
+  "evidence": "綠膿桿菌，又稱銅綠假單胞菌（學名：Pseudomonas aeruginosa）",
+  "also": "绿脓杆菌"
+ },
+ "Pseudomonas fluorescens": {
+  "zh": "荧光假单胞菌",
+  "status": "confirmed",
+  "source_url": "https://zh.wikipedia.org/wiki/Pseudomonas",
+  "source_title": "假单胞菌属 - 维基百科，自由的百科全书",
+  "evidence": "荧光假单胞菌 Pseudomonas fluorescens",
+  "also": "荧光菌 (zh.wikipedia 螢光假單胞菌 page)"
+ },
+ "Pseudomonas putida": {
+  "zh": "恋臭假单胞菌",
+  "status": "changed",
+  "source_url": "https://zh.wikipedia.org/wiki/Pseudomonas_putida",
+  "source_title": "戀臭假單胞菌 - 维基百科，自由的百科全书",
+  "evidence": "恋臭假单胞菌（Pseudomonas putida）是一种营腐生的土壤杆菌",
+  "note": "Also \"恋臭假单胞菌 Pseudomonas putida\" on the zh.wikipedia Pseudomonas page. The guess 恶臭假单胞菌 is a name in wide use, but no opened page showed it (search budget ran out). Either is defensible."
+ },
+ "Pseudomonas syringae pv. lachrymans": {
+  "zh": "丁香假单胞菌黄瓜致病变种",
+  "status": "changed",
+  "source_url": "https://zwjy.cbpt.cnki.net/portal/journal/portal/client/paper/91a9e3fafdb79dbd60c7484c93e9866e",
+  "source_title": "应用PCR方法快速检测黄瓜细菌性角斑病菌",
+  "evidence": "黄瓜细菌性角斑病是黄瓜上的一种重要细菌病害,其病原为丁香假单胞菌黄瓜致病变种(Pseudomonas syringae pv.lachrymans)",
+  "note": "Guess 丁香假单胞菌流泪致病变种 not seen; journal uses 黄瓜致病变种."
+ },
+ "Pseudomonas syringae pv. tomato": {
+  "zh": "番茄细菌性叶斑病菌",
+  "status": "changed",
+  "source_url": "https://www.chinaagrisci.com/CN/PDF/10.3864/j.issn.0578-1752.2017.12.011",
+  "source_title": "植物病原细菌分类最新进展 (冯洁, 中国农业科学 2017, 50(12):2305-2314)",
+  "evidence": "P. syringae pv. tomato（番茄细菌性叶斑病菌）",
+  "also": "丁香假单胞菌 (species)",
+  "note": "This is a pathogen-label name (\"…病菌\"), not a formal pathovar name. It is also on the zh.wikipedia Pseudomonas page (\"番茄细菌性叶斑病菌 Pseudomonas syringae pv. tomato\"). The formal form 丁香假单胞菌番茄致病变种 (the guess) was not seen on any opened page."
+ },
+ "Pseudoperonospora cubensis": {
+  "zh": "古巴假霜霉",
+  "status": "confirmed",
+  "source_url": "https://manu40.magtech.com.cn/Jwxb/article/2022/1672-6472/1672-6472-41-3-361.shtml",
+  "source_title": "中国农业植物病原菌物常见种属名录 (菌物学报 2022, 41(3): 361)",
+  "evidence": "Pseudoperonospora cubensis (Berk. & M.A. Curtis) Rostovzev 古巴假霜霉(瓜类霜霉病)",
+  "also": "古巴假霜霉菌",
+  "note": "Also zh.wikipedia 假霜霉属 lists '古巴假霜霉 Pseudoperonospora cubensis (Berkeley & M.A.Curtis) Rostovzev'."
+ },
+ "Puccinia nakanishikii": {
+  "status": "not_found",
+  "note": "Only English sources found.",
+  "zh": ""
+ },
+ "Puccinia polysora": {
+  "zh": "多堆柄锈菌",
+  "status": "confirmed",
+  "source_url": "https://search.napstic.cn/literature/periodical/010zwblxb202403013",
+  "source_title": "玉米南方锈病鉴别寄主筛选及其在病菌致病型研究中的应用（植物病理学报 2024, 54(3)）",
+  "evidence": "由多堆柄锈菌Puccinia polysora Underw.引起的玉米南方锈病"
+ },
+ "Purpureocillium lilacinum": {
+  "zh": "淡紫拟青霉",
+  "status": "changed",
+  "source_url": "https://search.napstic.cn/literature/periodical/010jwxt202404008",
+  "source_title": "植物内生真菌Purpureocillium lilacinum的生物碱类次级代谢产物（菌物学报 2024）",
+  "evidence": "Keywords: 淡紫拟青霉 / Purpureocillium lilacinum",
+  "also": "淡紫紫孢菌 (zh.wikipedia: '淡紫擬青黴菌（學名：Purpureocillium lilacinum）又稱淡紫紫孢菌')",
+  "note": "Guess 淡紫紫孢菌 is attested as an alternate name, but 淡紫拟青霉 is the name used in the journal and as the Wikipedia title."
+ },
+ "Pyricularia oryzae": {
+  "zh": "稻瘟病菌",
+  "status": "changed",
+  "source_url": "https://zh.wikipedia.org/wiki/稻瘟病菌",
+  "source_title": "稻熱病菌 - 维基百科",
+  "evidence": "稻熱病菌（學名：Magnaporthe grisea、Magnaporthe oryzae），又稱稻瘟病菌; page lists Pyricularia oryzae as the original name",
+  "also": "稻热病菌",
+  "note": "Guess 稻梨孢 not found on the opened page. Wikipedia is the only source opened."
+ },
+ "Pyrrhoderma noxium": {
+  "zh": "有害木层孔菌",
+  "status": "changed",
+  "source_url": "https://zh.wikipedia.org/wiki/有害木層孔菌",
+  "source_title": "有害木層孔菌 - 维基百科",
+  "evidence": "有害木層孔菌（學名：Phellinus noxius），又被稱為褐根病菌",
+  "also": "褐根病菌",
+  "note": "Page uses synonym Phellinus noxius (its English interlanguage link is Pyrrhoderma noxium). Simplified form of 有害木層孔菌."
+ },
+ "Pythium aphanidermatum": {
+  "zh": "瓜果腐霉",
+  "status": "confirmed",
+  "source_url": "https://search.napstic.cn/literature/periodical/010zwblxb202404003",
+  "source_title": "颠茄茎基腐病病原鉴定、生物学特性及防治药剂室内筛选（植物病理学报 2024）",
+  "evidence": "瓜果腐霉(Pythium aphanidermatum(Eds)Fitzp.)"
+ },
+ "Pythium oligandrum": {
+  "zh": "寡雄腐霉",
+  "status": "confirmed",
+  "source_url": "https://opaj.napstic.cn/periodicalArticle/0120240602424377",
+  "source_title": "寡雄腐霉生防机制及其在农业中的应用进展（生物灾害科学 2024, 47(2)）",
+  "evidence": "Keywords: 寡雄腐霉 / 生防机制 ... ; Pythium oligandrum / biocontrol mechanism ..."
+ },
+ "Radopholus similis": {
+  "zh": "香蕉穿孔线虫",
+  "status": "changed",
+  "source_url": "https://zh.wikipedia.org/wiki/穿孔线虫属",
+  "source_title": "穿孔线虫属 - 维基百科",
+  "evidence": "香蕉穿孔线虫 Radopholus similis (Cobb, 1893) Thorne, 1949，相似穿孔线虫",
+  "also": "相似穿孔线虫 (the current guess, listed as alternate); 中国农业科学 2011 https://www.chinaagrisci.com/CN/Y2011/V44/I19/3991 also uses 香蕉穿孔线虫（Radopholus similis）"
+ },
+ "Ralstonia solanacearum": {
+  "zh": "青枯雷尔氏菌",
+  "status": "confirmed",
+  "source_url": "https://html.rhhz.net/SWJSTB/html/2020-9-88.htm",
+  "source_title": "土壤微生物与烟草青枯病发生关系的研究进展 (西南大学学报)",
+  "evidence": "青枯雷尔氏菌（Ralstonia solanacearum）是一种重要的土传病原菌",
+  "also": "茄科雷尔氏菌 (中国农业科学 2017 review), 茄科罗尔斯通氏菌 (zh.wikipedia Ralstonia), 青枯菌"
+ },
+ "Ralstonia syzygii subsp. celebesensis": {
+  "zh": "香蕉红腐病菌",
+  "status": "changed",
+  "source_url": "https://www.moa.gov.cn/nybgb/2025/202501/202501/P020250120502484353444.pdf",
+  "source_title": "中华人民共和国农业农村部 海关总署公告第845号 附件：中华人民共和国进境植物检疫性有害生物增补名录 (2024-11-28)",
+  "evidence": "38. Ralstonia syzygii subsp. celebesensis 香蕉红腐病菌",
+  "also": "species-level name 蒲桃雷尔氏菌 (first pass)",
+  "note": "Official Chinese quarantine-list name (government source). The name is disease-style (banana red rot bacterium); no other Chinese name for the subspecies was found."
+ },
+ "Rhizobium leguminosarum": {
+  "zh": "豌豆根瘤菌",
+  "status": "confirmed",
+  "source_url": "https://zh.wikipedia.org/wiki/Rhizobium",
+  "source_title": "根瘤菌 - 维基百科，自由的百科全书",
+  "evidence": "豌豆根瘤菌 Rhizobium leguminosarum"
+ },
+ "Rhizoctonia solani": {
+  "zh": "立枯丝核菌",
+  "status": "confirmed",
+  "source_url": "https://opaj.napstic.cn/periodicalArticle/0120160100397510",
+  "source_title": "立枯丝核菌病原致病性及苜蓿品种抗病性研究（草业学报）",
+  "evidence": "Keywords: 紫花苜蓿/种苗/立枯丝核菌/致病性/抗病性 ; alfalfa/seedling/Rhizoctonia solani/pathogenicity/resistance"
+ },
+ "Rhizopus stolonifer": {
+  "zh": "匍枝根霉",
+  "status": "confirmed",
+  "source_url": "https://www.casb.org.cn/CN/Y2014/V30/I7/306",
+  "source_title": "华重楼软腐病的病原鉴定与病害分析（中国农学通报 2014, 30(7)）",
+  "evidence": "华重楼软腐病的病原菌为匍枝根霉(Rhizopus stolonifer)",
+  "also": "黑根霉 (zh.wikipedia title: '黑根霉（学名：Rhizopus stolonifer）又名匍枝根霉')"
+ },
+ "Rhodobacter sphaeroides": {
+  "zh": "类球红细菌",
+  "status": "confirmed",
+  "source_url": "https://zh.wikipedia.org/wiki/Rhodobacter",
+  "source_title": "红细菌属 - 维基百科，自由的百科全书",
+  "evidence": "类球红细菌 Rhodobacter sphaeroides (van Niel 1944) Imhoff et al. 1984"
+ },
+ "Rhodopseudomonas palustris": {
+  "zh": "沼泽红假单胞菌",
+  "status": "confirmed",
+  "source_url": "https://zh.wikipedia.org/wiki/Rhodopseudomonas",
+  "source_title": "红假单胞菌属 - 维基百科，自由的百科全书",
+  "evidence": "沼泽红假单胞菌 Rhodopseudomonas palustris (Molisch 1907) van Niel 1944"
+ },
+ "Rigidoporus microporus": {
+  "zh": "小孔硬孔菌",
+  "status": "changed",
+  "source_url": "https://zh.wikipedia.org/wiki/Rigidoporus_microporus",
+  "source_title": "小孔硬孔菌 - 维基百科",
+  "evidence": "小孔硬孔菌，屬多孔菌科一種，是木棲寄生的中小型菇類。(Rigidoporus microporus (Fr.) Overeem redirects here)",
+  "note": "Only Wikipedia opened; a Hainan Univ. journal PDF on rubber white root disease timed out. Search snippet suggested 木质硬孔菌 (for R. lignosus) but no opened page confirmed it."
+ },
+ "Rotylenchulus reniformis": {
+  "zh": "肾状肾形线虫",
+  "status": "changed",
+  "source_url": "https://zh.wikipedia.org/wiki/肾形线虫属",
+  "source_title": "肾形线虫属 - 维基百科",
+  "evidence": "肾状肾形线虫 Rotylenchulus reniformis Linford & Oliveira, 1940",
+  "note": "Guess 肾形肾状线虫 had the two words swapped; genus is 肾形线虫属. Only one source; weak."
+ },
+ "Saccharomyces cerevisiae": {
+  "zh": "酿酒酵母",
+  "status": "confirmed",
+  "source_url": "https://zh.wikipedia.org/wiki/酿酒酵母",
+  "source_title": "釀酒酵母 - 维基百科",
+  "evidence": "釀酒酵母（学名：Saccharomyces cerevisiae），又稱麵包酵母或者啤酒酵母、出芽酵母、芽殖酵母。",
+  "also": "面包酵母, 啤酒酵母, 出芽酵母, 芽殖酵母"
+ },
+ "Saccharopolyspora spinosa": {
+  "zh": "刺糖多孢菌",
+  "status": "confirmed",
+  "source_url": "http://journal05.magtech.org.cn/Jwk_ny/CN/Y2014/V22/I11/1337",
+  "source_title": "刺糖多孢菌高产菌株和野生型菌株多杀菌素生物合成基因簇(spn)在发酵过程中的表达分析",
+  "evidence": "刺糖多孢菌(Saccharopolyspora spinosa)高产菌株ASAGF73与野生型菌株ATCC49460",
+  "note": "Also seen: search.napstic.cn 多杀菌素生产菌的复合诱变选育及发酵优化: '以刺糖多孢菌 T1(Saccharopolyspora spinose T1)为出发菌'"
+ },
+ "Sarocladium oryzae": {
+  "zh": "稻帚枝霉",
+  "status": "confirmed",
+  "source_url": "https://zh.wikipedia.org/wiki/Sarocladium_oryzae",
+  "source_title": "稻葉鞘腐敗病菌 - 维基百科",
+  "evidence": "稻葉鞘腐敗病菌（學名：Sarocladium oryzae），又名稻帚枝霉",
+  "also": "稻叶鞘腐败病菌"
+ },
+ "Sclerotinia sclerotiorum": {
+  "zh": "核盘菌",
+  "status": "confirmed",
+  "source_url": "https://search.napstic.cn/literature/periodical/010jldxzrkxxb202501029",
+  "source_title": "核盘菌致病机制研究进展（吉林大学学报(理学版) 2025, 63(1)）",
+  "evidence": "核盘菌(Sclerotinia sclerotiorum(Lib.)de Bary)是世界性的死体营养型植物病原真菌"
+ },
+ "Scutellospora calospora": {
+  "zh": "美丽盾巨孢囊霉",
+  "status": "confirmed",
+  "source_url": "https://manu40.magtech.com.cn/Jwxb/article/2023/1672-6472/1672-6472-42-8-1661.shtml",
+  "source_title": "花溪盾孢囊霉：一个发现于中国贵阳的丛枝菌根真菌新种（菌物学报 2023, 42(8)）",
+  "evidence": "美丽盾巨孢囊霉Scutellospora calospora为模式种"
+ },
+ "Septoria lactucae": {
+  "zh": "莴苣壳针孢",
+  "status": "confirmed",
+  "source_url": "https://zh.wikipedia.org/zh-cn/%E5%A3%B3%E9%92%88%E5%AD%A2%E5%B1%9E",
+  "source_title": "壳针孢属 - 维基百科，自由的百科全书",
+  "evidence": "莴苣壳针孢 Septoria lactucae Pass., 1879"
+ },
+ "Septoria lycopersici": {
+  "zh": "番茄壳针孢",
+  "status": "confirmed",
+  "source_url": "https://manu40.magtech.com.cn/Jwxb/article/2022/1672-6472/1672-6472-41-3-361.shtml",
+  "source_title": "中国农业植物病原菌物常见种属名录 (菌物学报 2022, 41(3): 361)",
+  "evidence": "Septoria lycopersici Speg. 番茄壳针孢(番茄白星病)"
+ },
+ "Serratia marcescens": {
+  "zh": "黏质沙雷菌",
+  "status": "changed",
+  "source_url": "https://zh.wikipedia.org/wiki/Serratia_marcescens",
+  "source_title": "黏质沙雷菌 - 维基百科",
+  "evidence": "黏质沙雷菌（学名：Serratia marcescens）又称灵杆菌",
+  "also": "灵杆菌",
+  "note": "Minor variant: the guess 黏质沙雷氏菌 (with 氏) is also in use but was not seen on an opened page."
+ },
+ "Sinorhizobium meliloti": {
+  "zh": "苜蓿中华根瘤菌",
+  "status": "confirmed",
+  "source_url": "https://www.casb.org.cn/CN/Y2016/V32/I23/22",
+  "source_title": "接种苜蓿中华根瘤菌SD101对提高国产紫花苜蓿结瘤数和产量的影响 (中国农学通报 2016)",
+  "evidence": "采用16S rDNA测序方法得知已获得的SD101 为苜蓿中华根瘤菌 (EN abstract: identified as a strain of Sinorhizobium meliloti)",
+  "also": "草木樨中华根瘤菌 (中国农业科学 2021, 54(16):3393, table 2: \"草木樨中华根瘤菌 Sinorhizobium meliloti\")"
+ },
+ "Sphingomonas paucimobilis": {
+  "zh": "少动鞘氨醇单胞菌",
+  "status": "confirmed",
+  "source_url": "https://zh.wikipedia.org/wiki/Sphingomonas",
+  "source_title": "鞘氨醇单胞菌属 - 维基百科，自由的百科全书",
+  "evidence": "少动鞘氨醇单胞菌 Sphingomonas paucimobilis (Holmes et al. 1977) Yabuuchi et al. 1990"
+ },
+ "Spongospora subterranea": {
+  "zh": "粉痂菌",
+  "status": "changed",
+  "source_url": "https://zh.wikipedia.org/wiki/粉痂菌属",
+  "source_title": "粉痂菌属 - 维基百科",
+  "evidence": "粉痂菌 Spongospora subterranea (Wallr.) Lagerh.",
+  "note": "Current guess 马铃薯粉痂菌 not seen on any opened page (Chinese journal page zwblxb.magtech.com.cn returned 503). Keeping the guess would also be reasonable if a source is found."
+ },
+ "Sporisorium scitamineum": {
+  "zh": "甘蔗鞭黑粉菌",
+  "status": "confirmed",
+  "source_url": "https://zh.wikipedia.org/wiki/Sporisorium_scitamineum",
+  "source_title": "甘蔗鞭黑粉菌 - 维基百科",
+  "evidence": "甘蔗鞭黑粉菌（学名：Ustilago scitaminea）是属于黑粉菌目黑粉菌科黑粉菌属的一种真菌 (Sporisorium scitamineum redirects here)",
+  "note": "Only Wikipedia opened; page uses synonym Ustilago scitaminea."
+ },
+ "Stagonosporopsis cucurbitacearum": {
+  "zh": "黑腐球壳菌",
+  "status": "changed",
+  "source_url": "https://opaj.napstic.cn/periodicalArticle/0120260401336312",
+  "source_title": "甜瓜蔓枯病病原菌鉴定及拮抗菌筛选",
+  "evidence": "Chinese keywords: 蔓枯病 / 病原菌 / 生防菌 / 黑腐球壳菌 / 生物防治; English keywords: Gummy stem blight / pathogens / biocontrol bacteria / Stagonosporopsis cucurbitacearum / biological control",
+  "note": "Pairing is by parallel keyword lists (Chinese abstract empty on page); moderate confidence. Other Chinese papers call S. citrulli 亚隔孢壳菌 (search snippet only)."
+ },
+ "Stemphylium solani": {
+  "zh": "茄匍柄霉",
+  "status": "changed",
+  "source_url": "https://zh.wikipedia.org/zh-cn/%E5%8C%8D%E6%9F%84%E9%9C%89%E5%B1%9E",
+  "source_title": "匍柄霉属 - 维基百科，自由的百科全书",
+  "evidence": "茄匍柄霉 Stemphylium solani G.F.Weber",
+  "note": "Guess used 匐 (茄匐柄霉); page uses 匍. A 植物病理学报 paper titled '茄匍柄霉菌实时荧光定量PCR检测方法的建立及应用' was found in search but returned 503."
+ },
+ "Stemphylium vesicarium": {
+  "zh": "囊状匍柄霉",
+  "status": "changed",
+  "source_url": "https://manu40.magtech.com.cn/Jwxb/article/2022/1672-6472/1672-6472-41-3-361.shtml",
+  "source_title": "中国农业植物病原菌物常见种属名录 (菌物学报 2022, 41(3): 361)",
+  "evidence": "Stemphylium vesicarium (Wallr.) E.G. Simmons 囊状匍柄霉(黑斑病、叶枯病、大蒜叶疫病)",
+  "note": "Only a character fix: source uses 匍 (pú), the guess had 匐 (fú)."
+ },
+ "Stenotrophomonas maltophilia": {
+  "zh": "嗜麦芽窄食单胞菌",
+  "status": "confirmed",
+  "source_url": "https://html.rhhz.net/SWJSTB/html/2015-8-35.htm",
+  "source_title": "嗜麦芽窄食单胞菌在环保和农业生产上的应用 (西南大学学报)",
+  "evidence": "嗜麦芽窄食单胞菌(Stenotrophomonas maltophilia)是革兰氏阴性菌"
+ },
+ "Streptomyces griseus": {
+  "zh": "灰色链霉菌",
+  "status": "confirmed",
+  "source_url": "https://zh.wikipedia.org/zh-cn/%E9%8F%88%E9%BB%B4%E8%8F%8C%E5%B1%AC%E8%8F%8C%E7%A8%AE%E5%88%97%E8%A1%A8",
+  "source_title": "链霉菌属菌种列表 - 维基百科",
+  "evidence": "灰色链霉菌 Streptomyces griseus (Krainsky 1914) Waksman and Henrici 1948，灰链霉菌",
+  "also": "灰链霉菌"
+ },
+ "Streptomyces lydicus": {
+  "zh": "利迪链霉菌",
+  "status": "confirmed",
+  "source_url": "https://castjournals.cast.org.cn/joweb/kjdb/CN/10.3981/j.issn.1000-7857.2013.25.008",
+  "source_title": "利迪链霉菌A02细菌人工染色体基因组文库的构建 (科技导报)",
+  "evidence": "Title 利迪链霉菌A02细菌人工染色体基因组文库的构建 / English 'Construction of Bacterial Artificial Chromosome Library of Streptomyces lydicus A02'; keyword 利迪链霉菌 = Streptomyces lydicus"
+ },
+ "Streptomyces scabiei": {
+  "zh": "疮痂链霉菌",
+  "status": "confirmed",
+  "source_url": "https://zh.wikipedia.org/zh-cn/%E9%8F%88%E9%BB%B4%E8%8F%8C%E5%B1%AC%E8%8F%8C%E7%A8%AE%E5%88%97%E8%A1%A8",
+  "source_title": "链霉菌属菌种列表 - 维基百科",
+  "evidence": "疮痂链霉菌 Streptomyces scabiei (ex Thaxter 1891) Lambert and Loria 1989，也拼作 Streptomyces scabies",
+  "also": "疮痂病链霉菌 (zh.wikipedia 马铃薯疾病列表)"
+ },
+ "Streptomyces viridosporus": {
+  "status": "not_found",
+  "note": "zh.wikipedia 链霉菌属菌种列表 lists 'Streptomyces viridosporus Pridham et al. 1958' with no Chinese name. Chinese lignin reviews (journals.im.ac.cn, bce.ac.cn, cjb.ijournals.cn) returned 503/403. Unverified candidate 绿孢链霉菌 not confirmed by any opened page.",
+  "zh": ""
+ },
+ "Stromatinia cepivora": {
+  "zh": "白腐小核菌",
+  "status": "changed",
+  "source_url": "https://zh.wikipedia.org/wiki/小核菌属",
+  "source_title": "小核菌属 - 维基百科，自由的百科全书",
+  "evidence": "白腐小核菌 Sclerotium cepivorum Berk.",
+  "note": "Name is for synonym Sclerotium cepivorum (= Stromatinia cepivora)."
+ },
+ "Synchytrium psophocarpi": {
+  "status": "not_found",
+  "source_url": "https://zh.wikipedia.org/wiki/Synchytrium",
+  "source_title": "集壶菌属 - 维基百科",
+  "evidence": "Species listed only as 'Synchytrium psophocarpi (Racib.) Gäum.' with no Chinese name",
+  "note": "No opened page gave a Chinese name. Web search budget ran out before Chinese journal sources could be searched further.",
+  "zh": ""
+ },
+ "Taphrina maculans": {
+  "status": "not_found",
+  "source_url": "https://zh.wikipedia.org/wiki/Taphrina",
+  "source_title": "外囊菌属 - 维基百科",
+  "evidence": "Listed only as 'Taphrina maculans E.J.Butler', no Chinese name",
+  "note": "No opened page gave a Chinese name.",
+  "zh": ""
+ },
+ "Thielaviopsis paradoxa": {
+  "zh": "奇异根串珠霉",
+  "status": "confirmed",
+  "source_url": "https://zh.wikipedia.org/wiki/Thielaviopsis",
+  "source_title": "根串珠霉属 - 维基百科",
+  "evidence": "奇异根串珠霉 Thielaviopsis paradoxa",
+  "also": "奇异长喙壳 (teleomorph Ceratocystis paradoxa; FAO AGROVOC page https://agrovoc.fao.org/browse/agrovoc/en/page/c_33647 lists both 奇异长喙壳 and 奇异根串珠霉)"
+ },
+ "Trichoderma asperellum": {
+  "zh": "棘孢木霉",
+  "status": "confirmed",
+  "source_url": "https://zh.wikipedia.org/wiki/木霉属",
+  "source_title": "木霉属 - 维基百科，自由的百科全书",
+  "evidence": "棘孢木霉 Trichoderma asperellum"
+ },
+ "Trichoderma atroviride": {
+  "zh": "深绿木霉",
+  "status": "confirmed",
+  "source_url": "https://zh.wikipedia.org/wiki/木霉属",
+  "source_title": "木霉属 - 维基百科，自由的百科全书",
+  "evidence": "深绿木霉 Trichoderma atroviride"
+ },
+ "Trichoderma harzianum": {
+  "zh": "哈茨木霉",
+  "status": "confirmed",
+  "source_url": "https://cjournal.hep.com.cn/1002-2481/CN/10.3969/j.issn.1002-2481.2024.02.07",
+  "source_title": "哈茨木霉菌剂处理对网纹甜瓜生长及品质的影响 (山西农业科学 2024)",
+  "evidence": "哈茨木霉（Trichoderma harziauum）属丛梗孢科 [Latin misspelled on page]",
+  "also": "哈兹木霉 (zh.wikipedia 木霉属 list); product name 哈茨木霉菌"
+ },
+ "Trichoderma longibrachiatum": {
+  "zh": "长枝木霉",
+  "status": "confirmed",
+  "source_url": "https://zh.wikipedia.org/wiki/木霉属",
+  "source_title": "木霉属 - 维基百科，自由的百科全书",
+  "evidence": "长枝木霉 Trichoderma longibrachiatum"
+ },
+ "Trichoderma virens": {
+  "zh": "绿木霉",
+  "status": "confirmed",
+  "source_url": "https://zh.wikipedia.org/wiki/木霉属",
+  "source_title": "木霉属 - 维基百科，自由的百科全书",
+  "evidence": "绿木霉 Trichoderma virens",
+  "note": "Close to 绿色木霉 (T. viride); keep distinct."
+ },
+ "Trichoderma viride": {
+  "zh": "绿色木霉",
+  "status": "confirmed",
+  "source_url": "https://zh.wikipedia.org/wiki/木霉属",
+  "source_title": "木霉属 - 维基百科，自由的百科全书",
+  "evidence": "绿色木霉 Trichoderma viride"
+ },
+ "Tylenchulus semipenetrans": {
+  "zh": "柑橘半穿刺线虫",
+  "status": "confirmed",
+  "source_url": "https://search.napstic.cn/literature/periodical/010zwbh202402014",
+  "source_title": "福建省金柑黄化衰退病的病原种类鉴定. 植物保护 2024, 50(2): 129-136",
+  "evidence": "线虫形态学特征与柑橘半穿刺线虫Tylenchulus semipenetrans一致",
+  "also": "柑桔线虫 (zh.wikipedia 小垫刃属)",
+  "note": "zh.wikipedia 小垫刃属 (https://zh.wikipedia.org/zh-hans/小垫刃属) gives 柑桔线虫 for the species and 小垫刃属/半穿刺线虫属 for the genus."
+ },
+ "Uromyces vignae": {
+  "zh": "豇豆单胞锈菌",
+  "status": "confirmed",
+  "source_url": "https://zh.wikipedia.org/wiki/单胞锈菌属",
+  "source_title": "单胞锈菌属 - 维基百科",
+  "evidence": "豇豆属单胞锈菌 Uromyces vignae Barclay，豇豆单胞锈菌",
+  "also": "豇豆属单胞锈菌 (listed first on zh.wikipedia)"
+ },
+ "Ustilaginoidea virens": {
+  "zh": "稻绿核菌",
+  "status": "confirmed",
+  "source_url": "https://zh.wikipedia.org/wiki/绿核菌属",
+  "source_title": "稻麴病菌屬 (绿核菌属) - 维基百科",
+  "evidence": "稻绿核菌: Ustilaginoidea oryzae, alias Ustilaginoidea virens (Cooke) Takah.",
+  "also": "稻曲病菌 (common in journals: 中国农业科学 2014 https://www.chinaagrisci.com/CN/Y2014/V47/I14/2762 '稻曲病菌（Ustilaginoidea virens）')",
+  "note": "Journals mostly say 稻曲病菌; 稻绿核菌 is the formal taxon name."
+ },
+ "Variovorax paradoxus": {
+  "zh": "争论贪噬菌",
+  "status": "confirmed",
+  "source_url": "https://zh.wikipedia.org/wiki/Variovorax",
+  "source_title": "贪噬菌属 - 维基百科，自由的百科全书",
+  "evidence": "争论贪噬菌 Variovorax paradoxus (Davis 1969) Willems et al. 1991，争论产碱菌，争论多噬菌",
+  "also": "争论产碱菌, 争论多噬菌"
+ },
+ "Verticillium dahliae": {
+  "zh": "大丽轮枝菌",
+  "status": "confirmed",
+  "source_url": "https://html.rhhz.net/SWJSTB/html/2018-4-51.htm",
+  "source_title": "大丽轮枝菌致病及微菌核形成相关基因研究进展 (生物技术通报 2018)",
+  "evidence": "大丽轮枝菌(Verticillium dahliae Kleb.)是一种土传维管束真菌病害"
+ },
+ "Wilsoniana bliti": {
+  "zh": "苋白锈菌",
+  "status": "changed",
+  "source_url": "https://zh.wikipedia.org/wiki/白锈菌属",
+  "source_title": "白銹菌屬 - 维基百科",
+  "evidence": "苋白锈菌 Albugo bliti (Biv.) Kuntze",
+  "note": "Page names the synonym Albugo bliti, not Wilsoniana bliti."
+ },
+ "Xanthomonas albilineans": {
+  "zh": "白纹黄单胞菌",
+  "status": "confirmed",
+  "source_url": "https://zh.wikipedia.org/wiki/Xanthomonas",
+  "source_title": "黄单胞菌属 - 维基百科，自由的百科全书",
+  "evidence": "白纹黄单胞菌 Xanthomonas albilineans (Ashby 1929) Dowson 1943",
+  "also": "甘蔗白色条纹病菌 (中国农业科学 2017 review: \"甘蔗白色条纹病菌（X. albilineans）\")"
+ },
+ "Xanthomonas campestris pv. campestris": {
+  "zh": "野油菜黄单胞菌野油菜致病变种",
+  "status": "confirmed",
+  "source_url": "https://www.chinaagrisci.com/CN/PDF/10.3864/j.issn.0578-1752.2017.12.011",
+  "source_title": "植物病原细菌分类最新进展 (冯洁, 中国农业科学 2017, 50(12):2305-2314)",
+  "evidence": "代表性的就是野油菜黄单胞菌野油菜致病变种（X. campestris pv. campestris），导致十字花科植物的黑腐病",
+  "also": "油菜黄单胞菌油菜致病变种 (zh.wikipedia Xanthomonas)"
+ },
+ "Xanthomonas citri pv. glycines": {
+  "zh": "油菜黄单胞菌大豆致病变种",
+  "status": "changed",
+  "source_url": "https://zh.wikipedia.org/wiki/Xanthomonas",
+  "source_title": "黄单胞菌属 - 维基百科，自由的百科全书",
+  "evidence": "油菜黄单胞菌大豆致病变种 Xanthomonas campestris pv. glycines",
+  "note": "Name is for the older synonym X. campestris pv. glycines. Single source (Wikipedia list). No Chinese name for the current X. citri pv. glycines combination was found."
+ },
+ "Xanthomonas citri pv. mangiferaeindicae": {
+  "zh": "芒果黑斑病菌",
+  "status": "changed",
+  "source_url": "https://www.chinaagrisci.com/CN/PDF/10.3864/j.issn.0578-1752.2017.12.011",
+  "source_title": "植物病原细菌分类最新进展 (冯洁, 中国农业科学 2017, 50(12):2305-2314)",
+  "evidence": "芒果黑斑病菌（X. campestris pv. mangiferaeindicae）",
+  "also": "油菜黄单胞菌印度杧果致病变种 (zh.wikipedia, for synonym X. campestris pv. mangiferae-indicae)",
+  "note": "Pathogen-label name, given for the older synonym X. campestris pv. mangiferaeindicae. Both sources agree on 芒果黑斑病菌."
+ },
+ "Xanthomonas citri subsp. citri": {
+  "zh": "柑橘溃疡病菌",
+  "status": "changed",
+  "source_url": "https://www.chinaagrisci.com/CN/PDF/10.3864/j.issn.0578-1752.2017.12.011",
+  "source_title": "植物病原细菌分类最新进展 (冯洁, 中国农业科学 2017, 50(12):2305-2314)",
+  "evidence": "柑橘溃疡病菌（X. axonopodis pv. citri）",
+  "also": "柑橘黄单胞菌 (species X. citri, zh.wikipedia and same review)",
+  "note": "Pathogen-label name, given for the synonym X. axonopodis pv. citri; also on zh.wikipedia. The guess 柑橘黄单胞菌柑橘亚种 was not seen on any opened page."
+ },
+ "Xanthomonas oryzae pv. oryzae": {
+  "zh": "水稻黄单胞菌稻致病变种",
+  "status": "changed",
+  "source_url": "https://www.chinaagrisci.com/CN/PDF/10.3864/j.issn.0578-1752.2017.12.011",
+  "source_title": "植物病原细菌分类最新进展 (冯洁, 中国农业科学 2017, 50(12):2305-2314)",
+  "evidence": "水稻黄单胞菌稻致病变种（Xanthomonas oryzae pv. oryzae）",
+  "also": "稻黄单胞菌稻致病变种, 水稻白叶枯病菌 (same review; 水稻白叶枯病菌 also on zh.wikipedia)",
+  "note": "Only differs from the guess 水稻黄单胞菌水稻致病变种 by 稻 vs 水稻 in the pathovar part. The guess form was not seen on an opened page."
+ },
+ "Xanthomonas oryzae pv. oryzicola": {
+  "zh": "水稻黄单胞菌水稻生致病变种",
+  "status": "changed",
+  "source_url": "https://zh.wikipedia.org/wiki/Xanthomonas",
+  "source_title": "黄单胞菌属 - 维基百科，自由的百科全书",
+  "evidence": "水稻黄单胞菌水稻生致病变种 Xanthomonas oryzae pv. Oryzicola (Fang et al.) Swings et al.，水稻细菌性条斑病菌",
+  "also": "水稻细菌性条斑病菌 (also in 中国农业科学 2017 review)",
+  "note": "Main name from a single source (a Wikipedia list). The guess 水稻黄单胞菌稻生致病变种 was not seen."
+ },
+ "Xanthomonas phaseoli pv. manihotis": {
+  "zh": "地毯草黄单胞菌木薯致病变种",
+  "status": "changed",
+  "source_url": "https://www.chinaagrisci.com/CN/PDF/10.3864/j.issn.0578-1752.2017.12.011",
+  "source_title": "植物病原细菌分类最新进展 (冯洁, 中国农业科学 2017, 50(12):2305-2314)",
+  "evidence": "地毯草黄单胞菌木薯致病变种（Xanthomonas axonopodis pv. manihotis）",
+  "also": "木薯细菌性萎蔫病菌 (same review and zh.wikipedia)",
+  "note": "Name is for the older synonym X. axonopodis pv. manihotis. No Chinese name was found for the current X. phaseoli pv. manihotis."
+ },
+ "Xanthomonas spp.": {
+  "zh": "黄单胞菌属",
+  "status": "confirmed",
+  "source_url": "https://zh.wikipedia.org/wiki/Xanthomonas",
+  "source_title": "黄单胞菌属 - 维基百科，自由的百科全书",
+  "evidence": "黄单胞菌属（学名：Xanthomonas）為溶杆菌目溶杆菌科的一属"
+ },
+ "Yarrowia lipolytica": {
+  "zh": "解脂耶氏酵母",
+  "status": "confirmed",
+  "source_url": "https://www.spkx.net.cn/article/2021/1002-6630/2021-42-19-045.html",
+  "source_title": "解脂耶氏酵母作为微生物细胞工厂的应用研究进展 (食品科学 2021)",
+  "evidence": "解脂耶氏酵母（Yarrowia lipolytica）是一种重要的工业微生物菌种"
+ },
+ "Zasmidium citri-griseum": {
+  "zh": "柑橘灰平脐疣孢",
+  "status": "changed",
+  "source_url": "https://manu40.magtech.com.cn/Jwxb/article/2022/1672-6472/1672-6472-41-3-387/T3.html",
+  "source_title": "表3 中国柑橘叶部菌物病害及病原菌物名录 (菌物学报 2022, 41(3):387)",
+  "evidence": "脂点黄斑病 Greasy spot | Zasmidium citri-griseum (F.E. Fisher) U. Braun & Crous | 柑橘灰平脐疣孢 (synonym Mycosphaerella citri Whiteside 柑橘球腔菌)",
+  "also": "柑橘球腔菌 (for synonym Mycosphaerella citri; also on zh.wikipedia 球腔菌属)",
+  "note": "Mycosystema 2022 citrus table T3 (first pass apparently missed this table)."
+ }
+}
