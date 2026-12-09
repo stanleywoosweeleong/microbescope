@@ -10,7 +10,7 @@
 const LANGS = ['en', 'zh-Hans', 'zh-Hant', 'ms'];
 const STORE = 'ms-lang';
 const D = window.MS_I18N = window.MS_I18N || {};
-const VER = {"ms": "6f360b81fd", "zh-Hans": "e784737335", "zh-Hant": "76d705a2d0"}; /*I18N_VER*/
+const VER = {"ms": "997c7fb063", "zh-Hans": "fac8ae9b8d", "zh-Hant": "d904e0bee1"}; /*I18N_VER*/
 const SHORT = { en: 'EN', 'zh-Hans': '简', 'zh-Hant': '繁', ms: 'BM' };
 const ARIA = { en: 'Language: English', 'zh-Hans': '语言：简体中文', 'zh-Hant': '語言：繁體中文', ms: 'Bahasa: Bahasa Melayu' };
 const INLINE = new Set(['B', 'I', 'EM', 'STRONG', 'SPAN', 'SMALL', 'BR', 'SUB', 'SUP', 'CODE', 'U', 'MARK', 'ABBR', 'Q']);
@@ -30,12 +30,23 @@ function key(html) {
   const k = String(html).replace(/\s+/g, ' ').trim().split(/(<[^>]+>)/).map(p => p[0] === '<' ? p : p.replace(RX, m => { vals.push(m); return '{' + (i++) + '}'; })).join('');
   return { key: k, vals };
 }
+/* Dictionaries are keyed by a short hash of the English key, not the key itself: half the download.
+   cyrb53 over UTF-16 code units, in base 36; tools/build_i18n.py computes the same hash. */
+function H(str) {
+  let h1 = 0xdeadbeef, h2 = 0x41c6ce57;
+  for (let i = 0; i < str.length; i++) { const ch = str.charCodeAt(i); h1 = Math.imul(h1 ^ ch, 2654435761); h2 = Math.imul(h2 ^ ch, 1597334677); }
+  h1 = Math.imul(h1 ^ (h1 >>> 16), 2246822507); h1 ^= Math.imul(h2 ^ (h2 >>> 13), 3266489909);
+  h2 = Math.imul(h2 ^ (h2 >>> 16), 2246822507); h2 ^= Math.imul(h1 ^ (h1 >>> 13), 3266489909);
+  return (4294967296 * (2097151 & h2) + (h1 >>> 0)).toString(36);
+}
+const has = (d, k) => d != null && H(k) in d;
+const look = (d, k) => d == null ? undefined : d[H(k)];
 const fill = (t, vals) => t.replace(/\{(\d+)\}/g, (m, k) => vals[+k] !== undefined ? vals[+k] : m);
 /* Translate one string (plain text or inline HTML). Unknown text comes back unchanged. */
 function tr(s) {
   if (LANG === 'en' || s == null || s === '') return s;
   const d = D[LANG]; if (!d) return s;
-  const { key: k, vals } = key(s); const t = d[k];
+  const { key: k, vals } = key(s); const t = look(d, k);
   return t == null ? s : fill(t, vals);
 }
 const SEEN = new Set();
@@ -44,7 +55,7 @@ const T = s => {
   if (!s || !hasLetters(s)) return s;
   const k = key(s).key; if (!hasLetters(k.replace(/<[^>]+>/g, ''))) return s;
   if (LANG === 'en') { SEEN.add(k); return s; }
-  const t = tr(s); if (t === s && D[LANG] && !(k in D[LANG])) MISS.add(k);
+  const t = tr(s); if (t === s && D[LANG] && !has(D[LANG], k)) MISS.add(k);
   return t;
 };
 /* Width of a string in "average Latin letters": a Chinese character is about 1.8 of them. */
@@ -140,9 +151,11 @@ function load(l) {
 }
 function cacheLang(l) {
   // ask the service worker to keep this dictionary for offline use (it is not in the first download)
-  const c = navigator.serviceWorker && navigator.serviceWorker.controller;
+  const sw = navigator.serviceWorker, c = sw && sw.controller;
   if (c && l !== 'en') c.postMessage({ type: 'cacheLang', url: new URL('data/i18n/' + l + '.js' + (VER[l] ? '?v=' + VER[l] : ''), location.href).href });
 }
+/* A worker that takes over later (first visit, or an app update) has its own cache: ask it again. */
+if (navigator.serviceWorker) navigator.serviceWorker.addEventListener('controllerchange', () => cacheLang(LANG));
 function paintControls() {
   document.querySelectorAll('[data-lang]').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.lang === LANG)));
   document.querySelectorAll('.lang-cur').forEach(c => { c.textContent = SHORT[LANG]; });
@@ -152,10 +165,11 @@ let pending = 0;
 function setLang(l, save) {
   if (!LANGS.includes(l)) l = 'en';
   const ticket = ++pending;
-  if (save !== false) try { localStorage.setItem(STORE, l); } catch (e) { /* private mode */ }
   document.documentElement.classList.add('lang-loading');
   return load(l).then(() => {
     if (ticket !== pending) return;
+    // saved only now: a language that failed to load (offline, never downloaded) must not replace one that works
+    if (save !== false) try { localStorage.setItem(STORE, l); } catch (e) { /* private mode */ }
     LANG = l; document.documentElement.lang = l === 'en' ? 'en' : l;
     translateAll(document.body);
     paintControls();
@@ -178,15 +192,20 @@ function menu(box, open, refocus) {
 function pickDialog(suggested) {
   const pk = document.getElementById('langPick'); if (!pk) return;
   const app = [...document.body.children].filter(el => el !== pk && el.tagName !== 'SCRIPT');
+  const was = app.map(el => el.inert);
   pk.querySelectorAll('button[data-pick]').forEach(b => b.classList.toggle('suggest', b.dataset.pick === suggested));
   app.forEach(el => { el.inert = true; });
   pk.hidden = false;
   setTimeout(() => { const b = pk.querySelector('button.suggest') || pk.querySelector('button[data-pick]'); try { b.focus({ preventScroll: true }); } catch (e) { /* old browser */ } }, 50);
   pk.addEventListener('click', e => {
     const b = e.target.closest('button[data-pick]'); if (!b) return;
-    setLang(b.dataset.pick);
-    app.forEach(el => { el.inert = false; });
+    const l = b.dataset.pick;
+    try { localStorage.setItem(STORE, l); } catch (e) { /* private mode */ } // a choice made, even if the download fails now
+    setLang(l, false);
+    app.forEach((el, i) => { el.inert = was[i]; });
     pk.hidden = true;
+    // put keyboard and screen-reader focus back in the page, at its main heading
+    const h = document.querySelector('main h1, main h2, #name'); if (h) { if (!h.hasAttribute('tabindex')) h.setAttribute('tabindex', '-1'); try { h.focus({ preventScroll: true }); } catch (e) { /* old browser */ } }
   });
 }
 function init() {
@@ -228,7 +247,7 @@ function keys(root) {
 /* A sentence with slots: the template itself is the dictionary key, e.g. fmt('Section {0} of {1}', [2, 5]). */
 function fmt(tpl, vals) {
   if (LANG === 'en') SEEN.add(tpl);
-  const d = D[LANG]; let t = d && d[tpl];
+  const d = D[LANG]; let t = look(d, tpl);
   if (t == null) { t = tpl; if (LANG !== 'en' && d) MISS.add(tpl); }
   return t.replace(/\{(\d+)\}/g, (m, k) => vals[+k] !== undefined ? vals[+k] : m);
 }
@@ -236,6 +255,6 @@ const name = sci => (D[LANG] && D[LANG].__names && D[LANG].__names[sci]) || '';
 /* For the build: text pieces cut off from the rest of their sentence (a parent mixing text, names and links). */
 function frags(root) { const units = []; walk(root || document.body, units); return units.filter(u => u.t === 'text' && [...u.n.parentNode.childNodes].some(c => c.nodeType === 1 && INLINE.has(c.tagName) && c.tagName !== 'BR')).map(u => u.n.parentNode.outerHTML.slice(0, 300)); }
 /* For tests: keys on the page that the current language's dictionary does not have. */
-function missing(root) { const d = D[LANG] || {}; return keys(root).filter(k => !(k in d)); }
+function missing(root) { const d = D[LANG] || {}; return keys(root).filter(k => !has(d, k)); }
 window.MSI18N = { fmt, misses: () => [...MISS], missing, frags, T, tr, name, key, width, wrap, setNames, setLang, init, keys, translate: translateAll, lang: () => LANG, onChange: f => subs.push(f), LANGS };
 })();

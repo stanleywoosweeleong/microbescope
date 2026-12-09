@@ -50,6 +50,16 @@ self.addEventListener('message', (event) => {
 self.addEventListener('activate', (event) => {
   event.waitUntil((async () => {
     const keys = await caches.keys();
+    // a language chosen while this version waited was saved in the old cache: fetch it fresh for this one
+    const cache = await caches.open(CACHE);
+    for (const k of keys) {
+      if (!k.startsWith('microbescope-') || k === CACHE || k === FONT_CACHE) continue;
+      for (const r of await (await caches.open(k)).keys()) {
+        const u = new URL(r.url);
+        if (!/\/data\/i18n\/[\w-]+\.js$/.test(u.pathname) || await cache.match(u.origin + u.pathname)) continue;
+        try { const res = await fetch(new Request(u.origin + u.pathname, { cache: 'reload' })); if (res.ok) await cache.put(u.origin + u.pathname, res); } catch (e) { /* the page asks again on controllerchange */ }
+      }
+    }
     await Promise.all(keys.filter((k) => k.startsWith('microbescope-') && k !== CACHE && k !== FONT_CACHE).map((k) => caches.delete(k)));
     await self.clients.claim();
   })());

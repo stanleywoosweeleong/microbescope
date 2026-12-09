@@ -266,6 +266,9 @@ function renderPickers() {
 function setSide(side) { if (state.side === side) return; state.side = side; state.job = 'any'; renderSideCtl(); renderTray(); }
 const KIND_GROUPS = { fungus: ['fungus', 'oomycete'], bacterium: ['bacterium', 'mix', 'phytoplasma'], virus: ['virus', 'viroid'], other: ['protist', 'alga', 'plant'] };
 const kindOf = (m, k) => (KIND_GROUPS[k] || [k]).includes(m.group);
+// translated search text, built once per microbe per language (cleared when the language changes)
+let HAY2 = new WeakMap();
+I18N.onChange(() => { HAY2 = new WeakMap(); });
 function matches(m) {
   if (!onSide(m, state.side)) return false;
   if (state.kind !== 'all' && !kindOf(m, state.kind)) return false;
@@ -276,7 +279,7 @@ function matches(m) {
   }
   if (state.q) {
     const hay = (m.name + ' ' + m.look + ' ' + (m.renamed || '') + ' ' + (m.fw || []).map(f => f.disease + ' ' + f.sci + ' ' + f.crops.join(' ')).join(' ') + ' ' + f.map(x => FN[x] || x).join(' ') + (f.some(x => x === 'phosphate' || x === 'p_solubiliser') ? ' psb phosphate-solubilising' : '') + (f.includes('mycorrhizal') ? ' amf arbuscular mycorrhizal' : '') + ' ' + (m.amis.genus || '')).toLowerCase();
-    const hay2 = I18N.lang() === 'en' ? '' : [I18N.name(m.name), T(m.name), T(m.look), T(GROUP_LABEL[m.group] || ''), ...(m.fw || []).map(f => T(f.disease)), ...f.map(x => T(FN[x] || x))].join(' ').toLowerCase();
+    const hay2 = I18N.lang() === 'en' ? '' : HAY2.get(m) || HAY2.set(m, [I18N.name(m.name), T(m.name), T(m.look), T(GROUP_LABEL[m.group] || ''), ...(m.fw || []).map(f => T(f.disease)), ...f.map(x => T(FN[x] || x))].join(' ').toLowerCase()).get(m);
     if (!state.q.toLowerCase().split(/\s+/).every(w => hay.includes(w) || hay2.includes(w))) return false;
   }
   return true;
