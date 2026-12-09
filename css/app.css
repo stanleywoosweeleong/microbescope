@@ -371,10 +371,13 @@ footer{border-top:1px solid var(--line);padding:18px 0 calc(24px + env(safe-area
   .fact{padding:9px 11px}
   .fact span{font-weight:550}
   .warnbox{font-size:.9rem}
-  /* Filter chips: one sideways-scrolling row each */
-  .chips{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;margin:0 -12px;padding:0 12px;scroll-padding:0 12px}
-  .chips::-webkit-scrollbar{display:none}
-  .chips button{flex:none;min-height:36px}
+  /* Filter chips: wrap so every choice is visible at once, no sideways scrolling */
+  .chips{gap:5px}
+  .chips button{min-height:34px;padding:3px 9px;font-size:.79rem}
+  .chips + .chips{margin-top:2px}
+  /* Beneficial / Pathogens switch: shorter, so the list starts sooner */
+  .side button{min-height:40px;padding:5px 6px;line-height:1.15;font-size:.88rem}
+  .side button small{font-size:.7rem}
   /* Size ruler: the phone version is drawn narrow, no sideways scrolling */
   .ruler.compact svg{min-width:0}
   /* Keep the tapped bar's name in view above the bottom bar */
@@ -417,7 +420,7 @@ button,a,select,input,label,.dock,.dk-sheet{touch-action:manipulation}
   .dk-sheet:not([hidden]){display:flex;flex-direction:column;position:fixed;left:50%;transform:translateX(-50%);bottom:calc(69px + env(safe-area-inset-bottom,0px));width:min(100%,560px);max-height:calc(100% - 96px - env(safe-area-inset-bottom,0px));z-index:29;background:var(--surface);color:var(--ink);border-radius:22px 22px 0 0;padding:10px max(14px,env(safe-area-inset-right,0px)) 10px max(14px,env(safe-area-inset-left,0px));box-shadow:0 -6px 30px rgba(0,0,0,.25)}
   .dk-sheet.has-tray{height:calc(100% - 96px - env(safe-area-inset-bottom,0px))}
   .dk-head{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:2px 2px 8px 6px;flex:none}
-  .dk-head h3{margin:0;font-size:1.05rem}
+  .dk-head h3{margin:0;font-size:clamp(.98rem,4.6vw,1.12rem);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}
   .dk-x{width:44px;height:44px;border-radius:50%;border:1px solid var(--line);background:var(--surface);color:var(--ink);display:grid;place-items:center;cursor:pointer;padding:0}
   .dk-x svg{width:22px;height:22px}
   /* sections: numbered rows when they are all the sheet shows, a compact row above the microbe list */
@@ -426,9 +429,9 @@ button,a,select,input,label,.dock,.dk-sheet{touch-action:manipulation}
   .dk-secs a .num{width:30px;height:30px;border-radius:50%;background:var(--sunk);display:grid;place-items:center;font:700 .85rem var(--f-mono);flex:none}
   .dk-secs a[aria-current="page"]{background:var(--accent);color:#fff}
   .dk-secs a[aria-current="page"] .num{background:rgba(255,255,255,.25);color:#fff}
-  .has-tray .dk-secs{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;margin:0 -14px;padding:0 14px 8px}
-  .has-tray .dk-secs::-webkit-scrollbar{display:none}
-  .has-tray .dk-secs a{flex:none;min-height:38px;padding:0 12px;border:1px solid var(--line);border-radius:999px;font-size:.88rem}
+  /* Sections: one segmented row of equal buttons that always fits, no scrolling */
+  .has-tray .dk-secs{display:flex;gap:2px;padding:3px;margin:0 0 10px;border:1px solid var(--line);border-radius:14px;background:var(--sunk)}
+  .has-tray .dk-secs a{flex:1 1 auto;justify-content:center;text-align:center;min-height:40px;padding:0 4px;gap:0;border-radius:11px;white-space:nowrap;font-size:clamp(.74rem,3.3vw,.88rem);letter-spacing:-.01em;line-height:1.1}
   .has-tray .dk-secs a .num{display:none}
   .dk-tray{flex:1;min-height:0;display:flex;flex-direction:column}
   .dk-tray:empty{display:none}
@@ -436,13 +439,13 @@ button,a,select,input,label,.dock,.dk-sheet{touch-action:manipulation}
   .dk-tray .tray{position:static;max-height:none;border:0;background:transparent;border-radius:0;flex:1;min-height:0;display:flex;flex-direction:column;margin:0 -14px}
   .dk-tray .tray-h{padding:8px 14px 8px;border-top:1px solid var(--line)}
   .dk-tray .tray ul{display:block;flex:1;min-height:0;max-height:none;overflow-y:auto;overscroll-behavior:contain;padding:4px 8px}
-  .dk-tray .chips{margin:0 -14px;padding:0 14px}
   /* the whole sheet scrolls as one; its title and the search box stay pinned */
   .dk-sheet.has-tray:not([hidden]){display:block;overflow-y:auto;overscroll-behavior:contain;padding-top:0}
   .has-tray .dk-head{position:sticky;top:0;z-index:3;background:var(--surface);padding-top:10px}
   .has-tray .dk-tray,.has-tray .dk-tray .tray{display:block}
   .has-tray .dk-tray .tray ul{overflow:visible;max-height:none}
   .dk-tools{display:flex;gap:8px}
+  @media (max-width:340px){.dk-tools{gap:5px}.dk-tools .dk-x{width:40px;height:40px}}
   #dkFind{display:none}
   .has-tray #dkFind{display:grid}
   @media (prefers-color-scheme:dark){.dk-pri{color:#1A1530}.dk-secs a[aria-current="page"]{color:#1A1530}.dk-secs a[aria-current="page"] .num{color:#1A1530}}
