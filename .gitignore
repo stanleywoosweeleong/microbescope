@@ -1,2 +1,5 @@
 node_modules/
 .DS_Store
+desk-__*.png
+phone-*.png
+undefined/

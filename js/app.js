@@ -182,6 +182,10 @@ applyTheme(THEME, false);
 // another open MicrobeScope window changed the theme: follow it
 addEventListener('storage', e => { if (e.key === 'ms-theme' || e.key === null) { const t = e.newValue; applyTheme(t === 'light' || t === 'dark' ? t : 'auto', false); } });
 
+// How far along a slider is, for the filled part of the track (WebKit has no ::range-progress)
+function rangeFill(el) { if (!el) return; const lo = +el.min || 0, hi = +el.max || 100; el.style.setProperty('--pct', ((el.value - lo) / (hi - lo) * 100).toFixed(1) + '%'); }
+addEventListener('input', e => { if (e.target.type === 'range') rangeFill(e.target); });
+
 /* ---------- Share sheet: QR code, WhatsApp, copy link (as in the Soil Recovery app) ---------- */
 const APP_URL = 'https://stanleywoosweeleong.github.io/microbescope/';
 const SHARE_MSG = 'MicrobeScope: see what farm microbes and crop pathogens look like under the microscope, with sourced facts. Works offline.';
@@ -208,7 +212,10 @@ function closeShare() {
   // opened from the Go to sheet: go back to the sheet, not the page behind it
   if (shareFromSheet && typeof dkSheet === 'function' && !document.getElementById('dock').hidden) { shareFromSheet = false; dkSheet(true); return; }
   shareFromSheet = false;
-  if (shareReturn && shareReturn.focus) shareReturn.focus({ preventScroll: true });
+  // the button that opened Share may have been hidden since (e.g. the dock after a rotate to desktop width)
+  let back = shareReturn;
+  if (!back || !back.isConnected || !back.getClientRects().length) back = [...document.querySelectorAll('[data-share-btn]')].find(b => b.getClientRects().length);
+  if (back && back.focus) back.focus({ preventScroll: true });
 }
 document.querySelectorAll('[data-share-btn]').forEach(b => b.addEventListener('click', openShare));
 document.getElementById('shareClose').addEventListener('click', closeShare);
@@ -312,7 +319,7 @@ function render3D() {
     inst3d = MS3D.mount($('#eyepiece'), mod, { title: '3D model · ' + m.size.split(';')[0], zoom: state.zoom, aria: `A 3D model of ${m.name}` });
     inst3d.m = m;
   }
-  $('#zoomOut').textContent = '×' + state.zoom.toFixed(1); $('#zoom').value = state.zoom;
+  $('#zoomOut').textContent = '×' + state.zoom.toFixed(1); $('#zoom').value = state.zoom; rangeFill($('#zoom'));
   $('#labels').parentElement.hidden = true; $('#stains').parentElement.hidden = true; $('#modeNote').hidden = true; $('#stillWrap').hidden = true; $('#tempWrap').hidden = true;
   $('#cap').innerHTML = `A 3D model of ${m.sci ? `<i>${esc(m.name)}</i>` : esc(m.name)}. ${mod.parts.map(p => esc(p[1])).join('. ')}.${mod.colour ? ' ' + esc(mod.colour) : ''} Drag it, or use the arrow keys, to turn it. Shapes are simplified and parts are not to scale.`;
 }
@@ -324,7 +331,7 @@ function renderEyepiece() {
   if (!state.mode || !d.modes.includes(state.mode)) state.mode = d.modes[0];
   $('#eyepiece').innerHTML = eyepiece(m, v, state.mode, state.zoom, { cls: (state.labels ? '' : 'nolabels') + (state.still ? ' still' : '') });
   $('#zoomOut').textContent = '×' + state.zoom.toFixed(1);
-  $('#zoom').value = state.zoom;
+  $('#zoom').value = state.zoom; rangeFill($('#zoom'));
   // stain buttons
   const seg = $('#stains');
   seg.parentElement.hidden = d.modes.length < 2;
@@ -351,7 +358,7 @@ function renderTemp(moving, d) {
   if (wrap.hidden) return;
   if (state.temp == null) state.temp = T.opt;
   const t = state.temp, st = tempState(t, T);
-  $('#temp').value = t; $('#tempOut').textContent = t + ' °C';
+  $('#temp').value = t; rangeFill($('#temp')); $('#tempOut').textContent = t + ' °C';
   wrap.style.setProperty('--t-col', st.k === 'cold' ? '#4A7FC1' : st.k === 'hot' ? '#C2452D' : st.k === 'best' ? '#3E8E55' : '#B5802A');
   svg.style.setProperty('--sp', Math.max(st.sp, 0.05).toFixed(2));
   svg.classList.toggle('frozen', st.sp === 0);
