@@ -40,7 +40,8 @@ def check(lang, d):
 cc = OpenCC("s2tw")
 # Taiwan usage OpenCC gets wrong (the same fixes as the Soil Recovery app).
 TW_TERMS = {"釐米": "公分", "錶格": "表格", "自制": "自製", "堆制": "堆製", "配制": "配製", "編制": "編製",
-            "核準": "核准", "台南": "臺南"}
+            "核準": "核准", "台南": "臺南",
+            "屏幕": "螢幕", "數碼": "數位", "筆記本電腦": "筆記型電腦"}
 def tw(t):
     for k, v in TW_TERMS.items():
         t = t.replace(k, v)

@@ -353,6 +353,7 @@ function renderEyepiece() {
   const note = NOTES[state.mode];
   $('#modeNote').hidden = !note || d.modes.length < 2;
   $('#modeNote').textContent = note || '';
+  if (state.mode === 'gram' && note) $('#modeNote').insertAdjacentHTML('beforeend', ` <a href="#/about/gram" data-noi18n>${esc(T('What do purple and pink mean?'))}</a>`);
   const moving = /class="u (mv|gl)|an-(grow|flow|pose)/.test(d.field) && (state.mode === 'live' || state.mode === 'natural');
   $('#stillWrap').hidden = !moving;
   renderTemp(moving, d);
@@ -815,6 +816,14 @@ function initMix() {
   $('#mixC').onchange = e => { mix.c = e.target.value; renderMix(); };
 }
 
+/* ---------- About: the 3D microscope runs only while About is open ---------- */
+let scopeInst = null;
+function scope3d(on) {
+  const host = $('#scope3d');
+  if (!on || !host || !window.MS3D) { if (scopeInst) { scopeInst.stop(); scopeInst = null; } return; }
+  if (scopeInst && scopeInst.el.isConnected) return;
+  scopeInst = MS3D.mount(host, MS3D.models.microscope(), { frame: 'box', zoom: 1.3, yaw: -0.6, pitch: -0.3, title: 'Digital light microscope', aria: 'A 3D model of a digital light microscope' });
+}
 /* ---------- Routing ---------- */
 function writeHash() {
   const h = `#/m/${state.m.slug}` + (state.view === '3d' ? '/3d' : state.view !== state.m.views[0].id || (state.mode && state.mode !== drawing(state.m, curView()).modes[0]) ? `/${state.view}` + (state.mode ? `/${state.mode}` : '') : '');
@@ -843,7 +852,13 @@ function route() {
     if (t === 'mix') { if (BY_SLUG[sl] && typeof BY_SLUG[sl].id === 'number') mix.a = BY_SLUG[sl]; if (vw) mix.b = BY_SLUG[vw] && typeof BY_SLUG[vw].id === 'number' ? BY_SLUG[vw] : null; if (md && ADDS.some(x => x[0] === md)) mix.c = md; renderMix(); }
     if (t === 'ruler' && !$('#ruler').firstChild) renderRuler();
     if (t === 'quiz' && !quiz.cur) nextQuiz();
+    if (t === 'about') {
+      // a link such as #/about/gram opens About at that section
+      const sec = sl && document.getElementById('ab-' + sl);
+      if (sec) requestAnimationFrame(() => sec.scrollIntoView({ block: 'start' }));
+    }
   }
+  scope3d(t === 'about');
   dkPaint();
 }
 

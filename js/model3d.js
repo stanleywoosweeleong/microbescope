@@ -28,6 +28,10 @@ const S = (p, r, c, o) => Object.assign({ t: 's', p, r, c: hex(c) }, o);
 const T = (a, b, r, c, o) => Object.assign({ t: 't', a, b, r, c: hex(c) }, o);
 /* a flat leaf from base a to tip b; w is its half-width, sideways, in 3D */
 const LF = (a, b, w, c) => ({ t: 'l', a, b, w, c: hex(c) });
+/* a box: centre p, half-sizes h (x, y, z) */
+const BX = (p, h, c, o) => Object.assign({ t: 'b', p, h, c: hex(c) }, o);
+/* a cylinder with flat ends, from a to b */
+const CY = (a, b, r, c, o) => Object.assign({ t: 'c', a, b, r, c: hex(c) }, o);
 /* a tube along a list of points */
 const path = (pts, r, c, o) => [Object.assign({ t: 'p', pts, rs: pts.map((p, i) => typeof r === 'function' ? r(i / (pts.length - 1)) : r), c: hex(c) }, o)];
 /* a wavy flagellum from p heading along d */
@@ -512,13 +516,62 @@ function modelFor(m, info) {
   return null;
 }
 
+/* ---------- a digital light microscope, for the About page ----------
+   Built y-up and then flipped, because the renderer draws +y downwards. Front (where you sit) is +z. */
+function microscope() {
+  const P = [], dx = 0.5, dy = -1.65, U = p => [p[0] + dx, -(p[1] + dy), p[2]];
+  const bx = (p, h, c, o) => P.push(BX(U(p), h, c, o)), cy = (a, b, r, c, o) => P.push(CY(U(a), U(b), r, c, o));
+  const BODY = '#ECEAE4', DARK = '#2B2B2D', METAL = '#B8BCC2';
+  // base, light and brightness dial
+  bx([0, 0.13, 0.05], [0.72, 0.13, 0.9], BODY);
+  cy([0, 0.26, 0.25], [0, 0.285, 0.25], 0.13, '#F2D35B', { cap: '#FFF4BF' });
+  cy([0.72, 0.13, 0.62], [0.8, 0.13, 0.62], 0.09, DARK);
+  // arm, curving forward at the top
+  bx([0, 1.25, -0.62], [0.2, 1.0, 0.2], BODY);
+  // focus knobs, both sides: big coarse knob, small fine knob outside it
+  [-1, 1].forEach(sd => { cy([sd * 0.2, 1.0, -0.55], [sd * 0.36, 1.0, -0.55], 0.25, DARK); cy([sd * 0.36, 1.0, -0.55], [sd * 0.47, 1.0, -0.55], 0.13, METAL); });
+  // stage, with a slide and a stained smear, and the stage-moving knobs underneath on the right
+  bx([0, 1.36, 0.2], [0.6, 0.05, 0.55], DARK);
+  bx([0, 1.425, 0.25], [0.4, 0.014, 0.14], '#CFE6F2', { glass: true, zb: 0.02 });
+  P.push(S(U([0, 1.445, 0.25]), 0.045, '#7552B0'));
+  cy([0.48, 1.31, 0.58], [0.48, 0.92, 0.58], 0.05, METAL); cy([0.48, 1.0, 0.58], [0.48, 0.92, 0.58], 0.08, DARK);
+  // condenser under the stage, with its iris lever
+  cy([0, 1.31, 0.25], [0, 1.02, 0.25], 0.15, DARK);
+  P.push(T(U([0.13, 1.12, 0.25]), U([0.32, 1.12, 0.42]), 0.022, METAL));
+  // head, nosepiece and objectives
+  bx([0, 2.45, -0.15], [0.3, 0.2, 0.5], BODY);
+  const nc = [0, 2.2, 0.1];
+  cy([nc[0], 2.25, nc[2]], [nc[0], 2.1, nc[2]], 0.27, METAL);
+  [['#4C8FD0', 0], ['#E2B93B', 1.57], ['#D2504A', 3.14], ['#F4F2EC', 4.71]].forEach(([band, a], i) => {
+    const off = [Math.sin(a) * 0.15, 0, Math.cos(a) * 0.15], top = [nc[0] + off[0], 2.1, nc[2] + off[2]];
+    const d = i === 0 ? [0, -1, 0] : nrm([Math.sin(a) * 0.35, -1, Math.cos(a) * 0.35]), L = i === 0 ? 0.48 : 0.36 - i * 0.03;
+    const end = add(top, mul(d, L));
+    cy(top, end, 0.07, METAL);
+    cy(add(top, mul(d, L * 0.55)), add(top, mul(d, L * 0.62)), 0.073, band);
+  });
+  // two eyepieces leaning towards you, and the camera port straight up
+  [-1, 1].forEach(sd => cy([sd * 0.13, 2.62, 0.15], add([sd * 0.13, 2.62, 0.15], mul(nrm([0, 0.62, 0.78]), 0.62)), 0.075, DARK));
+  cy([0, 2.62, -0.35], [0, 3.0, -0.35], 0.09, METAL);
+  bx([0, 3.16, -0.35], [0.2, 0.16, 0.2], DARK);
+  // cable to a screen on its own stand, showing the live picture
+  const sx = -1.4;
+  P.push(...path([[-0.2, 3.18, -0.35], [-0.55, 3.25, -0.4], [-0.95, 3.0, -0.25], [sx + 0.2, 2.62, -0.06]].map(U), 0.022, '#3A3A3A'));
+  bx([sx, 2.4, -0.02], [0.5, 0.34, 0.03], DARK);
+  bx([sx, 2.4, 0.015], [0.45, 0.29, 0.006], '#F1ECF6', { zb: 0.05 });
+  [[-0.2, 0.1, 0.5], [0.05, 0.12, -0.3], [0.22, -0.08, 0.9], [-0.1, -0.12, 0.2], [0.3, 0.15, 0.1]].forEach(([x, y, a]) => P.push(T(U([sx + x - Math.cos(a) * 0.06, 2.4 + y - Math.sin(a) * 0.06, 0.03]), U([sx + x + Math.cos(a) * 0.06, 2.4 + y + Math.sin(a) * 0.06, 0.03]), 0.022, '#7552B0', { zb: 0.1 })));
+  cy([sx, 2.06, -0.04], [sx, 0.06, -0.04], 0.045, METAL);
+  bx([sx, 0.03, -0.04], [0.3, 0.03, 0.22], DARK);
+  return { prims: P, parts: [] };
+}
+M.microscope = microscope;
+
 /* ---------- renderer ---------- */
 function mount(host, model, opt) {
   const reduce = global.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
   host.innerHTML = `<canvas class="m3d" tabindex="0" role="img" aria-label="${(opt.aria || '3D model').replace(/"/g, '&quot;')}. Drag or use the arrow keys to turn it."></canvas>`;
   const cv = host.firstChild, ctx = cv.getContext('2d');
   // fit the model into the field
-  let maxr = 0; model.prims.forEach(q => { if (q.t === 's') maxr = Math.max(maxr, len(q.p) + q.r); else if (q.t === 'l') maxr = Math.max(maxr, len(q.a), len(q.b) + len(q.w) * 0.3); else if (q.t === 'p') q.pts.forEach((p, i) => { maxr = Math.max(maxr, len(p) + q.rs[i]); }); else maxr = Math.max(maxr, len(q.a) + q.r, len(q.b) + q.r); });
+  let maxr = 0; model.prims.forEach(q => { if (q.t === 's') maxr = Math.max(maxr, len(q.p) + q.r); else if (q.t === 'l') maxr = Math.max(maxr, len(q.a), len(q.b) + len(q.w) * 0.3); else if (q.t === 'p') q.pts.forEach((p, i) => { maxr = Math.max(maxr, len(p) + q.rs[i]); }); else if (q.t === 'b') maxr = Math.max(maxr, len(q.p) + len(q.h)); else maxr = Math.max(maxr, len(q.a) + q.r, len(q.b) + q.r); });
   let yaw = opt.yaw == null ? 0.6 : opt.yaw, pitch = opt.pitch == null ? -0.35 : opt.pitch, zoom = opt.zoom || 1, raf = 0, dragging = false, last = null, alive = true, idle = 0;
   const W = 340, H = 284, CX = 170, CY = 140, RF = 124;
   function size() { const dpr = Math.min(2, global.devicePixelRatio || 1), w = cv.clientWidth || W; cv.width = Math.round(w * dpr); cv.height = Math.round(w * H / W * dpr); }
@@ -526,14 +579,18 @@ function mount(host, model, opt) {
     const k = cv.width / W; ctx.setTransform(k, 0, 0, k, 0, 0);
     ctx.clearRect(0, 0, W, H);
     ctx.fillStyle = '#1E1A16'; ctx.beginPath(); ctx.roundRect ? ctx.roundRect(0, 0, W, H, 10) : ctx.rect(0, 0, W, H); ctx.fill();
-    ctx.fillStyle = '#3A332B'; ctx.beginPath(); ctx.arc(CX, CY, RF + 6, 0, TAU); ctx.fill();
-    const bg = ctx.createRadialGradient(CX - 30, CY - 40, 10, CX, CY, RF); bg.addColorStop(0, '#34404B'); bg.addColorStop(1, '#151B21');
-    ctx.save(); ctx.beginPath(); ctx.arc(CX, CY, RF, 0, TAU); ctx.clip(); ctx.fillStyle = bg; ctx.fillRect(0, 0, W, H);
-    const sc = RF * 0.86 / maxr * zoom, cy = Math.cos(yaw), sy = Math.sin(yaw), cp = Math.cos(pitch), sp = Math.sin(pitch);
+    const box = opt.frame === 'box';
+    if (!box) { ctx.fillStyle = '#3A332B'; ctx.beginPath(); ctx.arc(CX, CY, RF + 6, 0, TAU); ctx.fill(); }
+    const bg = box ? ctx.createRadialGradient(CX, CY - 30, 20, CX, CY, W * 0.62) : ctx.createRadialGradient(CX - 30, CY - 40, 10, CX, CY, RF); bg.addColorStop(0, '#34404B'); bg.addColorStop(1, '#151B21');
+    ctx.save(); ctx.beginPath(); if (box) { if (ctx.roundRect) ctx.roundRect(4, 4, W - 8, H - 8, 8); else ctx.rect(4, 4, W - 8, H - 8); } else ctx.arc(CX, CY, RF, 0, TAU); ctx.clip(); ctx.fillStyle = bg; ctx.fillRect(0, 0, W, H);
+    const sc = (box ? RF * 0.98 : RF * 0.86) / maxr * zoom, cy = Math.cos(yaw), sy = Math.sin(yaw), cp = Math.cos(pitch), sp = Math.sin(pitch);
     const rot = p => { const x = p[0] * cy + p[2] * sy, z0 = -p[0] * sy + p[2] * cy; return [x, p[1] * cp - z0 * sp, p[1] * sp + z0 * cp]; };
     const tf = p => { const [x, y, z] = rot(p), f = 6 / (6 - z / maxr); return [CX + x * sc * f, CY + y * sc * f, z / maxr, f]; };
     const items = model.prims.map(q => { if (q.t === 's') { const P = tf(q.p); return { q, P, z: P[2] }; } if (q.t === 'l') { const m = mul(add(q.a, q.b), 0.5), A = tf(q.a), B = tf(q.b), L = tf(add(m, q.w)), R = tf(sub(m, q.w)), nz = Math.abs(rot(nrm(cross(sub(q.b, q.a), q.w)))[2]); return { q, A, B, L, R, nz, z: (A[2] + B[2]) / 2 }; }
-      if (q.t === 'p') { const Ps = q.pts.map(tf); return { q, Ps, z: Ps.reduce((a, p) => a + p[2], 0) / Ps.length }; } const A = tf(q.a), B = tf(q.b); return { q, A, B, z: (A[2] + B[2]) / 2 }; });
+      if (q.t === 'p') { const Ps = q.pts.map(tf); return { q, Ps, z: Ps.reduce((a, p) => a + p[2], 0) / Ps.length }; }
+      if (q.t === 'b') { const P = tf(q.p); return { q, z: P[2] + (q.zb || 0) }; }
+      if (q.t === 'c') { const A = tf(q.a), B = tf(q.b); return { q, A, B, z: (A[2] + B[2]) / 2 + (q.zb || 0) }; }
+      const A = tf(q.a), B = tf(q.b); return { q, A, B, z: (A[2] + B[2]) / 2 }; });
     items.sort((a, b) => a.z - b.z);
     items.forEach(it => {
       const q = it.q, fog = Math.max(0, Math.min(0.45, (0.4 - it.z) * 0.32)), base = mixc(q.c, BG, fog);
@@ -549,6 +606,31 @@ function mount(host, model, opt) {
         ctx.fillStyle = css(col); ctx.strokeStyle = css(mixc(col, BLACK, 0.35)); ctx.lineWidth = 0.8;
         ctx.beginPath(); ctx.moveTo(A[0], A[1]); ctx.quadraticCurveTo(2 * L[0] - mx, 2 * L[1] - my, B[0], B[1]); ctx.quadraticCurveTo(2 * R[0] - mx, 2 * R[1] - my, A[0], A[1]); ctx.fill(); ctx.stroke();
         ctx.strokeStyle = css(mixc(col, WHITE, 0.25)); ctx.lineWidth = 0.7; ctx.beginPath(); ctx.moveTo(A[0], A[1]); ctx.lineTo(B[0], B[1]); ctx.stroke();
+      } else if (q.t === 'b') {
+        // box: draw the faces that face you, lit from the top left
+        const [hx, hy, hz] = q.h, c0 = q.p;
+        const faces = [[[1, 0, 0], [0, 1, 0], [0, 0, 1], hx, hy, hz], [[-1, 0, 0], [0, 1, 0], [0, 0, 1], hx, hy, hz], [[0, 1, 0], [1, 0, 0], [0, 0, 1], hy, hx, hz], [[0, -1, 0], [1, 0, 0], [0, 0, 1], hy, hx, hz], [[0, 0, 1], [1, 0, 0], [0, 1, 0], hz, hx, hy], [[0, 0, -1], [1, 0, 0], [0, 1, 0], hz, hx, hy]];
+        faces.forEach(([n, u, v, dn, du, dv]) => {
+          const rn = rot(n); if (rn[2] <= 0.001) return;
+          const ctr = add(c0, mul(n, dn)), pts = [[1, 1], [1, -1], [-1, -1], [-1, 1]].map(([a, b]) => tf(add(ctr, add(mul(u, a * du), mul(v, b * dv)))));
+          const lit = 0.55 * rn[2] - 0.35 * rn[1] - 0.15 * rn[0], col = lit > 0.3 ? mixc(base, WHITE, Math.min(0.35, (lit - 0.3) * 0.6)) : mixc(base, BLACK, Math.min(0.5, (0.3 - lit) * 0.7));
+          ctx.fillStyle = css(col, q.glass ? 0.6 : 1); ctx.strokeStyle = css(mixc(col, BLACK, 0.3)); ctx.lineWidth = 0.6; ctx.lineJoin = 'round';
+          ctx.beginPath(); pts.forEach((P, i) => i ? ctx.lineTo(P[0], P[1]) : ctx.moveTo(P[0], P[1])); ctx.closePath(); ctx.fill(); ctx.stroke();
+        });
+      } else if (q.t === 'c') {
+        // cylinder: the outline of both rims, shaded across, then the end that faces you
+        const ax = sub(q.b, q.a), [, u, v] = basis(ax), N = 18, rim = (c) => Array.from({ length: N }, (_, i) => tf(add(c, add(mul(u, Math.cos(i / N * TAU) * q.r), mul(v, Math.sin(i / N * TAU) * q.r)))));
+        const RA = rim(q.a), RB = rim(q.b), hull = (P) => { P = P.slice().sort((a, b) => a[0] - b[0] || a[1] - b[1]); const cr = (o, a, b) => (a[0] - o[0]) * (b[1] - o[1]) - (a[1] - o[1]) * (b[0] - o[0]); const lo = [], hi = []; for (const p of P) { while (lo.length > 1 && cr(lo[lo.length - 2], lo[lo.length - 1], p) <= 0) lo.pop(); lo.push(p); } for (const p of P.slice().reverse()) { while (hi.length > 1 && cr(hi[hi.length - 2], hi[hi.length - 1], p) <= 0) hi.pop(); hi.push(p); } return lo.slice(0, -1).concat(hi.slice(0, -1)); };
+        const H = hull(RA.concat(RB)), [x1, y1] = it.A, [x2, y2] = it.B; let px = -(y2 - y1), py = x2 - x1; const pl = Math.hypot(px, py) || 1; px /= pl; py /= pl;
+        const rr = Math.max(...RA.map(P => Math.hypot(P[0] - x1, P[1] - y1)));
+        const g = ctx.createLinearGradient((x1 + x2) / 2 - px * rr, (y1 + y2) / 2 - py * rr, (x1 + x2) / 2 + px * rr, (y1 + y2) / 2 + py * rr);
+        const lightSide = px * -0.6 + py * -0.8 > 0;
+        g.addColorStop(0, css(mixc(base, lightSide ? WHITE : BLACK, lightSide ? 0.3 : 0.45), q.glass ? 0.6 : 1)); g.addColorStop(0.45, css(base, q.glass ? 0.6 : 1)); g.addColorStop(1, css(mixc(base, lightSide ? BLACK : WHITE, lightSide ? 0.45 : 0.3), q.glass ? 0.6 : 1));
+        ctx.fillStyle = g; ctx.beginPath(); H.forEach((P, i) => i ? ctx.lineTo(P[0], P[1]) : ctx.moveTo(P[0], P[1])); ctx.closePath(); ctx.fill();
+        const nA = rot(nrm(mul(ax, -1))), endB = nA[2] < 0, R = endB ? RB : RA, nz = Math.abs(nA[2]);
+        const capc = q.cap ? hex(q.cap) : mixc(base, WHITE, 0.12 + nz * 0.15);
+        ctx.fillStyle = css(mixc(capc, BG, fog), q.glass ? 0.7 : 1); ctx.strokeStyle = css(mixc(base, BLACK, 0.35)); ctx.lineWidth = 0.6;
+        ctx.beginPath(); R.forEach((P, i) => i ? ctx.lineTo(P[0], P[1]) : ctx.moveTo(P[0], P[1])); ctx.closePath(); ctx.fill(); ctx.stroke();
       } else if (q.t === 'p') {
         // a whole thread in three passes, so its joints do not show
         ctx.lineCap = 'round'; ctx.lineJoin = 'round';
@@ -569,11 +651,13 @@ function mount(host, model, opt) {
         ctx.strokeStyle = css(mixc(base, WHITE, 0.45)); ctx.lineWidth = w * 0.26; ctx.beginPath(); ctx.moveTo(x1 - w * 0.2, y1 - w * 0.22); ctx.lineTo(x2 - w * 0.2, y2 - w * 0.22); ctx.stroke();
       }
     });
-    const vg = ctx.createRadialGradient(CX, CY, RF * 0.78, CX, CY, RF); vg.addColorStop(0, 'rgba(0,0,0,0)'); vg.addColorStop(1, 'rgba(0,0,0,.38)'); ctx.fillStyle = vg; ctx.fillRect(0, 0, W, H);
+    if (!box) { const vg = ctx.createRadialGradient(CX, CY, RF * 0.78, CX, CY, RF); vg.addColorStop(0, 'rgba(0,0,0,0)'); vg.addColorStop(1, 'rgba(0,0,0,.38)'); ctx.fillStyle = vg; ctx.fillRect(0, 0, W, H); }
     ctx.restore();
     const pill = (t, y, font) => { ctx.font = font; const tw = ctx.measureText(t).width + 18; ctx.fillStyle = 'rgba(30,26,22,.82)'; ctx.beginPath(); ctx.roundRect ? ctx.roundRect(CX - tw / 2, y - 12, tw, 17, 8.5) : ctx.rect(CX - tw / 2, y - 12, tw, 17); ctx.fill(); ctx.fillStyle = '#F3ECE1'; ctx.textAlign = 'center'; ctx.fillText(t, CX, y + 1); };
-    pill(opt.title || '3D model', 18, '700 9.5px ui-monospace, Menlo, monospace');
-    pill(reduce ? 'Drag to turn' : 'Drag to turn · it turns by itself', 262, '600 9.5px system-ui, sans-serif');
+    // canvas text is not in the page, so translate it here; the title is split at ' · ' so each piece is translated once
+    const tr = t => global.MSI18N ? global.MSI18N.T(t) : t;
+    pill((opt.title || '3D model').split(' · ').map((t, i) => i ? t : tr(t)).join(' · '), 18, '700 9.5px ui-monospace, Menlo, monospace');
+    pill(tr(reduce ? 'Drag to turn' : 'Drag to turn · it turns by itself'), 262, '600 9.5px system-ui, sans-serif');
   }
   function frame() {
     if (!alive || !cv.isConnected) { alive = false; return; }

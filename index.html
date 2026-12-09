@@ -170,6 +170,141 @@
         <li>Use ← and → to step through the slides.</li>
         <li>On a phone or tablet, the bar at the bottom shows where you are. Tap it to pick another microbe or section; the arrows step to the previous or next one.</li>
       </ul>
+      <h3 id="ab-scope">Inside a modern microscope</h3>
+      <p>The pictures in this app are what you see through a <b>light microscope</b>: light shines up through a thin, stained sample on a glass slide, and two sets of lenses magnify it. A modern one usually has a camera too, so the picture can be shown on a screen, shared and saved.</p>
+      <figure class="scope-fig">
+        <svg class="scope2d" viewBox="0 0 400 300" role="img" aria-label="Drawing of a digital light microscope from the side, with its 12 main parts numbered" xmlns="http://www.w3.org/2000/svg">
+          <defs><linearGradient id="sgLight" x1="0" y1="1" x2="0" y2="0"><stop offset="0" stop-color="#F2D35B" stop-opacity=".9"/><stop offset="1" stop-color="#F2D35B" stop-opacity="0"/></linearGradient></defs>
+          <!-- screen on a stand, with a cable from the camera -->
+          <path class="sc-cable" d="M226 47 C 190 30, 150 40, 112 66"/>
+          <rect class="sc-dark" x="18" y="42" width="96" height="66" rx="4"/>
+          <rect class="sc-glass" x="23" y="47" width="86" height="56" rx="2"/>
+          <g class="sc-cells"><rect x="40" y="62" width="16" height="5" rx="2.5" transform="rotate(-20 48 64)"/><rect x="66" y="78" width="16" height="5" rx="2.5" transform="rotate(25 74 80)"/><rect x="84" y="58" width="14" height="5" rx="2.5"/><rect x="46" y="86" width="15" height="5" rx="2.5" transform="rotate(10 53 88)"/></g>
+          <rect class="sc-metal" x="62" y="108" width="8" height="164" />
+          <rect class="sc-dark" x="40" y="270" width="52" height="8" rx="2"/>
+          <!-- light path -->
+          <rect x="245" y="150" width="10" height="110" fill="url(#sgLight)"/>
+          <!-- base -->
+          <rect class="sc-body" x="130" y="258" width="200" height="26" rx="7"/>
+          <ellipse cx="250" cy="259" rx="14" ry="3.5" fill="#F2D35B" stroke="#B8962A" stroke-width="1"/>
+          <circle class="sc-dark" cx="318" cy="271" r="6"/>
+          <!-- arm -->
+          <path class="sc-body" d="M146 258 L178 258 L180 150 Q182 118 206 104 L196 86 Q150 100 148 150 Z"/>
+          <!-- focus knobs -->
+          <circle class="sc-dark" cx="166" cy="206" r="15"/><circle class="sc-metal" cx="166" cy="206" r="7"/>
+          <!-- stage, slide, stage knobs -->
+          <rect class="sc-dark" x="176" y="176" width="150" height="11" rx="2"/>
+          <rect class="sc-glass2" x="218" y="171" width="70" height="5" rx="1"/>
+          <ellipse cx="250" cy="173" rx="7" ry="1.8" fill="#7552B0"/>
+          <rect class="sc-metal" x="300" y="187" width="5" height="26"/><rect class="sc-dark" x="296" y="205" width="13" height="10" rx="3"/>
+          <!-- condenser and iris lever -->
+          <rect class="sc-dark" x="238" y="189" width="24" height="24" rx="2"/>
+          <path class="sc-lever" d="M262 205 L276 210"/>
+          <!-- head -->
+          <rect class="sc-body" x="196" y="86" width="104" height="30" rx="6"/>
+          <!-- nosepiece and objectives -->
+          <path class="sc-metal" d="M226 116 L274 116 L268 128 L232 128 Z"/>
+          <rect class="sc-metal" x="244" y="128" width="12" height="28" rx="2"/><rect x="244" y="142" width="12" height="4" fill="#4C8FD0"/>
+          <rect class="sc-metal" x="226" y="126" width="11" height="22" rx="2" transform="rotate(22 231 127)"/><rect x="226" y="137" width="11" height="3.5" fill="#E2B93B" transform="rotate(22 231 127)"/>
+          <rect class="sc-metal" x="263" y="126" width="11" height="20" rx="2" transform="rotate(-22 268 127)"/><rect x="263" y="136" width="11" height="3.5" fill="#D2504A" transform="rotate(-22 268 127)"/>
+          <!-- eyepieces, leaning towards you -->
+          <rect class="sc-dark" x="270" y="44" width="15" height="52" rx="3" transform="rotate(38 277 92)"/>
+          <rect class="sc-metal" x="268" y="40" width="19" height="7" rx="2" transform="rotate(38 277 92)"/>
+          <!-- camera port and camera -->
+          <rect class="sc-metal" x="231" y="62" width="14" height="26"/>
+          <rect class="sc-dark" x="220" y="34" width="36" height="28" rx="4"/>
+          <circle cx="249" cy="41" r="2" fill="#6FCF6F"/>
+          <!-- numbered callouts -->
+          <g class="sc-lead">
+            <path d="M318 32 L311 56"/><path d="M200 26 L220 40"/><path d="M28 30 L34 44"/><path d="M318 112 L300 104"/>
+            <path d="M296 142 L270 138"/><path d="M350 182 L326 182"/><path d="M292 222 L262 206"/><path d="M218 246 L240 258"/>
+            <path d="M126 198 L151 204"/><path d="M128 150 L150 150"/><path d="M118 278 L130 274"/><path d="M350 270 L324 271"/>
+          </g>
+          <g class="sc-num">
+            <circle cx="318" cy="26" r="9"/><text x="318" y="30">1</text>
+            <circle cx="194" cy="22" r="9"/><text x="194" y="26">2</text>
+            <circle cx="26" cy="24" r="9"/><text x="26" y="28">3</text>
+            <circle cx="326" cy="114" r="9"/><text x="326" y="118">4</text>
+            <circle cx="304" cy="144" r="9"/><text x="304" y="148">5</text>
+            <circle cx="358" cy="182" r="9"/><text x="358" y="186">6</text>
+            <circle cx="300" cy="226" r="9"/><text x="300" y="230">7</text>
+            <circle cx="210" cy="242" r="9"/><text x="210" y="246">8</text>
+            <circle cx="118" cy="196" r="9"/><text x="118" y="200">9</text>
+            <circle cx="120" cy="150" r="9"/><text x="120" y="154">10</text>
+            <circle cx="110" cy="282" r="9"/><text x="110" y="286">11</text>
+            <circle cx="358" cy="270" r="9"/><text x="358" y="274">12</text>
+          </g>
+        </svg>
+        <div class="scope3d" id="scope3d"></div>
+        <figcaption class="small-note">Left: the parts, numbered. Right: a 3D model to turn round; drag it, or use the arrow keys. Shapes are simplified.</figcaption>
+      </figure>
+      <ol class="scope-parts">
+        <li><b>Eyepieces.</b> The lenses you look into. Each one usually magnifies 10 times.</li>
+        <li><b>Camera.</b> Sends the picture to a screen, so several people can look at once and you can save photos.</li>
+        <li><b>Screen.</b> A monitor, laptop or tablet showing the live picture.</li>
+        <li><b>Head.</b> Splits the light between the eyepieces and the camera.</li>
+        <li><b>Objectives on a turning nosepiece.</b> Usually 4×, 10×, 40× and 100×; turn the nosepiece to change. The 100× lens needs a drop of immersion oil on the slide.</li>
+        <li><b>Stage.</b> Holds the slide. Two knobs underneath slide it left and right, forward and back.</li>
+        <li><b>Condenser.</b> Gathers the light onto the sample. Its iris (diaphragm) sets the contrast.</li>
+        <li><b>LED light.</b> Shines up through the slide from below.</li>
+        <li><b>Focus knobs.</b> The big coarse knob moves the stage quickly; the small fine knob makes the picture sharp.</li>
+        <li><b>Arm.</b> Carry the microscope by its arm, with your other hand under the base.</li>
+        <li><b>Base.</b> Heavy, so the microscope does not tip over.</li>
+        <li><b>Brightness dial.</b> Sets how bright the LED is.</li>
+      </ol>
+      <p><b>How much it magnifies:</b> multiply the eyepiece by the objective. A 10× eyepiece with the 100× oil objective gives 1000×, enough to see the shape of a bacterium about 1 µm long. A light microscope cannot show details much smaller than about 0.2 µm, so viruses need an electron microscope.</p>
+
+      <h3 id="ab-gram">What purple and pink mean: the Gram stain</h3>
+      <p>Purple and pink have nothing to do with whether a microbe is good or bad. They only show what kind of cell wall a bacterium has. There are helpful and harmful bacteria in both colours.</p>
+      <p>The Gram stain is the most common first test for bacteria. Hans Christian Gram worked it out in 1884. Bacteria are almost see-through under a microscope, so the stain gives them colour in four steps:</p>
+      <figure class="gram-fig">
+        <svg class="gram-steps" viewBox="0 0 400 112" role="img" aria-label="Four steps of the Gram stain. Top row, a thick-walled bacterium: purple, purple, still purple, purple. Bottom row, a thin-walled bacterium: purple, purple, colourless, pink." xmlns="http://www.w3.org/2000/svg">
+          <g class="gs-num"><circle cx="50" cy="12" r="9"/><text x="50" y="16">1</text><circle cx="150" cy="12" r="9"/><text x="150" y="16">2</text><circle cx="250" cy="12" r="9"/><text x="250" y="16">3</text><circle cx="350" cy="12" r="9"/><text x="350" y="16">4</text></g>
+          <g class="gs-arrow"><path d="M88 66 L112 66 M106 61 L112 66 L106 71"/><path d="M188 66 L212 66 M206 61 L212 66 L206 71"/><path d="M288 66 L312 66 M306 61 L312 66 L306 71"/></g>
+          <!-- thick wall (Gram-positive) -->
+          <rect x="22" y="34" width="56" height="22" rx="11" fill="#7552B0" stroke="#3E2A66" stroke-width="5"/>
+          <rect x="122" y="34" width="56" height="22" rx="11" fill="#4E3590" stroke="#2C1D4A" stroke-width="5"/>
+          <rect x="222" y="34" width="56" height="22" rx="11" fill="#4E3590" stroke="#2C1D4A" stroke-width="5"/>
+          <rect x="322" y="34" width="56" height="22" rx="11" fill="#4E3590" stroke="#2C1D4A" stroke-width="5"/>
+          <!-- thin wall plus outer skin (Gram-negative) -->
+          <rect x="22" y="80" width="56" height="22" rx="11" fill="#7552B0" stroke="#3E2A66" stroke-width="1.5"/><rect x="19" y="77" width="62" height="28" rx="14" fill="none" stroke="#3E2A66" stroke-width="1"/>
+          <rect x="122" y="80" width="56" height="22" rx="11" fill="#4E3590" stroke="#2C1D4A" stroke-width="1.5"/><rect x="119" y="77" width="62" height="28" rx="14" fill="none" stroke="#2C1D4A" stroke-width="1"/>
+          <rect class="gs-clear" x="222" y="80" width="56" height="22" rx="11" stroke-width="1.5"/><rect class="gs-clear-o" x="219" y="77" width="62" height="28" rx="14" fill="none" stroke-width="1"/>
+          <rect x="322" y="80" width="56" height="22" rx="11" fill="#D2577F" stroke="#8E2F50" stroke-width="1.5"/><rect x="319" y="77" width="62" height="28" rx="14" fill="none" stroke="#8E2F50" stroke-width="1"/>
+        </svg>
+        <figcaption class="small-note">Top row: a bacterium with a thick wall. Bottom row: one with a thin wall and an outer skin.</figcaption>
+      </figure>
+      <ol>
+        <li>A <b>purple dye</b> (crystal violet) colours every cell.</li>
+        <li><b>Iodine</b> locks the purple dye inside the cells.</li>
+        <li><b>Alcohol</b> washes over the slide. This is the step that sorts them. Bacteria with a <b>thick cell wall</b> hold on to the purple: these are <b>Gram-positive</b>. Bacteria with a <b>thin wall and an extra outer skin</b> lose the purple and turn colourless: these are <b>Gram-negative</b>.</li>
+        <li>A <b>pink dye</b> (safranin) colours the cells that lost the purple, so they show up pink.</li>
+      </ol>
+      <div class="gram-cards">
+        <div class="gram-card gc-pos">
+          <h4>Purple: Gram-positive</h4>
+          <p><b>Helpful on the farm:</b> <a href="#/m/bacillus-subtilis"><i>Bacillus subtilis</i></a>, <a href="#/m/bacillus-amyloliquefaciens"><i>Bacillus amyloliquefaciens</i></a>, <a href="#/m/streptomyces-lydicus"><i>Streptomyces lydicus</i></a></p>
+          <p><b>Harmful to crops:</b> <a href="#/m/clavibacter-michiganensis"><i>Clavibacter michiganensis</i></a> (bacterial canker of tomato), <a href="#/m/streptomyces-scabiei"><i>Streptomyces scabiei</i></a> (potato common scab)</p>
+        </div>
+        <div class="gram-card gc-neg">
+          <h4>Pink: Gram-negative</h4>
+          <p><b>Helpful on the farm:</b> <a href="#/m/rhizobium-leguminosarum"><i>Rhizobium leguminosarum</i></a> (feeds legumes nitrogen), <a href="#/m/azospirillum-brasilense"><i>Azospirillum brasilense</i></a>, <a href="#/m/pseudomonas-fluorescens"><i>Pseudomonas fluorescens</i></a></p>
+          <p><b>Harmful to crops:</b> <a href="#/m/ralstonia-solanacearum"><i>Ralstonia solanacearum</i></a> (bacterial wilt), <a href="#/m/xanthomonas-oryzae-pv-oryzae"><i>Xanthomonas oryzae</i> pv. <i>oryzae</i></a> (bacterial leaf blight of rice), <a href="#/m/pectobacterium-spp"><i>Pectobacterium</i></a> (soft rot)</p>
+        </div>
+      </div>
+      <p>To see whether a microbe is helpful, look at the label above its name in the microscope ("Beneficial" or "Crop pathogen"), not at the stain colour.</p>
+      <h4>Why it matters</h4>
+      <ul>
+        <li><b>It is fast and cheap.</b> In about 5 minutes a lab can see the shape (rods, balls, chains) and the wall type. That narrows down an unknown bacterium a lot.</li>
+        <li><b>It hints at how tough a microbe is.</b> Many purple <i>Bacillus</i> species form spores, which survive drying, heat and storage. That is why so many shelf-stable bio-products are <i>Bacillus</i>. Many pink bacteria, such as <i>Rhizobium</i> and <i>Azospirillum</i>, do not form spores and are more delicate: keep those products cool and out of the sun, and use them before the expiry date.</li>
+        <li><b>It guides doctors and vets.</b> Some antibiotics work much better on one wall type than the other. That is the main reason it is taught everywhere.</li>
+      </ul>
+      <h4>Its limits</h4>
+      <ul>
+        <li>The Gram stain is for <b>bacteria</b>. Fungi such as <i>Trichoderma</i> are not sorted this way. Yeasts usually stain purple, but that does not make them Gram-positive bacteria.</li>
+        <li>Old cultures can stain unevenly. Some Gram-positive cells look partly pink as they age, which labs call "Gram-variable".</li>
+      </ul>
+      <p>In the microscope, choose <b>Gram stain</b> under "Stain" on any bacterium to see its colour and shape.</p>
       <h3>Where it comes from</h3>
       <ul>
         <li data-i18n-unit>The drawings started as the "Under the microscope" picture in the <a href="https://stanleywoosweeleong.github.io/soilimprovement/" rel="noopener">Soil Recovery</a> app (AMF, PSB, <i>Bacillus</i>, <i>Rhizobium</i> and <i>Trichoderma</i>), and were extended in the same style to every microbe.</li>
