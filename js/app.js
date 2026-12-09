@@ -180,6 +180,41 @@ document.querySelectorAll('[data-theme-btn]').forEach(b => b.addEventListener('c
 }));
 applyTheme(THEME, false);
 
+/* ---------- Share sheet: QR code, WhatsApp, copy link (as in the Soil Recovery app) ---------- */
+const APP_URL = 'https://stanleywoosweeleong.github.io/microbescope/';
+const SHARE_MSG = 'MicrobeScope: see what farm microbes and crop pathogens look like under the microscope, with sourced facts. Works offline.';
+let shareReturn = null;
+const shareParts = () => [...document.querySelectorAll('header.top, main, footer, #dock, #dkSheet, #dkBack')];
+function setShareStatus(msg, err) { const st = document.getElementById('shareStatus'); st.classList.toggle('err', !!err); st.textContent = msg; }
+function openShare() {
+  const sh = document.getElementById('dkSheet');
+  shareReturn = sh && !sh.hidden ? document.getElementById('dkWhere') : document.activeElement;
+  if (sh && !sh.hidden && typeof dkSheet === 'function') dkSheet(false);
+  document.getElementById('shareWa').href = 'https://wa.me/?text=' + encodeURIComponent(SHARE_MSG + ' ' + APP_URL);
+  let canNative = false; try { canNative = !!navigator.share && window.top === window; } catch (e) {}
+  document.getElementById('shareMore').hidden = !canNative; setShareStatus('');
+  const tip = document.getElementById('dkTip'); if (tip) tip.hidden = true;
+  shareParts().forEach(el => { el.dataset.shareInert = el.inert ? '1' : ''; el.inert = true; });
+  document.getElementById('shareDlg').hidden = false;
+  setTimeout(() => document.getElementById('shareClose').focus(), 30);
+}
+function closeShare() {
+  const d = document.getElementById('shareDlg'); if (d.hidden) return; d.hidden = true;
+  shareParts().forEach(el => { el.inert = el.dataset.shareInert === '1'; delete el.dataset.shareInert; });
+  if (shareReturn && shareReturn.focus) shareReturn.focus({ preventScroll: true });
+}
+document.querySelectorAll('[data-share-btn]').forEach(b => b.addEventListener('click', openShare));
+document.getElementById('shareClose').addEventListener('click', closeShare);
+document.getElementById('shareDlg').addEventListener('click', e => { if (e.target.id === 'shareDlg') closeShare(); });
+document.addEventListener('keydown', e => { if (e.key === 'Escape' && !document.getElementById('shareDlg').hidden) { e.stopImmediatePropagation(); closeShare(); } }, true);
+document.getElementById('shareCopy').addEventListener('click', () => {
+  const el = document.getElementById('shareUrl');
+  const fallback = () => { el.focus(); const r = document.createRange(); r.selectNodeContents(el); const sel = getSelection(); sel.removeAllRanges(); sel.addRange(r); let ok = false; try { ok = document.execCommand('copy'); } catch (e) {}
+    setShareStatus(ok ? 'Link copied' : "Couldn't copy automatically. The link is selected; copy it from there.", !ok); };
+  try { navigator.clipboard.writeText(APP_URL).then(() => setShareStatus('Link copied'), fallback); } catch (e) { fallback(); }
+});
+document.getElementById('shareMore').addEventListener('click', () => { navigator.share({ title: 'MicrobeScope', text: SHARE_MSG, url: APP_URL }).catch(() => {}); });
+
 /* ---------- Slide tray ---------- */
 const KINDS = [['all', 'All'], ['bacterium', 'Bacteria'], ['actino', 'Actinomycetes'], ['fungus', 'Fungi'], ['yeast', 'Yeasts'], ['virus', 'Viruses'], ['animal', 'Nematodes'], ['other', 'Others']];
 const JOBS = { good: [['any', 'Any job'], ['nitrogen_fixation', 'Fix nitrogen'], ['phosphate', 'Free phosphorus'], ['antifungal', 'Fight disease'], ['insect_control', 'Kill insects'], ['nematode_control', 'Nematodes'], ['mycorrhizal', 'Mycorrhiza'], ['compost_activator', 'Compost']], bad: [['any', 'All'], ['pathogen', 'Crop diseases'], ['spoiler', 'Ferment spoilers']] };
@@ -803,7 +838,7 @@ function dkPaint() {
     $('#dkPrev').setAttribute('aria-label', 'Previous microbe'); $('#dkNext').setAttribute('aria-label', 'Next microbe');
     $('#dkPrev').title = 'Previous microbe'; $('#dkNext').title = 'Next microbe';
     where.setAttribute('aria-label', `Choose a microbe or section. Now showing ${state.m.name}` + (i >= 0 ? `, ${i + 1} of ${n}` : ''));
-    $('#dkSheetT').textContent = 'Choose a microbe';
+    $('#dkSheetT').innerHTML = '<span class="t-long">Choose a microbe</span><span class="t-short">Microbes</span>';
   } else {
     const i = Math.max(0, SECS.findIndex(x => x.tab === state.tab)), n = SECS.length;
     lbl.textContent = `${i + 1}. ${SECS[i].name}`;
@@ -813,7 +848,7 @@ function dkPaint() {
     $('#dkPrev').setAttribute('aria-label', 'Previous section'); $('#dkNext').setAttribute('aria-label', 'Next section');
     $('#dkPrev').title = 'Previous section'; $('#dkNext').title = 'Next section';
     where.setAttribute('aria-label', `All sections. Now showing section ${i + 1} of ${n}, ${SECS[i].name}`);
-    $('#dkSheetT').textContent = 'All sections';
+    $('#dkSheetT').innerHTML = '<span class="t-long">All sections</span><span class="t-short">Sections</span>';
   }
 }
 function dkSheet(open) {

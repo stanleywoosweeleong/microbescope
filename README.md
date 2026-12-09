@@ -21,6 +21,7 @@ Live site (once GitHub Pages is on): https://stanleywoosweeleong.github.io/micro
 - **Quiz**: name the microbe from an unlabelled slide.
 - Works offline and installs as an app (PWA).
 - Light, dark or automatic theme: the button in the header (on phones, in the "Go to" sheet) cycles Auto → Light → Dark. Auto follows the phone setting; the choice is remembered on that device.
+- **Share this app**: the share button (header on desktop, "Go to" sheet on phones) opens a QR code that works offline, the app link, Share on WhatsApp, Copy link and, where the phone offers it, its own share menu. The footer and the share sheet link to more apps at woobrothers.my. Regenerate the QR code with `python3 tools/make_qr.py` (needs `pip install segno`) if the address changes.
 
 ## Where it comes from
 
