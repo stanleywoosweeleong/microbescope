@@ -203,9 +203,12 @@ function matches(m) {
   }
   return true;
 }
+const PSB_CAUTION = 'Buy only a registered PSB product: a few Pseudomonas and Burkholderia species can infect people.';
 let thumbObs = null;
 function renderTray() {
   const list = MICROBES.filter(matches);
+  const psb = state.side === 'good' && (state.job === 'phosphate' || /\b(psb|phosph)/i.test(state.q || ''));
+  const note = $('#trayNote'); if (note) { note.hidden = !psb; if (psb) note.innerHTML = sciText(PSB_CAUTION); }
   $('#trayCount').textContent = `${list.length} of ${MICROBES.filter(m => onSide(m, state.side)).length} ${state.side === 'good' ? 'beneficial microbes' : 'pathogens'}`;
   const ul = $('#trayList');
   ul.innerHTML = list.length ? list.map(m => `<li><button type="button" data-slug="${m.slug}"${m === state.m ? ' aria-current="true"' : ''}><span class="thumb" data-thumb="${m.slug}"></span><span><span class="nm">${m.sci ? '' : '<span style="font-style:normal">'}${esc(m.name)}${m.sci ? '' : '</span>'}</span><span class="lk">${esc(m.look)}</span>${isGood(m) && isBad(m) ? `<span class="both">${state.side === 'good' ? 'Also causes a crop disease' : 'Also sold as a farm microbe'}</span>` : ''}</span></button></li>`).join('') : '<li class="empty">No microbe matches. Try another word or clear the filters.</li>';
@@ -384,7 +387,7 @@ function factsHtml(m, F, d0) {
   const S = F.safety;
   if (S && (S.human_health || S.advice)) H += `<div class="sec"><div class="${SAFE[S.level] || 'warnbox'} safety">${S.level === 'caution' || S.level === 'high' ? WARN_IC : ''}<div><b>Safety${S.risk_group ? ` · ${esc(S.risk_group)}` : ''}:</b> ${sciText(S.human_health || '')}${S.regulatory ? ` ${sciText(S.regulatory)}` : ''}${S.advice ? `<br><b>Advice:</b> ${sciText(S.advice)}` : ''}${srcLinks(S.sources)}</div></div></div>`;
   if (m.extraWarn) H += `<div class="sec"><div class="warnbox">${WARN_IC}<div><b>Handle with care:</b> ${sciText(m.extraWarn)}</div></div></div>`;
-  if (F.roles.length) H += `<div class="sec mix-why"><h3>What it does on the farm</h3><div class="facts">${F.roles.map(r => { const e = EVLEVEL[r.evidence]; return `<div class="fact"><b>${sciText(cap1(r.role))}${e ? ` <span class="ev ${e[1]}">${e[0]}</span>` : ''}</b><span>${sciText(r.text)}${srcLinks(r.sources)}</span></div>`; }).join('')}</div><p class="small-note" style="margin-top:6px">The label shows the strongest evidence we found: field trials, a registered product, pot trials, or lab tests only.</p></div>`;
+  if (F.roles.length) H += `<div class="sec mix-why"><h3>What it does on the farm</h3><div class="facts">${F.roles.map(r => { const e = EVLEVEL[r.evidence]; return `<div class="fact"><b>${sciText(cap1(r.role))}${e ? ` <span class="ev ${e[1]}">${e[0]}</span>` : ''}</b><span>${sciText(r.text)}${srcLinks(r.sources)}${/phosph/i.test(r.role) ? `<span class="psb-note">${sciText(PSB_CAUTION)}</span>` : ''}</span></div>`; }).join('')}</div><p class="small-note" style="margin-top:6px">The label shows the strongest evidence we found: field trials, a registered product, pot trials, or lab tests only.</p></div>`;
   if (typeof m.id === 'number') H += sprayHtml(m);
   const gr = F.growth, a = m.amis;
   const tP = partRange(gr.temp, ' °C'), pP = partRange(gr.ph, '');
