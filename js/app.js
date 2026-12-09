@@ -179,12 +179,15 @@ document.querySelectorAll('[data-theme-btn]').forEach(b => b.addEventListener('c
   const say = document.getElementById('dkSay'); if (say) say.textContent = THEME_LABEL[THEME].split('.')[0];
 }));
 applyTheme(THEME, false);
+// another open MicrobeScope window changed the theme: follow it
+addEventListener('storage', e => { if (e.key === 'ms-theme' || e.key === null) { const t = e.newValue; applyTheme(t === 'light' || t === 'dark' ? t : 'auto', false); } });
 
 /* ---------- Share sheet: QR code, WhatsApp, copy link (as in the Soil Recovery app) ---------- */
 const APP_URL = 'https://stanleywoosweeleong.github.io/microbescope/';
 const SHARE_MSG = 'MicrobeScope: see what farm microbes and crop pathogens look like under the microscope, with sourced facts. Works offline.';
 let shareReturn = null;
-const shareParts = () => [...document.querySelectorAll('header.top, main, footer, #dock, #dkSheet, #dkBack')];
+// everything behind the share sheet, so keyboard focus cannot leave it
+const shareParts = () => [...document.body.children].filter(el => el.id !== 'shareDlg' && el.tagName !== 'SCRIPT');
 function setShareStatus(msg, err) { const st = document.getElementById('shareStatus'); st.classList.toggle('err', !!err); st.textContent = msg; }
 function openShare() {
   const sh = document.getElementById('dkSheet');
