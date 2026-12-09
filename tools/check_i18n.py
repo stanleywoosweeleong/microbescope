@@ -36,7 +36,7 @@ def problems(lang, en, out):
             bad.append(f"{k}: the translation contains a digit; numbers must stay as {{0}} placeholders")
         if lang.startswith("zh"):
             src_words = re.findall(r"[A-Za-z]{4,}", PH.sub("", TAG.sub("", s)))
-            if src_words and not HAN.search(t) and len(src_words) > 1:
+            if src_words and not HAN.search(t) and len(src_words) > 1 and not re.fullmatch(r"https?://\S+", s.strip()):
                 bad.append(f"{k}: no Chinese in the translation (only allowed for names, products and titles)")
         if lang == "ms" and HAN.search(t) and not HAN.search(s):
             bad.append(f"{k}: Chinese characters in a Malay translation")
