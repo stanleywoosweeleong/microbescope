@@ -55,14 +55,23 @@ const GRAM = { pos: '#7552B0', neg: '#D2577F', var: '#9C5596' };
 M.rods = o => {
   const r = rng(o.seed || 3), P = [], L = o.L || 2.4, W = o.W || 0.7, col = o.col || GRAM[o.gram] || '#A88758';
   const cells = [];
-  for (let t = 0; t < 200 && cells.length < (o.n || 5); t++) {
+  if (o.arr) {
+    // cells end to end: chains of up to four, or pairs
+    const U = (o.coccus ? W : L) * 1.03, per = o.arr === 'pair' ? 2 : Math.max(2, Math.min(4, Math.floor(7 / U))), groups = o.arr === 'pair' ? 3 : 2;
+    for (let g = 0; g < groups; g++) {
+      const d0 = rdir(r), d = nrm([d0[0] + 1.6, d0[1] * 0.35, d0[2] * 0.6]), c = [(r() - 0.5) * 1.6, (g - (groups - 1) / 2) * Math.max(1.5, W * 2.4), (r() - 0.5) * 1.6];
+      const st = sub(c, mul(d, (per - 1) / 2 * U));
+      for (let k = 0; k < per; k++) cells.push([add(st, mul(d, k * U)), d, true]);
+    }
+  } else for (let t = 0; t < 200 && cells.length < (o.n || 5); t++) {
     const c = [(r() - 0.5) * 5, (r() - 0.5) * 3.4, (r() - 0.5) * 3], d = rdir(r);
     if (cells.every(q => len(sub(q[0], c)) > L * 0.95)) cells.push([c, d]);
   }
-  cells.forEach(([c, d], i) => {
-    if (o.coccus) { P.push(S(c, W / 2, col)); P.push(S(add(c, mul(d, W * 0.95)), W / 2, col)); return; }
+  cells.forEach(([c, d, linked], i) => {
+    if (o.coccus) { P.push(S(c, W / 2, col)); if (!linked) P.push(S(add(c, mul(d, W * 0.95)), W / 2, col)); return; }
     const h = (L - W) / 2, a = add(c, mul(d, -h)), b = add(c, mul(d, h));
     P.push(T(a, b, W / 2, col));
+    if (linked) return;
     const fc = '#E9E2D2', fr = 0.04, amp = 0.16, wl = 0.9;
     if (o.flag === 'polar') P.push(...flagellum(add(b, mul(d, W * 0.45)), d, L * 1.5, amp, wl, fr, fc));
     if (o.flag === 'tuft') [-0.3, 0, 0.3].forEach(k => { const [, U] = basis(d); P.push(...flagellum(add(b, mul(d, W * 0.45)), nrm(add(d, mul(U, k))), L * 1.3, amp, wl, fr, fc)); });
@@ -71,7 +80,7 @@ M.rods = o => {
       P.push(...flagellum(base, nrm(add(add(mul(U, Math.cos(a2)), mul(V2, Math.sin(a2))), mul(d, -0.9))), L * 1.1, amp * 0.8, wl, fr, fc));
     }
   });
-  return { prims: P, parts: [['body', o.coccus ? 'Round cells' : 'Rod-shaped cells'], o.flag && ['fla', o.flag === 'peri' ? 'Flagella all over the cell' : o.flag === 'tuft' ? 'Tuft of flagella at one end' : 'One flagellum at one end']].filter(Boolean), colour: o.gram ? 'Coloured as in the Gram stain.' : '' };
+  return { prims: P, parts: [['body', o.coccus ? 'Round cells' : 'Rod-shaped cells'], o.arr && ['arr', o.arr === 'pair' ? 'Cells in pairs' : 'Cells joined end to end in chains'], !o.arr && o.flag && ['fla', o.flag === 'peri' ? 'Flagella all over the cell' : o.flag === 'tuft' ? 'Tuft of flagella at one end' : 'One flagellum at one end']].filter(Boolean), colour: o.gram ? 'Coloured as in the Gram stain.' : '' };
 };
 M.filament = () => {
   const P = [];
@@ -107,7 +116,7 @@ function ground(P, r, c) {
 }
 M.mould = o => {
   const r = rng(o.seed || 9), P = [], hy = o.hy || '#D6CFB2', sc = o.spore || '#4E9F62';
-  ground(P, r, hy);
+  if (o.kind !== 'rhizoc' && o.kind !== 'sclero') ground(P, r, hy);
   const ball = (p, rad, n, c, rr) => { for (let i = 0; i < n; i++) P.push(S(add(p, mul(rdir(r), rad * Math.sqrt(r()))), rr, c)); };
   const kind = o.kind;
   if (kind === 'tricho') {
@@ -163,12 +172,120 @@ M.mould = o => {
   if (kind === 'pycnid' || kind === 'colleto') {
     if (kind === 'pycnid') { P.push(S([0, 0.6, 0], 1.3, '#4A3626')); P.push(T([0, -0.5, 0], [0, -1.1, 0], 0.38, '#4A3626')); }
     else { for (let i = 0; i < 7; i++) { const a = i / 7 * TAU; P.push(T([Math.cos(a) * 1.1, 1.2, Math.sin(a) * 1.1], [Math.cos(a) * 1.3, -1.6, Math.sin(a) * 1.3], 0.06, '#3A2A1E')); } }
-    for (let i = 0; i < 26; i++) { const p = [(r() - 0.5) * 1.6, -1.2 - r() * 1.1, (r() - 0.5) * 1.6], d = rdir(r); P.push(T(add(p, mul(d, -0.15)), add(p, mul(d, 0.15)), 0.08, kind === 'colleto' ? '#E79A6A' : '#E6DFC8')); }
-    return { prims: P, parts: kind === 'pycnid' ? [['body', 'Dark flask-shaped spore case'], ['sp', 'Spores oozing from the opening']] : [['body', 'Dark bristles (setae)'], ['sp', 'A mound of pink-orange spores']] };
+    const sp = o.sp || 'spindle';
+    for (let i = 0; i < (sp === 'thread' ? 12 : 26); i++) {
+      const p = [(r() - 0.5) * 1.6, -1.2 - r() * 1.1, (r() - 0.5) * 1.6], d = rdir(r), c = kind === 'colleto' ? '#E79A6A' : '#E6DFC8';
+      if (sp === 'thread') { const [, U] = basis(d), pts = []; for (let k = 0; k <= 8; k++) { const t = k / 8 - 0.5; pts.push(add(p, add(mul(d, t * 1.3), mul(U, Math.sin(t * 4) * 0.12)))); } P.push(...path(pts, 0.04, c)); }
+      else if (sp === 'oval') { P.push(T(add(p, mul(d, -0.06)), add(p, mul(d, 0.06)), 0.13, c)); P.push(S(p, 0.2, '#F2EEE2', { glass: true })); }
+      else P.push(T(add(p, mul(d, -0.15)), add(p, mul(d, 0.15)), 0.08, c));
+    }
+    const SP = { spindle: 'Spindle-shaped spores oozing from the opening', thread: 'Long, thread-like spores oozing from the opening', oval: 'Oval spores, each in a coat of slime' };
+    return { prims: P, parts: kind === 'pycnid' ? [['body', 'Dark flask-shaped spore case'], ['sp', SP[sp]]] : [['body', 'Dark bristles (setae)'], ['sp', 'A mound of pink-orange spores']] };
   }
   if (kind === 'powdery') {
     for (let i = 0; i < 3; i++) { const x = (i - 1) * 1.4; P.push(T([x, 1.9, 0], [x, 1.0, 0], 0.13, hy)); for (let k = 0; k < 5; k++) P.push(T([x, 0.85 - k * 0.42, 0], [x, 0.65 - k * 0.42, 0], 0.17, '#F4F1E6')); }
     return { prims: P, parts: [['body', 'Short upright stalks'], ['sp', 'Chains of barrel-shaped white spores']] };
+  }
+  const oval = (p, d, l, w, c) => P.push(T(add(p, mul(d, -l / 2)), add(p, mul(d, l / 2)), w, c));
+  if (kind === 'botrytis') {
+    // a tall dark stalk that branches at the top; each branch tip carries a bunch of grey oval spores
+    P.push(T([0, 1.9, 0], [0, -0.7, 0], 0.11, '#8A7F6A'));
+    for (let i = 0; i < 5; i++) {
+      const a = i / 5 * TAU, tip = [Math.cos(a) * 0.95, -1.3 - (i % 2) * 0.25, Math.sin(a) * 0.95];
+      P.push(T([0, -0.7, 0], tip, 0.07, '#8A7F6A'));
+      for (let k = 0; k < 9; k++) oval(add(tip, mul(rdir(r), 0.3 * Math.sqrt(r()))), rdir(r), 0.16, 0.11, '#9C9A90');
+    }
+    return { prims: P, parts: [['body', 'A tall stalk branching at the top'], ['sp', 'Grey oval spores in grape-like bunches']] };
+  }
+  if (kind === 'sclero') {
+    // fluffy threads spreading over the surface, with hard round resting bodies (sclerotia) in them
+    for (let k = 0; k < 9; k++) { const pts = []; let q = [(r() - 0.5) * 4.6, (r() - 0.5) * 1.2, (r() - 0.5) * 2.4], d = rdir(r); for (let i = 0; i < 12; i++) { d = nrm(add(d, mul(rdir(r), 0.5))); q = add(q, mul(d, 0.38)); pts.push(q); } P.push(...path(pts, 0.05, o.hy || '#F1EEE4')); }
+    for (let i = 0; i < (o.n || 6); i++) {
+      const c = [(r() - 0.5) * 4, (r() - 0.5) * 1.8, (r() - 0.5) * 2.2], rr = o.size * (0.7 + r() * 0.5);
+      P.push(S(c, rr, o.sc)); if (o.lumpy) P.push(S(add(c, mul(rdir(r), rr * 0.6)), rr * 0.75, o.sc));
+    }
+    return { prims: P, parts: [['body', o.dark ? 'Dark threads' : 'White, cottony threads'], ['scl', o.dark ? 'Tiny black resting bodies (microsclerotia)' : o.lumpy ? 'Hard black resting bodies (sclerotia)' : o.sc === '#2B2520' ? 'Tiny black resting bodies (sclerotia)' : 'Small round resting bodies (sclerotia), like seeds']] };
+  }
+  if (kind === 'pin') {
+    // pin moulds: tall unbranched stalks topped by round spore sacs; root-like threads at the base
+    const n = o.small ? 5 : 3;
+    for (let i = 0; i < n; i++) {
+      const x = (i - (n - 1) / 2) * (o.small ? 0.8 : 1.3), z = (i % 2 - 0.5) * 0.6, top = [x, o.small ? -0.6 : -1.0 + (i % 2) * 0.4, z];
+      P.push(...path([[x, 1.9, z], [x + 0.05, 0.6, z], top], o.small ? i2 => 0.09 - 0.05 * i2 : 0.08, o.stalk || hy));
+      P.push(S(add(top, [0, -(o.head || 0.55), 0]), o.head || 0.55, sc));
+      if (o.spiny) geodesic(1).forEach(d => P.push(S(add(add(top, [0, -(o.head || 0.55), 0]), mul(d, o.head || 0.55)), 0.06, '#5A4028')));
+      if (o.rhiz) for (let k = 0; k < 4; k++) { const a = k / 4 * TAU + i; P.push(...path([[x, 1.9, z], [x + Math.cos(a) * 0.3, 2.15, z + Math.sin(a) * 0.3], [x + Math.cos(a) * 0.55, 2.3, z + Math.sin(a) * 0.55]], 0.035, hy)); }
+    }
+    return { prims: P, parts: [['body', o.small ? 'Tapering stalks with no cross-walls' : 'Upright stalks with no cross-walls'], ['sp', o.spiny ? 'Heads covered in brown spores' : 'Round spore sacs (sporangia) at the tips'], o.rhiz && ['rh', 'Root-like threads where the stalks start']].filter(Boolean) };
+  }
+  if (kind === 'whorl') {
+    // an upright stalk with rings (whorls) of slender bottle-shaped cells, each making spores at its tip
+    P.push(T([0, 1.9, 0], [0, -1.8, 0], 0.09, hy));
+    [0.9, -0.1, -1.1].forEach((y, j) => {
+      for (let i = 0; i < 4; i++) {
+        const a = i / 4 * TAU + j * 0.7, d = nrm([Math.cos(a), -0.8, Math.sin(a)]), b = [0, y, 0], tip = add(b, mul(d, 0.75));
+        P.push(...path([b, add(b, mul(d, 0.3)), tip], t => 0.075 - 0.045 * t, hy));
+        if (o.chain) for (let k = 0; k < 4; k++) P.push(S(add(tip, mul(d, 0.12 + k * 0.17)), 0.08, sc));
+        else for (let k = 0; k < 6; k++) P.push(S(add(add(tip, mul(d, 0.15)), mul(rdir(r), 0.12)), 0.075, sc));
+      }
+    });
+    return { prims: P, parts: [['body', 'Rings of slender, bottle-shaped cells on an upright stalk'], ['sp', o.chain ? 'Chains of small spores at their tips' : 'Small sticky heads of spores at their tips']] };
+  }
+  if (kind === 'rhizoc') {
+    // thick threads that branch at right angles, pinched just after each branch; no spores
+    const c = '#B9905C';
+    [[-2.4, 0.3, 0], [-2.4, -0.9, 0.6]].forEach((st, j) => {
+      const end = add(st, [4.8, 0, 0]); P.push(T(st, end, 0.17, c));
+      for (let i = 0; i < 3; i++) { const x = st[0] + 0.9 + i * 1.4, b = [x, st[1], st[2]], s = (i + j) % 2 ? 1 : -1; P.push(T(add(b, [0.18, 0, 0]), add(b, [0.18, s * 0.15, 0]), 0.1, c)); P.push(T(add(b, [0.18, s * 0.15, 0]), add(b, [0.18, s * 1.3, 0]), 0.16, c)); }
+    });
+    return { prims: P, parts: [['body', 'Thick brown threads that branch at right angles'], ['pinch', 'Each branch is pinched where it starts'], ['no', 'No spores']] };
+  }
+  // spores of the dark-spored leaf-spot fungi
+  const seg = (p, d, ws, step, c1, c2) => ws.forEach((w, k) => P.push(T(add(p, mul(d, k * step)), add(p, mul(d, k * step + step * 0.8)), w, k % 2 ? c1 : c2)));
+  if (kind === 'alter') {
+    for (let i = 0; i < (o.chain ? 2 : 4); i++) {
+      let p0 = [(r() - 0.5) * 3.4, (r() - 0.5) * 2.4, (r() - 0.5) * 1.8]; const d = o.chain ? nrm([1, (r() - 0.5) * 0.4, (r() - 0.5) * 0.4]) : rdir(r);
+      for (let s = 0; s < (o.chain ? 3 : 1); s++) {
+        const n = 6, ws = [...Array(n)].map((_, k) => 0.34 * Math.sin(Math.PI * (k + 0.8) / (n + 1.2)) + 0.05);
+        seg(p0, d, ws, 0.27, '#6B4F32', '#4C3622');
+        // lengthwise walls that make the spore look like brickwork
+        const [, U] = basis(d); for (let k = 1; k < n - 1; k += 2) P.push(T(add(add(p0, mul(d, k * 0.27)), mul(U, ws[k] * 0.98)), add(add(p0, mul(d, k * 0.27 + 0.22)), mul(U, ws[k] * 0.98)), 0.035, '#2E2016'));
+        const tip = add(p0, mul(d, n * 0.27));
+        if (o.beak) P.push(T(tip, add(tip, mul(d, o.chain ? 0.25 : 1.1)), 0.05, '#8C7458'));
+        p0 = add(tip, mul(d, o.beak && !o.chain ? 1.2 : 0.3));
+      }
+    }
+    return { prims: P, parts: [['sp', o.beak ? 'Club-shaped brown spores with walls across and along, like brickwork' : 'Brown spores with walls across and along, like brickwork'], o.beak && ['beak', o.chain ? 'Spores in chains, each with a short beak' : 'A long, thin beak at the tip']].filter(Boolean) };
+  }
+  if (kind === 'helm') {
+    for (let i = 0; i < 4; i++) {
+      const c = [(r() - 0.5) * 3, (r() - 0.5) * 2.8, (r() - 0.5) * 1.8], [D, U] = basis(rdir(r)), n = o.bent ? 4 : 8, Lh = o.bent ? 1.2 : 2.6, pts = [];
+      for (let k = 0; k <= n; k++) { const t = k / n - 0.5; pts.push(add(c, add(mul(D, t * Lh), mul(U, -t * t * (o.bent ? 1.6 : 0.6))))); }
+      for (let k = 0; k < n; k++) P.push(T(pts[k], add(pts[k], mul(sub(pts[k + 1], pts[k]), 0.82)), (o.bent && k === 2 ? 0.36 : 0.26) * (k === 0 || k === n - 1 ? 0.85 : 1), k % 2 ? '#5E4630' : '#4A3624'));
+      if (o.hilum) P.push(T(pts[0], add(pts[0], mul(sub(pts[0], pts[1]), 0.5)), 0.08, '#2E2016'));
+    }
+    return { prims: P, parts: [['sp', o.bent ? 'Bent dark spores; one middle cell is bigger than the rest' : 'Long, dark spores with many walls across them'], o.hilum && ['scar', 'A scar sticking out at the base of each spore']].filter(Boolean) };
+  }
+  if (kind === 'pestalo') {
+    for (let i = 0; i < 4; i++) {
+      const p0 = [(r() - 0.5) * 3, (r() - 0.5) * 2.6, (r() - 0.5) * 1.8], d = rdir(r), [, U, W2] = basis(d);
+      [0.14, 0.26, 0.28, 0.26, 0.14].forEach((w, k) => P.push(T(add(p0, mul(d, k * 0.34)), add(p0, mul(d, k * 0.34 + 0.28)), w, k === 0 || k === 4 ? '#ECE6D4' : k === 2 ? '#4E3A26' : '#6B4F32')));
+      const top = add(p0, mul(d, 1.65));
+      [-1, 0, 1].forEach(s => P.push(...path([top, add(top, add(mul(d, 0.4), mul(U, s * 0.35))), add(top, add(mul(d, 0.8), add(mul(U, s * 0.75), mul(W2, s * 0.2))))], 0.025, '#ECE6D4')));
+      P.push(T(p0, add(p0, mul(d, -0.45)), 0.025, '#ECE6D4'));
+    }
+    return { prims: P, parts: [['sp', 'Spores of five cells: three brown in the middle, a clear cell at each end'], ['app', 'Hair-like threads at the tip']] };
+  }
+  if (kind === 'pyric') {
+    for (let i = 0; i < 6; i++) {
+      const p0 = [(r() - 0.5) * 3.6, (r() - 0.5) * 2.6, (r() - 0.5) * 2], d = rdir(r);
+      [[0.0, 0.34], [0.36, 0.3], [0.66, 0.17]].forEach(([o2, w], k) => P.push(T(add(p0, mul(d, o2)), add(p0, mul(d, o2 + 0.22)), w, k % 2 ? '#DCD3BC' : '#E8E1CE')));
+    }
+    return { prims: P, parts: [['sp', 'Pear-shaped clear spores of three cells']] };
+  }
+  if (kind === 'arthro') {
+    for (let i = 0; i < 4; i++) { const p0 = [(r() - 0.5) * 3, (r() - 0.5) * 2.6, (r() - 0.5) * 2], d = rdir(r); for (let k = 0; k < 6; k++) P.push(T(add(p0, mul(d, k * 0.36)), add(p0, mul(d, k * 0.36 + 0.3)), 0.17, k % 2 ? '#4C3622' : '#6B4F32')); }
+    return { prims: P, parts: [['sp', 'Chains of dark, box-shaped spores that break apart']] };
   }
   // generic: a stalk with spore balls
   P.push(T([0, 1.9, 0], [0, -1.4, 0], 0.1, hy));
@@ -200,11 +317,23 @@ M.amf = () => {
   for (let k = 0; k < 4; k++) { const q = grow([0, 1.6, 0], nrm([Math.cos(k * 1.6), 0.15, Math.sin(k * 1.6)]), 8); if (k % 2) P.push(T(q, add(q, [0.25, 0, 0.1]), 0.2, '#E8DCA6')); }
   return { prims: P, parts: [['body', 'One large spore, visible to the naked eye as a speck'], ['hy', 'Threads that reach into the soil']] };
 };
-M.nematode = () => {
-  const P = [], pts = [];
-  for (let i = 0; i <= 60; i++) { const t = i / 60; pts.push([(t - 0.5) * 7, Math.sin(t * 7) * 0.5, Math.cos(t * 5) * 0.4]); }
-  P.push(...path(pts, t => 0.05 + 0.2 * Math.pow(Math.sin(Math.PI * Math.min(0.98, Math.max(0.03, t))), 0.45), '#D9CCA8'));
-  P.push(T(pts[0], add(pts[0], [-0.3, 0, 0]), 0.025, '#5A4A30'));
+M.nematode = (o = {}) => {
+  const P = [], worm = (f, n, rr, c) => { const pts = []; for (let i = 0; i <= n; i++) pts.push(f(i / n)); P.push(...path(pts, t => 0.04 + rr * Math.pow(Math.sin(Math.PI * Math.min(0.98, Math.max(0.03, t))), 0.45), c || '#D9CCA8')); P.push(T(pts[0], add(pts[0], mul(nrm(sub(pts[0], pts[2])), 0.3)), 0.022, '#5A4A30')); return pts; };
+  if (o.kind === 'spiral') {
+    worm(t => { const a = t * TAU * 1.6; return [Math.cos(a) * (1.9 - t * 1.0), Math.sin(a) * (1.9 - t * 1.0), (t - 0.5) * 0.8]; }, 80, 0.22);
+    return { prims: P, parts: [['body', 'A worm that rests coiled in a spiral'], ['st', 'Needle-like stylet at the head, for piercing roots']] };
+  }
+  if (o.kind === 'rootknot' || o.kind === 'reniform' || o.kind === 'citrus') {
+    const root = '#B79868';
+    P.push(T([-3.4, 1.7, 0], [3.4, 1.7, 0], 0.55, root));
+    if (o.kind === 'rootknot') { P.push(S([0.2, 0.3, 0], 1.0, '#F4F0E4')); P.push(T([0.2, 1.2, 0], [0.2, 1.65, 0], 0.18, '#F4F0E4')); }
+    if (o.kind === 'reniform') { const pts = []; for (let i = 0; i <= 24; i++) { const a = Math.PI * (0.15 + 0.7 * i / 24); pts.push([Math.cos(a) * -1.3 + 0.2, 1.3 - Math.sin(a) * 1.3, 0]); } P.push(...path(pts, t => 0.12 + 0.4 * Math.sin(Math.PI * t), '#F1E7CC')); P.push(T([-0.9, 1.0, 0], [-1.0, 1.6, 0], 0.09, '#F1E7CC')); }
+    if (o.kind === 'citrus') { P.push(T([-0.6, 1.6, 0], [-0.3, 0.6, 0], 0.08, '#F1E7CC')); P.push(...path([[-0.3, 0.6, 0], [0.4, 0.1, 0.1], [1.3, 0.3, 0]], t => 0.14 + 0.42 * Math.sin(Math.PI * (0.2 + 0.6 * t)), '#F1E7CC')); }
+    worm(t => [(t - 0.5) * 3.2 + 0.4, -1.6 + Math.sin(t * 6) * 0.25, 0.4], 40, 0.1);
+    const F = { rootknot: 'A swollen, pear-shaped female with her head in the root', reniform: 'A swollen, kidney-shaped female with her head in the root', citrus: 'A female with a slim head buried in the root and a swollen body outside it' };
+    return { prims: P, parts: [['host', 'Root'], ['fem', F[o.kind]], ['body', o.kind === 'rootknot' ? 'A young worm, which moves through soil to find a root' : 'A young worm']] };
+  }
+  worm(t => [(t - 0.5) * 7, Math.sin(t * 7) * 0.5, Math.cos(t * 5) * 0.4], 60, 0.2);
   return { prims: P, parts: [['body', 'A long worm, tapering at both ends'], ['st', 'Needle-like stylet at the head, for piercing roots']] };
 };
 M.blobs = () => {
@@ -316,6 +445,14 @@ M.viroid = () => {
 };
 
 /* ---------- choosing a model ---------- */
+const hash = s => { let h = 7; for (const c of String(s)) h = (h * 31 + c.charCodeAt(0)) % 100003; return h || 1; };
+/* "0.7–0.8 × 2–3 µm" -> [width, length] in µm (middle of each range) */
+function dims(s) {
+  const m = String(s || '').match(/([\d.]+)(?:\s*[–-]\s*([\d.]+))?\s*×\s*([\d.]+)(?:\s*[–-]\s*([\d.]+))?\s*µm/);
+  if (!m) return null;
+  const a = (+m[1] + +(m[2] || m[1])) / 2, b = (+m[3] + +(m[4] || m[3])) / 2;
+  return [Math.min(a, b), Math.max(a, b)];
+}
 const AMF_RE = /^(Glomus|Gigaspora|Scutellospora|Acaulospora|Rhizophagus|Funneliformis)\b/;
 function modelFor(m, info) {
   const k = m.views.map(v => v.k).find(Boolean) || '', g = m.group, n = m.name, look = m.look || '';
@@ -323,7 +460,7 @@ function modelFor(m, info) {
   if (VIR[k] && (g === 'virus' || g === 'viroid' || g === 'phytoplasma' || k === 'liber')) return VIR[k]();
   if (g === 'virus' || g === 'viroid') return g === 'viroid' ? M.viroid() : M.ico({});
   if (g === 'phytoplasma') return M.blobs();
-  if (g === 'animal') return M.nematode();
+  if (g === 'animal') return M.nematode({ kind: /^Meloidogyne/.test(n) ? 'rootknot' : /^Rotylenchulus/.test(n) ? 'reniform' : /^Tylenchulus/.test(n) ? 'citrus' : /^Helicotylenchus/.test(n) ? 'spiral' : '' });
   if (g === 'protist') return /^Spongospora/.test(n) || /sponge/i.test(look) ? M.spongeballs() : M.clubroot();
   if (g === 'alga') return M.cephaleuros();
   if (g === 'plant') return /^Cuscuta/.test(n) || /thread/i.test(look) ? M.dodder() : M.mistletoe();
@@ -331,9 +468,13 @@ function modelFor(m, info) {
     if (/^(Anabaena|Cyanobacteria|Nostoc|Trichormus)/.test(n)) return M.filament();
     const f = info.field || '', units = (f.match(/class="u /g) || []).length || 1, fla = (f.match(/class="fla"/g) || []).length / units;
     const flag = !fla ? null : fla > 2.5 ? 'peri' : fla > 1.5 ? 'tuft' : 'polar';
-    return M.rods({ gram: info.gram, flag, coccus: /\bcocc|round cells|spheres|beads/i.test(look) && !/rod/i.test(look), seed: n.length });
+    const coccus = /\bcocc|round cells|spheres|beads/i.test(look) && !/rod/i.test(look), dm = dims(m.size);
+    // cell width and length from the recorded size (thicker cells drawn thicker; length kept in proportion)
+    const W = dm ? 0.5 + 0.35 * Math.min(1, Math.max(0, (dm[0] - 0.5) / 1.0)) : 0.7, L = dm ? Math.min(3.4, W * Math.min(5, Math.max(1.3, dm[1] / dm[0]))) : 2.4;
+    const arr = /\bchains?\b/i.test(look) ? 'chain' : /\bpairs?\b/i.test(look) ? 'pair' : '';
+    return M.rods({ gram: info.gram, flag, coccus, arr, W, L: coccus ? W : L, seed: hash(n) });
   }
-  if (g === 'actino') return M.actino({ single: /^Micromonospora/.test(n), seed: n.length });
+  if (g === 'actino') return M.actino({ single: /^Micromonospora/.test(n), seed: hash(n) });
   if (g === 'yeast') return M.yeast({});
   if (g === 'oomycete') return M.oomycete({ kind: k === 'downy' ? 'downy' : k === 'whiterust' ? 'whiterust' : 'sporangia' });
   if (g === 'fungus') {
@@ -344,8 +485,26 @@ function modelFor(m, info) {
     if (/^Metarhizium/.test(n)) return M.mould({ kind: 'columns', spore: '#6E8B3D' });
     if (/^Fusarium/.test(n) || k === 'fusarium') return M.mould({ kind: 'fusarium', spore: '#EADBD0' });
     if (k === 'rust') return M.mould({ kind: 'rust' });
+    if (/^(Alternaria|Stemphylium)/.test(n)) return M.mould({ kind: 'alter', beak: /^Alternaria/.test(n), chain: /chains/i.test(look), seed: hash(n) });
+    if (/^(Bipolaris|Exserohilum|Corynespora|Curvularia)/.test(n)) return M.mould({ kind: 'helm', bent: /^Curvularia/.test(n), hilum: /^Exserohilum/.test(n), seed: hash(n) });
+    if (/Pestalotiopsis/.test(n)) return M.mould({ kind: 'pestalo', seed: hash(n) });
+    if (/^Pyricularia/.test(n)) return M.mould({ kind: 'pyric' });
+    if (/^Neoscytalidium/.test(n)) return M.mould({ kind: 'arthro' });
+    if (/^Botrytis/.test(n)) return M.mould({ kind: 'botrytis' });
+    if (/^Athelia/.test(n)) return M.mould({ kind: 'sclero', sc: '#B9884E', size: 0.3, n: 9 });
+    if (/^Sclerotinia/.test(n)) return M.mould({ kind: 'sclero', sc: '#2B2520', size: 0.55, n: 4, lumpy: true });
+    if (/^(Stromatinia|Sclerotium)/.test(n)) return M.mould({ kind: 'sclero', sc: '#2B2520', size: 0.2, n: 12 });
+    if (/^Macrophomina/.test(n)) return M.mould({ kind: 'sclero', sc: '#1F1B18', size: 0.28, n: 10, lumpy: true, dark: true, hy: '#6B5A48' });
+    if (/^Rhizopus/.test(n)) return M.mould({ kind: 'pin', spore: '#2A2622', rhiz: true });
+    if (/^Mucor/.test(n)) return M.mould({ kind: 'pin', spore: '#8E8A80' });
+    if (/^Choanephora/.test(n)) return M.mould({ kind: 'pin', spore: '#7A5A3A', head: 0.35, spiny: true });
+    if (/^Mortierella/.test(n)) return M.mould({ kind: 'pin', spore: '#EEEAE0', small: true, head: 0.3 });
+    if (/^Rhizoctonia/.test(n)) return M.mould({ kind: 'rhizoc' });
+    if (/^(Verticillium|Lecanicillium)/.test(n)) return M.mould({ kind: 'whorl', spore: /^Verticillium/.test(n) ? '#ECE6D4' : '#F2EEE2' });
+    if (/^(Purpureocillium|Isaria)/.test(n)) return M.mould({ kind: 'whorl', chain: true, spore: /^Purpureocillium/.test(n) ? '#B48AB4' : '#E3B9C4' });
     if (/smut|bunt/i.test(look) || /^(Ustilago|Sporisorium|Tilletia|Urocystis|Entyloma|Thecaphora)/.test(n)) return M.mould({ kind: 'smut' });
-    if (k === 'dema' || k === 'cerco' || k === 'pycnid' || k === 'powdery') return M.mould({ kind: k });
+    if (k === 'pycnid') return M.mould({ kind: k, sp: /^(Septoria|Dolabra)/.test(n) ? 'thread' : /^Phyllosticta/.test(n) ? 'oval' : 'spindle' });
+    if (k === 'dema' || k === 'cerco' || k === 'powdery') return M.mould({ kind: k, seed: hash(n) });
     if (k === 'colleto' || /^Colletotrichum/.test(n)) return M.mould({ kind: 'colleto' });
     if (/^(Beauveria|Lecanicillium|Isaria|Pochonia|Purpureocillium|Clonostachys|Hirsutella)/.test(n)) return M.mould({ kind: 'generic', spore: /^Purpureocillium/.test(n) ? '#B48AB4' : /^Isaria/.test(n) ? '#E3B9C4' : '#F2EEE2' });
     return M.mould({ kind: 'generic', spore: '#E6DFC8' });

@@ -330,7 +330,9 @@ function render3D() {
   }
   $('#zoomOut').textContent = '×' + state.zoom.toFixed(1); $('#zoom').value = state.zoom; rangeFill($('#zoom'));
   $('#labels').parentElement.hidden = true; $('#stains').parentElement.hidden = true; $('#modeNote').hidden = true; $('#stillWrap').hidden = true; $('#tempWrap').hidden = true;
-  $('#cap').innerHTML = `A 3D model of ${m.sci ? `<i>${esc(m.name)}</i>` : esc(m.name)}. ${mod.parts.map(p => esc(p[1])).join('. ')}.${mod.colour ? ' ' + esc(mod.colour) : ''} Drag it, or use the arrow keys, to turn it. Shapes are simplified and parts are not to scale.`;
+  /* built from pieces so each part's sentence is translated once, not once per microbe */
+  const bits = [fmt('A {0}D model of {1}.', [3, m.sci ? `<i>${esc(m.name)}</i>` : esc(T(m.name))]).replace(/\.(<\/i>)?\.$/, '.$1'), ...mod.parts.map(p => esc(T(p[1] + '.'))), mod.colour ? esc(T(mod.colour)) : '', esc(T('Drag it, or use the arrow keys, to turn it. Shapes are simplified and parts are not to scale.'))].filter(Boolean);
+  $('#cap').setAttribute('data-noi18n', ''); $('#cap').innerHTML = bits.join(I18N.lang().startsWith('zh') ? '' : ' ');
 }
 function renderEyepiece() {
   if (curView().id === '3d') return render3D();
@@ -351,7 +353,7 @@ function renderEyepiece() {
   const moving = /class="u (mv|gl)|an-(grow|flow|pose)/.test(d.field) && (state.mode === 'live' || state.mode === 'natural');
   $('#stillWrap').hidden = !moving;
   renderTemp(moving, d);
-  $('#cap').innerHTML = sciText(v.cap || '') + (d.note ? ` <span class="small-note">${esc(d.note)}</span>` : '');
+  $('#cap').removeAttribute('data-noi18n'); $('#cap').innerHTML = sciText(v.cap || '') + (d.note ? ` <span class="small-note">${esc(d.note)}</span>` : '');
 }
 /* Temperature: swimming speed follows the published growth range (min, best, max), shown only when all three are known. */
 function tempState(t, T) {
