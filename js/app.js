@@ -824,6 +824,8 @@ function route() {
   state.tab = t;
   document.querySelectorAll('nav.tabs a').forEach(a => { if (a.dataset.tab === t) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current'); });
   document.querySelectorAll('section.view').forEach(s => s.hidden = s.id !== 'v-' + t);
+  /* About ends with its own More apps line; don't repeat it in the footer there */
+  const fwb = document.querySelector('footer .wb-row'); if (fwb) fwb.hidden = t === 'about';
   if (t === 'scope') {
     const m = BY_SLUG[sl] || state.m;
     if (m !== state.m || !state.view || (vw && vw !== state.view)) {
