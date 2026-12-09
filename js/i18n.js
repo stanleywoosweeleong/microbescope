@@ -223,10 +223,17 @@ function keys(root) {
   SEEN.forEach(k => out.add(k));
   return [...out];
 }
+/* A sentence with slots: the template itself is the dictionary key, e.g. fmt('Section {0} of {1}', [2, 5]). */
+function fmt(tpl, vals) {
+  if (LANG === 'en') SEEN.add(tpl);
+  const d = D[LANG]; let t = d && d[tpl];
+  if (t == null) { t = tpl; if (LANG !== 'en' && d) MISS.add(tpl); }
+  return t.replace(/\{(\d+)\}/g, (m, k) => vals[+k] !== undefined ? vals[+k] : m);
+}
 const name = sci => (D[LANG] && D[LANG].__names && D[LANG].__names[sci]) || '';
 /* For the build: text pieces cut off from the rest of their sentence (a parent mixing text, names and links). */
 function frags(root) { const units = []; walk(root || document.body, units); return units.filter(u => u.t === 'text' && [...u.n.parentNode.childNodes].some(c => c.nodeType === 1 && INLINE.has(c.tagName) && c.tagName !== 'BR')).map(u => u.n.parentNode.outerHTML.slice(0, 300)); }
 /* For tests: keys on the page that the current language's dictionary does not have. */
 function missing(root) { const d = D[LANG] || {}; return keys(root).filter(k => !(k in d)); }
-window.MSI18N = { misses: () => [...MISS], missing, frags, T, tr, name, key, width, wrap, setNames, setLang, init, keys, translate: translateAll, lang: () => LANG, onChange: f => subs.push(f), LANGS };
+window.MSI18N = { fmt, misses: () => [...MISS], missing, frags, T, tr, name, key, width, wrap, setNames, setLang, init, keys, translate: translateAll, lang: () => LANG, onChange: f => subs.push(f), LANGS };
 })();

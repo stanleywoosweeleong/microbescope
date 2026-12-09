@@ -6,7 +6,7 @@ const SPEC = window.MS_SPECIMENS, AMIS = window.AMIS, MODES = window.MS_MODES, N
 const $ = (s, el) => (el || document).querySelector(s);
 const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 const I18N = window.MSI18N || { T: s => s, width: s => String(s).length, wrap: null, lang: () => 'en', onChange() {}, setNames() {}, name: () => '', init() {} };
-const T = I18N.T, tw = I18N.width;
+const T = I18N.T, tw = I18N.width, fmt = I18N.fmt || ((t, v) => t.replace(/\{(\d+)\}/g, (m, k) => v[+k]));
 const slug = s => s.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
 /* Italicise scientific names inside a caption: any "Genus species" or "G. species" we know. */
 let SCI_RE = null;
@@ -855,7 +855,7 @@ function dkPaint() {
   $('#dkSecs').innerHTML = SECS.map((x, i) => `<a href="${x.href}"${x.tab === state.tab ? ' aria-current="page"' : ''}><span class="num">${i + 1}</span><span>${esc(x.name)}</span></a>`).join('');
   if (scope) {
     const pool = dkPool(), i = pool.indexOf(state.m), n = pool.length;
-    lbl.innerHTML = state.m.sci ? `<i>${esc(state.m.name)}</i>` : esc(state.m.name);
+    lbl.innerHTML = state.m.sci ? `<i>${esc(state.m.name)}</i>` : esc(T(state.m.name));
     const th = $('#dkThumb'); th.hidden = false;
     if (th.dataset.thumb !== state.m.slug) { th.dataset.thumb = state.m.slug; th.innerHTML = ''; fillThumb(th); }
     $('#dkCount').textContent = i >= 0 ? `${i + 1}/${n}` : '';
@@ -863,17 +863,17 @@ function dkPaint() {
     $('#dkPrev').disabled = $('#dkNext').disabled = false;
     $('#dkPrev').setAttribute('aria-label', 'Previous microbe'); $('#dkNext').setAttribute('aria-label', 'Next microbe');
     $('#dkPrev').title = 'Previous microbe'; $('#dkNext').title = 'Next microbe';
-    where.setAttribute('aria-label', `Choose a microbe or section. Now showing ${state.m.name}` + (i >= 0 ? `, ${i + 1} of ${n}` : ''));
+    where.setAttribute('aria-label', i >= 0 ? fmt('Choose a microbe or section. Now showing {0}, {1} of {2}', [T(state.m.name), i + 1, n]) : fmt('Choose a microbe or section. Now showing {0}', [T(state.m.name)]));
     $('#dkSheetT').innerHTML = '<span class="t-long">Choose a microbe</span><span class="t-short">Microbes</span>';
   } else {
     const i = Math.max(0, SECS.findIndex(x => x.tab === state.tab)), n = SECS.length;
-    lbl.textContent = `${i + 1}. ${SECS[i].name}`;
+    lbl.textContent = `${i + 1}. ${T(SECS[i].name)}`;
     $('#dkThumb').hidden = true; $('#dkCount').textContent = '';
     $('#dkProg').style.width = (i / (n - 1) * 100) + '%';
     $('#dkPrev').disabled = i === 0; $('#dkNext').disabled = i === n - 1;
     $('#dkPrev').setAttribute('aria-label', 'Previous section'); $('#dkNext').setAttribute('aria-label', 'Next section');
     $('#dkPrev').title = 'Previous section'; $('#dkNext').title = 'Next section';
-    where.setAttribute('aria-label', `All sections. Now showing section ${i + 1} of ${n}, ${SECS[i].name}`);
+    where.setAttribute('aria-label', fmt('All sections. Now showing section {0} of {1}, {2}', [i + 1, n, T(SECS[i].name)]));
     $('#dkSheetT').innerHTML = '<span class="t-long">All sections</span><span class="t-short">Sections</span>';
   }
 }
@@ -983,7 +983,7 @@ function init() {
   if (!state.view) { state.view = state.m.views[0].id; renderStage(); }
 }
 I18N.onChange(() => {
-  renderEyepiece(); renderTray();
+  renderEyepiece(); renderTray(); dkPaint();
   if ($('#ruler').firstChild) renderRuler();
   if (state.tab === 'mix') renderMix();
   if (state.tab === 'scope') { const cn = state.m.sci ? I18N.name(state.m.name) : ''; $('#name').innerHTML = (state.m.sci ? `<i>${esc(state.m.name)}</i>` : esc(state.m.name)) + (cn ? ` <span class="cname" data-noi18n>${esc(cn)}</span>` : ''); }
