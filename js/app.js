@@ -175,6 +175,17 @@ function renderSideCtl() {
   if (!kinds.some(([k]) => k === state.kind)) state.kind = 'all';
   $('#kinds').innerHTML = kinds.map(([k, l]) => `<button type="button" data-kind="${k}" aria-pressed="${k === state.kind}">${l}</button>`).join('');
 }
+// Phones and tablets: two big pickers instead of rows of chips. Each choice shows how many microbes it would leave.
+function renderPickers() {
+  const count = (key, val) => { const keep = state[key]; state[key] = val; const n = MICROBES.filter(matches).length; state[key] = keep; return n; };
+  const fill = (sel, out, key, opts) => {
+    sel.innerHTML = opts.map(([k, l]) => { const n = count(key, k), on = k === state[key]; return `<option value="${k}"${on ? ' selected' : ''}${!n && !on ? ' disabled' : ''}>${l} (${n})</option>`; }).join('');
+    const cur = opts.find(([k]) => k === state[key]) || opts[0];
+    out.textContent = cur[1]; sel.closest('.pick').classList.toggle('on', cur[0] !== 'all' && cur[0] !== 'any');
+  };
+  fill($('#pkKind'), $('#pkKindV'), 'kind', [...$('#kinds').querySelectorAll('button')].map(b => [b.dataset.kind, b.textContent]));
+  fill($('#pkJob'), $('#pkJobV'), 'job', JOBS[state.side]);
+}
 function setSide(side) { if (state.side === side) return; state.side = side; state.job = 'any'; renderSideCtl(); renderTray(); }
 const KIND_GROUPS = { fungus: ['fungus', 'oomycete'], bacterium: ['bacterium', 'mix', 'phytoplasma'], virus: ['virus', 'viroid'], other: ['protist', 'alga', 'plant'] };
 const kindOf = (m, k) => (KIND_GROUPS[k] || [k]).includes(m.group);
@@ -198,6 +209,7 @@ function renderTray() {
   $('#trayCount').textContent = `${list.length} of ${MICROBES.filter(m => onSide(m, state.side)).length} ${state.side === 'good' ? 'beneficial microbes' : 'pathogens'}`;
   const ul = $('#trayList');
   ul.innerHTML = list.length ? list.map(m => `<li><button type="button" data-slug="${m.slug}"${m === state.m ? ' aria-current="true"' : ''}><span class="thumb" data-thumb="${m.slug}"></span><span><span class="nm">${m.sci ? '' : '<span style="font-style:normal">'}${esc(m.name)}${m.sci ? '' : '</span>'}</span><span class="lk">${esc(m.look)}</span>${isGood(m) && isBad(m) ? `<span class="both">${state.side === 'good' ? 'Also causes a crop disease' : 'Also sold as a farm microbe'}</span>` : ''}</span></button></li>`).join('') : '<li class="empty">No microbe matches. Try another word or clear the filters.</li>';
+  renderPickers();
   if (thumbObs) thumbObs.disconnect();
   thumbObs = 'IntersectionObserver' in window ? new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { fillThumb(e.target); thumbObs.unobserve(e.target); } }), { root: null, rootMargin: '200px' }) : null;
   ul.querySelectorAll('[data-thumb]').forEach(t => thumbObs ? thumbObs.observe(t) : fillThumb(t));
@@ -785,6 +797,8 @@ function init() {
   renderSideCtl();
   $('#side').onclick = e => { const b = e.target.closest('button'); if (!b) return; setSide(b.dataset.side); if (!onSide(state.m, state.side)) { const f = MICROBES.find(matches); if (f) pick(f); } };
   $('#kinds').onclick = e => { const b = e.target.closest('button'); if (!b) return; state.kind = b.dataset.kind; $('#kinds').querySelectorAll('button').forEach(x => x.setAttribute('aria-pressed', x === b)); renderTray(); };
+  $('#pkKind').onchange = e => { state.kind = e.target.value; $('#kinds').querySelectorAll('button').forEach(x => x.setAttribute('aria-pressed', x.dataset.kind === state.kind)); renderTray(); };
+  $('#pkJob').onchange = e => { state.job = e.target.value; $('#jobs').querySelectorAll('button').forEach(x => x.setAttribute('aria-pressed', x.dataset.job === state.job)); renderTray(); };
   $('#jobs').onclick = e => { const b = e.target.closest('button'); if (!b) return; state.job = b.dataset.job; $('#jobs').querySelectorAll('button').forEach(x => x.setAttribute('aria-pressed', x === b)); renderTray(); };
   $('#q').oninput = e => { state.q = e.target.value.trim(); renderTray(); };
   $('#trayList').onclick = e => {

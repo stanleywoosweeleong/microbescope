@@ -52,6 +52,7 @@ main{padding:18px 0 48px}
 .search svg{position:absolute;left:11px;top:12px;width:18px;height:18px;color:var(--muted)}
 .chips{display:flex;flex-wrap:wrap;gap:5px}
 .chips button{border:1px solid var(--line);background:transparent;border-radius:999px;padding:4px 10px;font-size:.8rem;font-weight:600;cursor:pointer;min-height:32px}
+.pickers{display:none}
 .chips button[aria-pressed="true"]{background:var(--ink);border-color:var(--ink);color:var(--surface)}
 .chips button:focus-visible{outline:2px solid var(--accent);outline-offset:1px}
 .tray-count{font-size:.78rem;color:var(--muted)}
@@ -371,12 +372,8 @@ footer{border-top:1px solid var(--line);padding:18px 0 calc(24px + env(safe-area
   .fact{padding:9px 11px}
   .fact span{font-weight:550}
   .warnbox{font-size:.9rem}
-  /* Filter chips: wrap so every choice is visible at once, no sideways scrolling */
-  .chips{gap:5px}
-  .chips button{min-height:34px;padding:3px 9px;font-size:.79rem}
-  .chips + .chips{margin-top:2px}
   /* Beneficial / Pathogens switch: shorter, so the list starts sooner */
-  .side button{min-height:40px;padding:5px 6px;line-height:1.15;font-size:.88rem}
+  .side button{min-height:48px;padding:6px;line-height:1.15;font-size:.88rem}
   .side button small{font-size:.7rem}
   /* Size ruler: the phone version is drawn narrow, no sideways scrolling */
   .ruler.compact svg{min-width:0}
@@ -431,8 +428,19 @@ button,a,select,input,label,.dock,.dk-sheet{touch-action:manipulation}
   .dk-secs a[aria-current="page"] .num{background:rgba(255,255,255,.25);color:#fff}
   /* Sections: one segmented row of equal buttons that always fits, no scrolling */
   .has-tray .dk-secs{display:flex;gap:2px;padding:3px;margin:0 0 10px;border:1px solid var(--line);border-radius:14px;background:var(--sunk)}
-  .has-tray .dk-secs a{flex:1 1 auto;justify-content:center;text-align:center;min-height:40px;padding:0 4px;gap:0;border-radius:11px;white-space:nowrap;font-size:clamp(.74rem,3.3vw,.88rem);letter-spacing:-.01em;line-height:1.1}
+  .has-tray .dk-secs a{flex:1 1 auto;justify-content:center;text-align:center;min-height:46px;padding:0 4px;gap:0;border-radius:11px;white-space:nowrap;font-size:clamp(.74rem,3.3vw,.88rem);letter-spacing:-.01em;line-height:1.1}
   .has-tray .dk-secs a .num{display:none}
+  /* Filters: two big thumb-sized pickers (they open the phone's own list) instead of rows of chips */
+  .tray-h #kinds,.tray-h #jobs{display:none}
+  .pickers{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+  .pick{position:relative;display:grid;grid-template-columns:1fr auto;align-items:center;column-gap:6px;min-height:56px;padding:7px 12px 7px 14px;border:1.5px solid var(--line);border-radius:14px;background:var(--surface);cursor:pointer}
+  .pick .pk-l{grid-column:1;font-size:.72rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+  .pick .pk-v{grid-column:1;font-weight:700;font-size:1rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}
+  .pick .pk-chev{grid-column:2;grid-row:1/3;width:22px;height:22px;color:var(--muted)}
+  .pick select{position:absolute;inset:0;width:100%;height:100%;opacity:0;font-size:16px;cursor:pointer;-webkit-appearance:none;appearance:none}
+  .pick.on{border-color:var(--accent);background:color-mix(in srgb,var(--accent) 14%,var(--surface))}
+  .pick.on .pk-chev{color:var(--accent)}
+  .pick:focus-within{outline:3px solid var(--accent);outline-offset:2px}
   .dk-tray{flex:1;min-height:0;display:flex;flex-direction:column}
   .dk-tray:empty{display:none}
   /* the slide tray, moved into the sheet */
