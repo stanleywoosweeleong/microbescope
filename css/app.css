@@ -623,3 +623,4 @@ footer .more-apps{margin:6px auto 0;font-size:.875rem}
 @media (forced-colors:active){.langrow button[aria-pressed="true"],.langmenu button[aria-pressed="true"]{border:2px solid Highlight}}
 .lang-note{margin:-6px 0 14px}
 @media (min-width:901px) and (max-width:1100px){.top .wrap{gap:8px}nav.tabs a{padding:8px 9px}:root:lang(ms) .brand small{display:none}}
+.srcs{overflow-wrap:anywhere}

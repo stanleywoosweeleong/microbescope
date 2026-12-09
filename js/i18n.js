@@ -10,7 +10,7 @@
 const LANGS = ['en', 'zh-Hans', 'zh-Hant', 'ms'];
 const STORE = 'ms-lang';
 const D = window.MS_I18N = window.MS_I18N || {};
-const VER = {"ms": "27cdcea65a", "zh-Hans": "ed53583a98", "zh-Hant": "0b529b179c"}; /*I18N_VER*/
+const VER = {"ms": "27cdcea65a", "zh-Hans": "122b9c9812", "zh-Hant": "c96e002c1d"}; /*I18N_VER*/
 const SHORT = { en: 'EN', 'zh-Hans': '简', 'zh-Hant': '繁', ms: 'BM' };
 const ARIA = { en: 'Language: English', 'zh-Hans': '语言：简体中文', 'zh-Hant': '語言：繁體中文', ms: 'Bahasa: Bahasa Melayu' };
 const INLINE = new Set(['B', 'I', 'EM', 'STRONG', 'SPAN', 'SMALL', 'BR', 'SUB', 'SUP', 'CODE', 'U', 'MARK', 'ABBR', 'Q']);

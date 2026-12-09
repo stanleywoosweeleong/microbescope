@@ -843,12 +843,17 @@
   "note": "The current name is Funneliformis mosseae 摩西斗管囊霉: 王幼珊, 刘润进. 球囊菌门丛枝菌根真菌最新分类系统菌种名录. 菌物学报 2017, 36(7): 820-850 (https://manu40.magtech.com.cn/Jwxb/article/2017/1672-6472/1672-6472-36-7-820.shtml) lists 'Funneliformis mosseae 摩西斗管囊霉 = Glomus mosseae Gerd. & Trappe (1974)'."
  },
  "Gluconacetobacter diazotrophicus": {
-  "zh": "重氮营养醋杆菌",
+  "zh": "固氮醋酸杆菌",
   "status": "changed",
-  "source_url": "https://zh.wikipedia.org/zh-cn/Acetobacter",
-  "source_title": "醋杆菌属 - 维基百科，自由的百科全书",
-  "evidence": "重氮营养醋杆菌 Acetobacter diazotrophicus Gillis et al., 1989",
-  "note": "Name given for the basionym Acetobacter diazotrophicus; zh.wikipedia 葡糖酸醋酸杆菌属 lists G. diazotrophicus without a Chinese name. Guess 重氮营养葡糖醋杆菌 not seen. Source is a zh.wikipedia genus species list; no journal page could be opened (web search budget exhausted, cnki/ijournals/Baidu blocked or behind verification)."
+  "source_url": "https://files.sciengine.com/pdfs/0001-6209/B6CD7165E3A1447091C1C03A3D5A479E.pdf",
+  "source_title": "甘蔗联合固氮的研究进展及应用潜力 (李明家 等, 微生物学报 2021, 61(3): 564-579)",
+  "evidence": "固氮醋酸杆菌(Gluconacetobacter diazotrophics) ... 固氮醋酸杆菌(G. diazotrophicus)、织片草螺菌(H. seropedicae)",
+  "also": [
+   "重氮葡萄糖乙酰杆菌 (Gluconacetobacter diazotrophicus) — https://files.sciengine.com/pdfs/2096-6237/7DB4D951CC78423D958536CC3F771A79.pdf",
+   "醋酸固氮菌 / 醋酸杆菌 (Acetobacter diazotrophicus, basionym) — https://files.sciengine.com/pdfs/2096-6237/7DB4D951CC78423D958536CC3F771A79.pdf",
+   "重氮营养醋杆菌 — https://zh.wikipedia.org/zh-cn/Acetobacter"
+  ],
+  "note": "Only one journal page with a clear name for the current Latin name; the eco-agriculture review uses an odd literal form. 重氮营养醋杆菌 (current_zh, zh.wikipedia, for basionym Acetobacter diazotrophicus) and 固氮葡糖醋杆菌 (other_suggestion) were not seen on any journal page I could open. A search snippet suggested 固氮葡糖醋酸杆菌 is also used, but that page (ijournals.cn) returned 403. Moderate confidence."
  },
  "Gluconobacter oxydans": {
   "zh": "氧化葡糖杆菌",
@@ -916,12 +921,17 @@
   "note": "Species now Cordyceps fumosorosea (玫烟色虫草)"
  },
  "Klebsiella variicola": {
-  "zh": "克雷伯氏变栖杆菌",
+  "zh": "变栖克雷伯菌",
   "status": "changed",
-  "source_url": "https://zh.wikipedia.org/zh-cn/Klebsiella",
-  "source_title": "克雷伯氏菌属 - 维基百科，自由的百科全书",
-  "evidence": "克雷伯氏变栖杆菌 Klebsiella variicola Rosenblueth et al. 2004",
-  "note": "Low confidence; guess 变栖克雷伯菌 not seen on an opened page. Source is a zh.wikipedia genus species list; no journal page could be opened (web search budget exhausted, cnki/ijournals/Baidu blocked or behind verification)."
+  "source_url": "http://zggrkzzz.ijournals.cn/html/zggrkzzz/2023/8/2023-8-983.htm",
+  "source_title": "肺炎克雷伯菌、类肺炎克雷伯菌和变栖克雷伯菌的研究进展 (中国感染控制杂志 2023, 22(8): 983-989)",
+  "evidence": "标题: 肺炎克雷伯菌、类肺炎克雷伯菌和变栖克雷伯菌的研究进展 / Advance in Klebsiella pneumoniae, Klebsiella quasipneumoniae and Klebsiella variicola",
+  "also": [
+   "变栖克雷伯氏菌 (Klebsiella variicola) — https://qhnk.cbpt.cnki.net/portal/journal/portal/client/paper/6f751f99ac15f236b5a14c8b35d56610 (青海农林科技 2025)",
+   "变异克雷伯菌 (Klebsiella variicola) — https://files.sciengine.com/pdfs/1006-687X/67BD957B254F42C6ADFE36CE6847D3B2.pdf (应用与环境生物学报 2020, 26(2): 469-478)",
+   "克雷伯氏变栖杆菌 — https://zh.wikipedia.org/zh-cn/Klebsiella"
+  ],
+  "note": "current_zh 克雷伯氏变栖杆菌 not seen on any journal page. 变栖克雷伯(氏)菌 used on 2 of 3 journal pages (one medical, one agricultural)."
  },
  "Lactobacillus acidophilus": {
   "zh": "嗜酸乳杆菌",
@@ -1167,7 +1177,8 @@
   "source_url": "https://zh.wikipedia.org/wiki/Paenibacillus",
   "source_title": "类芽孢杆菌属 - 维基百科，自由的百科全书",
   "evidence": "解糖类芽孢杆菌 Paenibacillus glucanolyticus (Alexander and Priest 1989) Shida et al. 1997",
-  "note": "Single source (a Wikipedia species list); no journal page found."
+  "note": "Single source (a Wikipedia species list); no journal page found. Rechecked against mainland journals: not_found. No journal page I could open names it. A search snippet showed 溶葡杆菌(Paenibacillus glucanolyticus) in 微生物学报 2023, 63(9) (actamicro.ijournals.cn 20230923), but the page returned 403 and the PDF was refused, so it is not cited. current_zh 解糖类芽孢杆菌 (zh.wikipedia list) and 解葡聚糖类芽孢杆菌 not seen in any journal. Keep the wiki name only if the app accepts a non-journal source.",
+  "also": []
  },
  "Paenibacillus polymyxa": {
   "zh": "多粘类芽孢杆菌",
@@ -1434,8 +1445,12 @@
   "source_url": "https://zh.wikipedia.org/wiki/球腔菌属",
   "source_title": "球腔菌属 - 维基百科，自由的百科全书",
   "evidence": "斐济球腔菌 Mycosphaerella fijiensis Morelet，香蕉黑条叶斑病菌",
-  "also": "香蕉黑条叶斑病菌",
-  "note": "Name is for the former sexual-state synonym Mycosphaerella fijiensis. Guess 斐济假尾孢 (anamorph name) not seen on any opened page; app may prefer showing 斐济球腔菌 or keep genus-matched form only if verified later."
+  "also": [
+   "香蕉黑条叶斑病菌",
+   "香蕉黑条叶斑病菌 (Mycosphaerella fijiensis Morelet; pathogen label, not a formal name) — https://www.ippc.int/static/media/files/reportingobligation/2019/12/18/Catalogue_of_Quarantine_Pests_for_Import_Plants_to_China_update20130306.pdf",
+   "斐济球腔菌 (Mycosphaerella fijiensis; FAO AGROVOC term, not a journal) — https://agrovoc.fao.org/browse/agrovoc/en/page/c_36375?clang=zh"
+  ],
+  "note": "Name is for the former sexual-state synonym Mycosphaerella fijiensis. Guess 斐济假尾孢 (anamorph name) not seen on any opened page; app may prefer showing 斐济球腔菌 or keep genus-matched form only if verified later. Rechecked against mainland journals: blocked. Blocked: opening a 生物技术进展 2024 journal PDF (swjsjz.magtechjournal.com, id=1264) that a search showed pairing 香蕉黑条叶斑病菌 with Mycosphaerella fijiensis was stopped by a safety/content filter, so per the brief no name is chosen. No other journal page could be opened (Hainan journal site timed out; sciengine 菌物学报 PDF rate-limited). current_zh 斐济球腔菌 is supported only by zh.wikipedia and FAO AGROVOC (for the old name M. fijiensis); 斐济假尾孢 not seen anywhere. China's import quarantine list (2013 update) uses 香蕉黑条叶斑病菌."
  },
  "Pseudocercospora fuligena": {
   "status": "not_found",
@@ -1456,8 +1471,11 @@
   "source_url": "https://zh.wikipedia.org/wiki/球腔菌属",
   "source_title": "球腔菌属 - 维基百科，自由的百科全书",
   "evidence": "Mycosphaerella musicola R. Leach ex J.L. Mulder，香蕉黄条叶斑病菌 (listed as 香蕉生球腔菌)",
-  "also": "香蕉黄条叶斑病菌",
-  "note": "Name is for the former sexual-state synonym Mycosphaerella musicola. Guess 芭蕉假尾孢 not seen on any opened page."
+  "also": [
+   "香蕉黄条叶斑病菌",
+   "香蕉黄条叶斑病菌 (Mycosphaerella musicola J.L.Mulder; pathogen label) — https://www.ippc.int/static/media/files/reportingobligation/2019/12/18/Catalogue_of_Quarantine_Pests_for_Import_Plants_to_China_update20130306.pdf"
+  ],
+  "note": "Name is for the former sexual-state synonym Mycosphaerella musicola. Guess 芭蕉假尾孢 not seen on any opened page. Rechecked against mainland journals: not_found. No Chinese journal page could be opened that names the organism. A search summary mentioned a Chinese list giving 芭蕉假尾孢 for Pseudocercospora musae (likely trop.catas.cn), but that host does not resolve from this session and nothing was opened. current_zh 香蕉生球腔菌 (zh.wikipedia, for M. musicola) and 香蕉假尾孢 not seen in any journal."
  },
  "Pseudocercospora psophocarpi": {
   "status": "not_found",
@@ -1481,12 +1499,16 @@
   "also": "荧光菌 (zh.wikipedia 螢光假單胞菌 page)"
  },
  "Pseudomonas putida": {
-  "zh": "恋臭假单胞菌",
+  "zh": "恶臭假单胞菌",
   "status": "changed",
-  "source_url": "https://zh.wikipedia.org/wiki/Pseudomonas_putida",
-  "source_title": "戀臭假單胞菌 - 维基百科，自由的百科全书",
-  "evidence": "恋臭假单胞菌（Pseudomonas putida）是一种营腐生的土壤杆菌",
-  "note": "Also \"恋臭假单胞菌 Pseudomonas putida\" on the zh.wikipedia Pseudomonas page. The guess 恶臭假单胞菌 is a name in wide use, but no opened page showed it (search budget ran out). Either is defensible."
+  "source_url": "https://castjournals.cast.org.cn/joweb/wswxb/CN/1241045257996005399",
+  "source_title": "结合代谢组学和转录组学分析恶臭假单胞菌Y-9主动稳定胞内外pH的机制 (微生物学报 2024, 64(1): 174-188)",
+  "evidence": "恶臭假单胞菌(Pseudomonas putida)",
+  "also": [
+   "恶臭假单胞菌 (Pseudomonas putida HB3S-20) — https://search.napstic.cn/literature/periodical/010zgswfz202401014 (中国生物防治学报 2024)",
+   "恋臭假单胞菌 — https://zh.wikipedia.org/wiki/Pseudomonas_putida"
+  ],
+  "note": "current_zh 恋臭假单胞菌 is the zh.wikipedia title; it was not seen on any journal page. 恶臭假单胞菌 is the journal form."
  },
  "Pseudomonas syringae pv. lachrymans": {
   "zh": "丁香假单胞菌黄瓜致病变种",
@@ -1497,13 +1519,17 @@
   "note": "Guess 丁香假单胞菌流泪致病变种 not seen; journal uses 黄瓜致病变种."
  },
  "Pseudomonas syringae pv. tomato": {
-  "zh": "番茄细菌性叶斑病菌",
+  "zh": "丁香假单胞菌番茄致病变种",
   "status": "changed",
   "source_url": "https://www.chinaagrisci.com/CN/PDF/10.3864/j.issn.0578-1752.2017.12.011",
-  "source_title": "植物病原细菌分类最新进展 (冯洁, 中国农业科学 2017, 50(12):2305-2314)",
-  "evidence": "P. syringae pv. tomato（番茄细菌性叶斑病菌）",
-  "also": "丁香假单胞菌 (species)",
-  "note": "This is a pathogen-label name (\"…病菌\"), not a formal pathovar name. It is also on the zh.wikipedia Pseudomonas page (\"番茄细菌性叶斑病菌 Pseudomonas syringae pv. tomato\"). The formal form 丁香假单胞菌番茄致病变种 (the guess) was not seen on any opened page."
+  "source_title": "植物病原细菌分类最新进展 (冯洁, 中国农业科学 2017, 50(12): 2305-2314)",
+  "evidence": "表1: 丁香假单胞菌番茄致病变种 P. syringae pv. tomato | 番茄细菌性斑点病",
+  "also": [
+   "丁香假单胞菌番茄致病变种(Pst DC3000) — https://search.napstic.cn/literature/periodical/010dbnydxxb202406009 (东北农业大学学报 2024, 55(6): 90-98)",
+   "番茄细菌性叶斑病菌 (pathogen label; same review text and China import quarantine list) — https://www.chinaagrisci.com/CN/PDF/10.3864/j.issn.0578-1752.2017.12.011 ; https://www.ippc.int/static/media/files/reportingobligation/2019/12/18/Catalogue_of_Quarantine_Pests_for_Import_Plants_to_China_update20130306.pdf",
+   "番茄细菌性叶斑病菌 — https://www.chinaagrisci.com/CN/PDF/10.3864/j.issn.0578-1752.2017.12.011"
+  ],
+  "note": "current_zh 番茄细菌性叶斑病菌 is a pathogen label (disease + 菌); journals use the formal pathovar name 丁香假单胞菌番茄致病变种."
  },
  "Pseudoperonospora cubensis": {
   "zh": "古巴假霜霉",
@@ -1942,7 +1968,10 @@
   "source_url": "https://zh.wikipedia.org/wiki/Xanthomonas",
   "source_title": "黄单胞菌属 - 维基百科，自由的百科全书",
   "evidence": "油菜黄单胞菌大豆致病变种 Xanthomonas campestris pv. glycines",
-  "note": "Name is for the older synonym X. campestris pv. glycines. Single source (Wikipedia list). No Chinese name for the current X. citri pv. glycines combination was found."
+  "note": "Name is for the older synonym X. campestris pv. glycines. Single source (Wikipedia list). No Chinese name for the current X. citri pv. glycines combination was found. Rechecked against mainland journals: blocked. A web search for this organism was stopped by a safety/content filter, so per the brief the entry is marked blocked and no name is chosen. Before the block, the opened 中国农业科学 2017 review (table 1) listed '地毯黄单胞菌大豆致病变种 X. axonopodis pv. glycines | 大豆细菌性斑疹病'. A search for 柑橘黄单胞菌大豆致病变种 returned no Chinese page. current_zh 油菜黄单胞菌大豆致病变种 (zh.wikipedia, for X. campestris pv. glycines) was not seen in a journal.",
+  "also": [
+   "地毯黄单胞菌大豆致病变种 (X. axonopodis pv. glycines, older synonym; table entry, probably a typo for 地毯草…) — https://www.chinaagrisci.com/CN/PDF/10.3864/j.issn.0578-1752.2017.12.011"
+  ]
  },
  "Xanthomonas citri pv. mangiferaeindicae": {
   "zh": "芒果黑斑病菌",
@@ -1981,13 +2010,19 @@
   "note": "Main name from a single source (a Wikipedia list). The guess 水稻黄单胞菌稻生致病变种 was not seen."
  },
  "Xanthomonas phaseoli pv. manihotis": {
-  "zh": "地毯草黄单胞菌木薯致病变种",
+  "zh": "菜豆黄单胞木薯萎蔫致病变种",
   "status": "changed",
-  "source_url": "https://www.chinaagrisci.com/CN/PDF/10.3864/j.issn.0578-1752.2017.12.011",
-  "source_title": "植物病原细菌分类最新进展 (冯洁, 中国农业科学 2017, 50(12):2305-2314)",
-  "evidence": "地毯草黄单胞菌木薯致病变种（Xanthomonas axonopodis pv. manihotis）",
-  "also": "木薯细菌性萎蔫病菌 (same review and zh.wikipedia)",
-  "note": "Name is for the older synonym X. axonopodis pv. manihotis. No Chinese name was found for the current X. phaseoli pv. manihotis."
+  "source_url": "https://castjournals.cast.org.cn/joweb/rdzwxb/EN/PDF/10.3969/j.issn.1000-2561.2023.12.001",
+  "source_title": "中国木薯病害研究进展与展望 (时涛 等, 热带作物学报 2023, 44(12): 2355-2368)",
+  "evidence": "该病菌再次被命名为菜豆黄单胞木薯萎蔫致病变种（X. phaseoli pv. manihotis）",
+  "also": [
+   "菜豆黄单胞菌属木薯细菌性枯萎病致病种 (Xanthomonas phoseoli pv. manihotis, Xpm) — https://castjournals.cast.org.cn/joweb/rdzwxb/CN/PDF/10.3969/j.issn.1000-2561.2023.01.002 (热带作物学报 2023, 44(1): 9-16)",
+   "地毯草黄单胞木薯萎蔫致病变种 (X. axonopodis pv. manihotis, older synonym) — https://castjournals.cast.org.cn/joweb/rdzwxb/EN/PDF/10.3969/j.issn.1000-2561.2023.12.001",
+   "地毯草黄单胞菌木薯致病变种 (Xanthomonas axonopodis pv. manihotis, older synonym) — https://www.chinaagrisci.com/CN/PDF/10.3864/j.issn.0578-1752.2017.12.011",
+   "木薯细菌性萎蔫病菌 (pathogen label) — https://www.chinaagrisci.com/CN/PDF/10.3864/j.issn.0578-1752.2017.12.011",
+   "地毯草黄单胞菌木薯致病变种 — https://www.chinaagrisci.com/CN/PDF/10.3864/j.issn.0578-1752.2017.12.011"
+  ],
+  "note": "current_zh 地毯草黄单胞菌木薯致病变种 is correct only for the older name X. axonopodis pv. manihotis. For the current name the formal form seen is 菜豆黄单胞木薯萎蔫致病变种 (one review); other_suggestion 菜豆黄单胞菌木薯致病变种 was not seen verbatim."
  },
  "Xanthomonas spp.": {
   "zh": "黄单胞菌属",
@@ -2011,5 +2046,414 @@
   "evidence": "脂点黄斑病 Greasy spot | Zasmidium citri-griseum (F.E. Fisher) U. Braun & Crous | 柑橘灰平脐疣孢 (synonym Mycosphaerella citri Whiteside 柑橘球腔菌)",
   "also": "柑橘球腔菌 (for synonym Mycosphaerella citri; also on zh.wikipedia 球腔菌属)",
   "note": "Mycosystema 2022 citrus table T3 (first pass apparently missed this table)."
+ },
+ "__viruses_and_groups": {
+  "Cyanobacteria (mixed)": {
+   "zh": "蓝细菌",
+   "status": "changed",
+   "source_url": "https://zh.wikipedia.org/zh-cn/藍菌門",
+   "source_title": "蓝细菌门 - 维基百科，自由的百科全书",
+   "evidence": "蓝细菌（学名：Cyanobacteriota，英语：cyanobacteria）又称蓝绿菌、蓝菌，旧称蓝绿藻（blue-green algae）或蓝藻（blue algae）",
+   "also": "蓝藻; 蓝绿藻; 蓝绿菌; 蓝菌 — https://zh.wikipedia.org/zh-cn/藍菌門",
+   "note": "Group entry. Formal term 蓝细菌; 蓝藻 is the older/popular name farmers may know. Current value 'Cyanobacteria（混合蓝藻）' mixes Latin and Chinese; if a 'mixed' qualifier is wanted, 蓝细菌（混合）or 蓝藻（混合）would be a display choice, not a sourced name."
+  },
+  "Candidatus Phytoplasma asteris": {
+   "status": "not_found",
+   "also": "翠菊黄化组 (16SrI group name, seen in search snippets only)",
+   "note": "No opened Chinese page paired a Chinese name with 'Ca. P. asteris' or 'aster yellows phytoplasma'. Opened: zh.wikipedia 植原体 (lists species, Latin only); 林业科学 2017 16SrI MLSA article (Latin only); 世界林业研究 2026 review (no pairing). Likely form 翠菊黄化植原体 is unverified.",
+   "zh": ""
+  },
+  "Candidatus Phytoplasma aurantifolia": {
+   "zh": "来檬丛枝植原体",
+   "status": "changed",
+   "source_url": "https://www.ippc.int/static/media/files/reportingobligation/2019/12/18/Catalogue_of_Quarantine_Pests_for_Import_Plants_to_China_update20130306.pdf",
+   "source_title": "中华人民共和国进境植物检疫性有害生物名录 (2013年3月6日更新) / Catalogue of Quarantine Pests for Import Plants to the People's Republic of China (IPPC-hosted)",
+   "evidence": "310. Lime witches’ broom phytoplasma 来檬丛枝植原体",
+   "note": "The quarantine list pairs the Chinese name with the trivial name 'Lime witches' broom phytoplasma', not the Ca. binomial. EPPO (https://gd.eppo.int/taxon/PHYPAF, opened) lists 'Lime witches' broom phytoplasma' as an other name of 'Candidatus Phytoplasma aurantifolia', and also 'Candidatus Phytoplasma citri' (newer name for this taxon). 林业科学 2010 (html.rhhz.net/linyekexue/html/20100127.htm) mentions 'Ca. Phytoplasa aurantifolia' (16SrII) without a Chinese name."
+  },
+  "Candidatus Phytoplasma luffae": {
+   "status": "not_found",
+   "note": "Possible form 丝瓜丛枝植原体 (loofah witches' broom phytoplasma) not found on any opened Chinese page.",
+   "zh": ""
+  },
+  "Candidatus Phytoplasma oryzae": {
+   "status": "not_found",
+   "note": "Rice yellow dwarf phytoplasma (水稻黄萎/黄矮) work exists in China (FAFU 2024 news), but fafu.edu.cn pages returned 503; no opened page gave the pairing.",
+   "zh": ""
+  },
+  "Candidatus Phytoplasma trifolii": {
+   "status": "not_found",
+   "note": "No Chinese page found pairing a name with 'Ca. P. trifolii' / clover proliferation phytoplasma (16SrVI).",
+   "zh": ""
+  },
+  "Sooty mould fungi": {
+   "zh": "烟煤菌",
+   "status": "changed",
+   "source_url": "https://manu40.magtech.com.cn/Jwxb/article/2021/1672-6472/1672-6472-40-10-2550.shtml",
+   "source_title": "煤污病菌表皮生态位适应性进化机制研究进展 (菌物学报, 2021, 40(10): 2550-2561)",
+   "evidence": "烟煤菌（sooty moulds）与煤污菌（sooty blotch and flyspeck）在外观上有一定相似性,常常被人们混淆。",
+   "also": "煤污病菌/煤污菌 = sooty blotch and flyspeck (SBFS), a different group, same page; 煤烟病 (disease name, e.g. 柑橘煤烟病, search snippets only)",
+   "note": "Current guess 煤污病菌 is the term this journal uses for sooty blotch & flyspeck fungi, not sooty moulds. disease_zh 煤烟病 seen only in search snippets / page titles (e.g. 3种行道树叶片煤烟病真菌群落), not on the opened page."
+  },
+  "Banana bract mosaic virus": {
+   "zh": "香蕉苞片花叶病毒",
+   "status": "confirmed",
+   "source_url": "https://www.ippc.int/static/media/files/reportingobligation/2019/12/18/Catalogue_of_Quarantine_Pests_for_Import_Plants_to_China_update20130306.pdf",
+   "source_title": "中华人民共和国进境植物检疫性有害生物名录 (2013年3月6日更新) / Catalogue of Quarantine Pests for Import Plants to the People's Republic of China (IPPC-hosted)",
+   "evidence": "364. Banana bract mosaic virus, BBrMV 香蕉苞片花叶病毒",
+   "note": "Official PRC import quarantine list."
+  },
+  "Banana bunchy top virus": {
+   "zh": "香蕉束顶病毒",
+   "status": "confirmed",
+   "source_url": "https://www.rdzwxb.com/CN/Y2012/V33/I12",
+   "source_title": "热带作物学报 2012年第33卷第12期 目录 (article: 香蕉束顶病毒Haikou 2分离物DNA2编码框原核表达及抗血清制备)",
+   "evidence": "香蕉束顶病毒Haikou 2分离物DNA2编码框原核表达及抗血清制备 — abstract introduces the virus as BBTV (Banana bunchy top virus)",
+   "also": "香蕉束顶病 (disease) — https://www.catas.cn/contents/5/5111.html: '香蕉束顶病(Banana bunchy top virus，BBTV)'",
+   "note": "Acronym BBTV."
+  },
+  "Banana streak viruses": {
+   "zh": "香蕉线条病毒",
+   "status": "changed",
+   "source_url": "https://www.chinaagrisci.com/CN/abstract/abstract15804.shtml",
+   "source_title": "菠萝杆状DNA病毒的全基因组序列测定及分析 (中国农业科学, 2010, 43(9))",
+   "evidence": "香蕉线条病毒（Banana streak virus）Mys分离物（ BSV-Mys）",
+   "also": "香蕉线条病毒 also in 热带作物学报 2025, 46(9) SLCMV TaqMan paper (castjournals PDF): '香蕉线条病毒 [15]'",
+   "note": "Chinese sources use 香蕉线条病毒 (BSV), not 香蕉条纹病毒. Used as the collective term for the banana streak badnaviruses; no separate plural/group term found."
+  },
+  "Bean common mosaic virus": {
+   "zh": "菜豆普通花叶病毒",
+   "status": "confirmed",
+   "source_url": "https://lifescience.sinh.ac.cn/202505/20250512.htm",
+   "source_title": "大豆抗病毒机制研究进展 (生命科学, 2025, 37(5): 589-603)",
+   "evidence": "菜豆普通花叶病毒(bean common mosaic virus, BCMV)",
+   "note": "Also in 中国农业科学 2019 vegetable-virus table (row 24: 菜豆普通花叶病毒 Bean common mosaic virus (BCMV)) — https://www.chinaagrisci.com/article/2019/0578-1752/0578-1752-52-2-239/T3.html"
+  },
+  "Bhendi yellow vein mosaic virus": {
+   "status": "not_found",
+   "note": "No opened Chinese page names BYVMV / okra yellow vein mosaic virus. Okra yellow vein disease in Guangdong was attributed to 木尔坦棉花曲叶病毒 (CLCuMuV) per search snippets (plantprotection.ac.cn returned 503). 秋葵黄脉花叶病毒 unverified.",
+   "zh": ""
+  },
+  "Cactus virus X": {
+   "status": "not_found",
+   "note": "A 植物保护 2025 article titled '火龙果中仙人掌X病毒实时荧光定量PCR检测体系的建立及应用' appeared in search results, but plantprotection.ac.cn returned 503 on three tries, so 仙人掌X病毒 is not confirmed from an opened page. Likely confirmable when that site is reachable.",
+   "zh": ""
+  },
+  "Capsicum chlorosis virus": {
+   "zh": "辣椒褪绿病毒",
+   "status": "confirmed",
+   "source_url": "https://www.chinaagrisci.com/article/2019/0578-1752/0578-1752-52-2-239/T3.html",
+   "source_title": "表3 我国主要蔬菜作物上鉴定的63种病毒种类及其检出率 — 侵染我国主要蔬菜作物的病毒种类、分布与发生趋势 (中国农业科学, 2019, 52(2))",
+   "evidence": "60 辣椒褪绿病毒 Capsicum chlorosis tospovirus (CaCV)",
+   "note": "Acronym CaCV."
+  },
+  "Cassava mosaic begomoviruses": {
+   "zh": "木薯花叶双生病毒",
+   "status": "confirmed",
+   "source_url": "https://castjournals.cast.org.cn/joweb/rdzwxb/EN/PDF/10.3969/j.issn.1000-2561.2025.09.003",
+   "source_title": "斯里兰卡木薯花叶病毒 TaqMan 荧光定量 PCR 检测方法的建立及应用 (热带作物学报, 2025, 46(9))",
+   "evidence": "是已知 11 种木薯花叶双生病毒（Cassava Mosaic geminiviruses, CMGs）中的一种",
+   "also": "木薯花叶病毒 (Cassava mosaic virus) — https://search.napstic.cn/literature/periodical/010swaqxb202501003; 斯里兰卡木薯花叶病毒 (SLCMV, the species in Asia); 非洲木薯花叶病毒 (ACMV, PRC quarantine list)",
+   "note": "Group term. In Asia the relevant species is Sri Lankan cassava mosaic virus, 斯里兰卡木薯花叶病毒 (SLCMV)."
+  },
+  "Chilli veinal mottle virus": {
+   "zh": "辣椒脉斑驳病毒",
+   "status": "confirmed",
+   "source_url": "https://www.chinaagrisci.com/CN/Y2020/V53/I16/3412",
+   "source_title": "辣椒脉斑驳病毒的多基因联合检测与鉴定 (中国农业科学, 2020, 53(16): 3412-3420)",
+   "evidence": "辣椒脉斑驳病毒 — Chilli veinal mottle virus（ChiVMV） (title/abstract)",
+   "also": "红辣椒脉斑驳病毒 — https://www.chinaagrisci.com/article/2019/0578-1752/0578-1752-52-2-239/T3.html ; 辣椒叶脉斑驳病毒 — cited ref [11] on the same 2020 page",
+   "note": "Caution: the 2019 中国农业科学 table uses 红辣椒脉斑驳病毒 for ChiVMV and 辣椒脉斑驳病毒 for Pepper veinal mottle virus (PVMV). The 2020 dedicated ChiVMV paper uses 辣椒脉斑驳病毒."
+  },
+  "Citrus bent leaf viroid": {
+   "zh": "柑橘曲叶类病毒",
+   "status": "changed",
+   "source_url": "https://www.chinaagrisci.com/CN/10.3864/j.issn.0578-1752.2016.04.017",
+   "source_title": "用草本植物番茄鉴定五种柑橘类病毒 (中国农业科学, 2016, 49(4))",
+   "evidence": "柑橘曲叶类病毒（Citrus bent leaf viroid，CBLVd）",
+   "note": "柑橘弯叶类病毒 appears in a search hit (热带生物学报 2017 柑橘病害名录 PDF) but that site timed out three times, so it is not confirmed."
+  },
+  "Citrus exocortis viroid": {
+   "zh": "柑橘裂皮类病毒",
+   "status": "confirmed",
+   "source_url": "https://www.chinaagrisci.com/CN/10.3864/j.issn.0578-1752.2016.04.017",
+   "source_title": "用草本植物番茄鉴定五种柑橘类病毒 (中国农业科学, 2016, 49(4))",
+   "evidence": "柑橘裂皮类病毒（Citrus exocortis viroid，CEVd）",
+   "also": "柑桔裂皮类病毒 — https://gjs.swu.edu.cn/info/1019/5727.htm ('柑桔裂皮类病毒（Citrus excortis viroid, CEVd）')",
+   "note": "桔/橘 variant only."
+  },
+  "Citrus tristeza virus": {
+   "zh": "柑橘衰退病毒",
+   "status": "confirmed",
+   "source_url": "https://search.napstic.cn/literature/periodical/010gskx202312013",
+   "source_title": "柑橘衰退病毒RT-RPA-LFD可视化检测方法的建立及应用 (果树学报, 2023, 40(12): 2652-2660)",
+   "evidence": "柑橘衰退病毒(citrus tristeza virus,CTV)",
+   "also": "柑桔速衰病毒 (CTV) — https://html.rhhz.net/SWJSTB/html/2017-8-26.htm",
+   "note": "Acronym CTV."
+  },
+  "Cucumber green mottle mosaic virus": {
+   "zh": "黄瓜绿斑驳花叶病毒",
+   "status": "confirmed",
+   "source_url": "https://www.ippc.int/static/media/files/reportingobligation/2019/12/18/Catalogue_of_Quarantine_Pests_for_Import_Plants_to_China_update20130306.pdf",
+   "source_title": "中华人民共和国进境植物检疫性有害生物名录 (2013年3月6日更新) / Catalogue of Quarantine Pests for Import Plants to the People's Republic of China (IPPC-hosted)",
+   "evidence": "372. Cucumber green mottle mosaic virus, CGMMV 黄瓜绿斑驳花叶病毒",
+   "note": "Also in 中国农业科学 2019 vegetable-virus table row 6 and in the 2020 national quarantine pest list (农业农村部公告, gov.cn doc)."
+  },
+  "Cucumber mosaic virus": {
+   "zh": "黄瓜花叶病毒",
+   "status": "confirmed",
+   "source_url": "https://search.napstic.cn/literature/periodical/010zwblxb202404004",
+   "source_title": "云南茉莉花病毒种类初步鉴定及CMV茉莉花分离物CP基因序列分析 (植物病理学报, 2024, 54(4): 713-725)",
+   "evidence": "黄瓜花叶病毒(cucumber mosaic virus,CMV)",
+   "note": "Also 中国农业科学 2019 table row 1. In banana, the CMV disease is called 香蕉花叶心腐病 (catas.cn page)."
+  },
+  "Dasheen mosaic virus": {
+   "zh": "芋花叶病毒",
+   "status": "confirmed",
+   "source_url": "https://html.rhhz.net/SWJSTB/html/2017-8-26.htm",
+   "source_title": "植物病毒检测及脱毒方法的研究进展 (生物技术通报, 2017, 33(8): 26-33)",
+   "evidence": "芋花叶病毒（DMV）",
+   "note": "Only one opened source; pairing is by acronym DMV (DsMV is the current ICTV acronym)."
+  },
+  "Onion yellow dwarf virus": {
+   "zh": "洋葱黄矮病毒",
+   "status": "confirmed",
+   "source_url": "http://gxzw.ijournals.cn/gxzw/ch/reader/view_abstract.aspx?journal_id=gxzw&file_no=20120217&html_url=gxzw/article/html/20120217",
+   "source_title": "韭葱黄条病毒、洋葱黄矮病毒和胡葱黄条病毒六安分离物CP基因克隆及同源性分析 (广西植物, 2012)",
+   "evidence": "韭葱黄条病毒、洋葱黄矮病毒和胡葱黄条病毒六安分离物CP基因克隆 — CP gene cloning ... of Leek yellow stripe virus, Onion yellow dwarf virus and Shallot yellow stripe virus",
+   "note": "Pairing is via the parallel Chinese/English titles (same order)."
+  },
+  "Papaya leaf curl virus": {
+   "zh": "番木瓜曲叶病毒",
+   "status": "changed",
+   "source_url": "https://www.chinaagrisci.com/CN/10.3864/j.issn.0578-1752.at-2004-2751",
+   "source_title": "侵染广州番木瓜的曲叶病毒DNA-A分子特征及生物学测定 (中国农业科学, 2005, 38(9): 1805-1810)",
+   "evidence": "Keywords: 番木瓜曲叶病毒 / Papaya leaf curl virus",
+   "also": "中国番木瓜曲叶病毒 (Papaya leaf curl China virus, PaLCuCNV) — https://www.chinaagrisci.com/article/2019/0578-1752/0578-1752-52-2-239/T3.html ; 广东番木瓜曲叶病毒 (papaya leaf curl Guangdong virus) — same 2005 page",
+   "note": "Mainland sources use 番木瓜 (not 木瓜) and 曲叶 (not 卷叶). Acronym PaLCuV."
+  },
+  "Papaya ringspot virus": {
+   "zh": "番木瓜环斑病毒",
+   "status": "changed",
+   "source_url": "https://www.chinaagrisci.com/article/2019/0578-1752/0578-1752-52-2-239/T3.html",
+   "source_title": "表3 我国主要蔬菜作物上鉴定的63种病毒种类及其检出率 — 侵染我国主要蔬菜作物的病毒种类、分布与发生趋势 (中国农业科学, 2019, 52(2))",
+   "evidence": "23 番木瓜环斑病毒 Papaya ringspot virus (PRSV)",
+   "note": "Also zh.wikipedia: '番木瓜环斑病毒（学名：Papaya ringspot virus，缩写：PRSV）' (https://zh.wikipedia.org/zh-cn/番木瓜环斑病毒). Current guess 木瓜环斑病毒 uses 木瓜 instead of 番木瓜."
+  },
+  "Pepper mild mottle virus": {
+   "zh": "辣椒轻斑驳病毒",
+   "status": "confirmed",
+   "source_url": "https://search.napstic.cn/literature/periodical/010hnnykx202409008",
+   "source_title": "辣椒轻斑驳病毒RT-RAA-CRISPR/Cas12a可视化检测方法的建立 (河南农业科学 2024, 53(9))",
+   "evidence": "辣椒轻斑驳病毒(Pepper mild mottle virus,PMMoV)",
+   "note": "Also used in 热带作物学报 page (castjournals.cast.org.cn/joweb/rdzwxb/CN/1276213327835567092)."
+  },
+  "Pepper yellow leaf curl Indonesia virus": {
+   "status": "not_found",
+   "note": "3 searches (English+Chinese); only English/Indonesian/EPPO sources (PepYLCIV/PYLCIV, Begomovirus capsicumindonesiaense). No Chinese page names it; current AI form 辣椒黄化曲叶印度尼西亚病毒 unverified.",
+   "zh": ""
+  },
+  "Pineapple mealybug wilt-associated viruses": {
+   "zh": "菠萝凋萎病病毒",
+   "status": "changed",
+   "source_url": "https://www.rdzwxb.com/CN/Y2010/V31/I6/1003",
+   "source_title": "应用 RT-PCR 方法检测菠萝凋萎病病毒 (热带作物学报 2010, 31(6))",
+   "evidence": "Chinese title 应用 RT-PCR 方法检测菠萝凋萎病病毒 / English title 'Detection of Pineapple Mealybug Wilt-associated Viruses with RT-PCR'",
+   "also": [
+    "菠萝凋萎相关病毒 — https://www.ahs.ac.cn/CN/Y2014/V41/I6/1257 (园艺学报 2014 title '菠萝凋萎相关病毒-2实时荧光定量RT-PCR检测方法的建立'; seen only in search snippet, page returned 403, not opened)"
+   ],
+   "note": "Weak: pairing is title-to-title only. 菠萝凋萎相关病毒 (PMWaV) may be the better formal form but could not be opened (ahs.ac.cn 403). Disease: 菠萝凋萎病 (MWP)."
+  },
+  "Piper yellow mottle virus": {
+   "status": "not_found",
+   "note": "4 searches; Chinese work on PYMoV in Hainan is in English (J. Phytopathol. 2021, 169:247). x-mol page opened but showed no title/name. Current AI form 胡椒黄斑驳病毒 unverified.",
+   "zh": ""
+  },
+  "Potato leafroll virus": {
+   "zh": "马铃薯卷叶病毒",
+   "status": "confirmed",
+   "source_url": "https://opaj.napstic.cn/periodicalArticle/0120160700406731",
+   "source_title": "30个马铃薯卷叶病毒CP基因序列分析 (山东农业大学学报(自然科学版) 2016, 47(3))",
+   "evidence": "Chinese title 30个马铃薯卷叶病毒CP基因序列分析 / English 'Analysis on CP Gene Sequences of Thirty Potato Leaf Roll Virus'; keyword 卷叶病毒 = potato leaf roll virus(PLRV)",
+   "note": "PLRV"
+  },
+  "Potato virus Y": {
+   "zh": "马铃薯Y病毒",
+   "status": "confirmed",
+   "source_url": "https://jgsw.hunnu.edu.cn/CN/Y2017/V26/I4/350",
+   "source_title": "全基因组序列的系统发育与重组分析鉴定我国马铃薯Y病毒株系 (激光生物学报 2017, 26(4))",
+   "evidence": "马铃薯 Y 病毒（Potato virus Y，PVY）",
+   "note": "Usually written without spaces: 马铃薯Y病毒 (current_zh had spaces '马铃薯 Y 病毒'; same name). PVY"
+  },
+  "Rice grassy stunt virus": {
+   "zh": "水稻草状矮化病毒",
+   "status": "confirmed",
+   "source_url": "https://www.casb.org.cn/CN/Y2014/V30/I36/120",
+   "source_title": "水稻草状矮化病毒侵染下水稻根发育相关基因的表达分析 (中国农学通报 2014, 30(36))",
+   "evidence": "水稻草状矮化病毒(Rice grassy stunt virus, RGSV)",
+   "also": [
+    "水稻草矮病毒 — https://html.rhhz.net/SWJSTB/html/2018-2-45.htm (生物技术通报 2018 review title/keyword)",
+    "水稻草状矮缩病毒 — same rhhz page (reference title)"
+   ],
+   "note": "Names vary; 水稻草矮病毒 is a common short form. RGSV"
+  },
+  "Rice ragged stunt virus": {
+   "zh": "水稻齿叶矮缩病毒",
+   "status": "confirmed",
+   "source_url": "https://nkdb.magtechjournal.com/CN/Y2008/V10/I5/8",
+   "source_title": "水稻齿叶矮缩病毒的研究进展 (中国农业科技导报 2008, 10(5))",
+   "evidence": "水稻齿叶矮缩病毒（rice ragged stunt virus,RRSV）属呼肠孤病毒科水稻病毒属",
+   "note": "RRSV"
+  },
+  "Rice tungro viruses": {
+   "zh": "水稻东格鲁杆状病毒、水稻东格鲁球状病毒",
+   "status": "changed",
+   "source_url": "https://agrovoc.fao.org/browse/agrovoc/zh/page/c_f6940eb3",
+   "source_title": "AGROVOC: 水稻东格鲁杆状病毒 (rice tungro bacilliform virus)",
+   "evidence": "Preferred zh label 水稻东格鲁杆状病毒 = rice tungro bacilliform virus (RTBV); AGROVOC c_f48899c1: 水稻东格鲁球状病毒 = rice tungro spherical virus (RTSV)",
+   "also": [
+    "水稻东格鲁球形病毒, 水稻球形病毒 — https://agrovoc.fao.org/browse/agrovoc/en/page/c_f48899c1"
+   ],
+   "note": "Group = the two tungro viruses; no opened page uses a collective '水稻东格鲁病毒'. Source is FAO AGROVOC thesaurus, not a Chinese journal. If one label is needed, '水稻东格鲁病毒' is a reasonable collective but unsourced. Disease: 水稻东格鲁病 (search snippet only)."
+  },
+  "Soybean mosaic virus": {
+   "zh": "大豆花叶病毒",
+   "status": "confirmed",
+   "source_url": "https://zwxb.chinacrops.org/CN/Y2025/V51/I5/1248",
+   "source_title": "基于闭合哑铃介导等温扩增可视化检测大豆花叶病毒SC15方法的建立及应用 (作物学报 2025, 51(5))",
+   "evidence": "大豆花叶病毒(soybean mosaic virus, SMV)",
+   "note": "SMV"
+  },
+  "Sugarcane mosaic virus": {
+   "zh": "甘蔗花叶病毒",
+   "status": "confirmed",
+   "source_url": "https://zwxb.chinacrops.org/CN/Y2020/V46/I11/1722",
+   "source_title": "甘蔗PsbS亚基应答甘蔗花叶病毒侵染及其与6K2蛋白的互作研究 (作物学报 2020, 46(11))",
+   "evidence": "甘蔗花叶病毒(Sugarcane mosaic virus, SCMV)",
+   "note": "SCMV"
+  },
+  "Sweet potato chlorotic stunt virus": {
+   "zh": "甘薯褪绿矮化病毒",
+   "status": "changed",
+   "source_url": "https://search.napstic.cn/literature/periodical/010zgnykx202414007",
+   "source_title": "甘薯褪绿矮化病毒西非株系RT-RPA-LFD检测方法的建立与应用 (中国农业科学 2024, 57(14))",
+   "evidence": "甘薯褪绿矮化病毒(sweet potato chlorotic stunt virus,SPCSV)",
+   "note": "Mainland journals use 甘薯 not 番薯. SPCSV"
+  },
+  "Sweet potato feathery mottle virus": {
+   "zh": "甘薯羽状斑驳病毒",
+   "status": "changed",
+   "source_url": "https://www.chinaagrisci.com/CN/Y2020/V53/I11/2207",
+   "source_title": "甘薯羽状斑驳病毒O株系和RC株系中国分离物全基因组序列分析及其遗传特征 (中国农业科学 2020, 53(11))",
+   "evidence": "甘薯羽状斑驳病毒（Sweet potato feathery mottle virus,SPFMV）",
+   "note": "Mainland journals use 甘薯 not 番薯. SPFMV"
+  },
+  "Tobacco mosaic virus": {
+   "zh": "烟草花叶病毒",
+   "status": "confirmed",
+   "source_url": "https://zh.wikipedia.org/wiki/烟草花叶病毒",
+   "source_title": "烟草花叶病毒 - 维基百科",
+   "evidence": "烟草花叶病毒（Tobacco mosaic virus；TMV），又譯為烟草镶嵌病毒",
+   "also": [
+    "烟草镶嵌病毒 — https://zh.wikipedia.org/wiki/烟草花叶病毒"
+   ],
+   "note": "TMV"
+  },
+  "Tomato brown rugose fruit virus": {
+   "zh": "番茄褐色皱纹果病毒",
+   "status": "changed",
+   "source_url": "https://search.napstic.cn/literature/periodical/010yyxb202402018",
+   "source_title": "番茄褐色皱纹果病毒(ToBRFV)研究进展 (园艺学报 2024, 51(2))",
+   "evidence": "番茄褐色皱纹果病毒(tomato brown rugose fruit virus,ToBRFV)",
+   "note": "ToBRFV. Search snippets show 植物检疫 2020 also uses 番茄褐色皱纹果病毒. The form 番茄褐色皱果病毒 was not found on any opened page. Could not open the official quarantine list update (2021) to check its wording."
+  },
+  "Tomato leaf curl New Delhi virus": {
+   "zh": "新德里番茄曲叶病毒",
+   "status": "changed",
+   "source_url": "https://search.napstic.cn/literature/periodical/010zwjy202406005",
+   "source_title": "新德里番茄曲叶病毒的发生与研究进展 (植物检疫 2024, 38(6))",
+   "evidence": "新德里番茄曲叶病毒(tomato leaf curl New Delhi virus,ToLCNDV)",
+   "note": "Word order differs from guess (新德里 first). ToLCNDV"
+  },
+  "Tomato mosaic virus": {
+   "zh": "番茄花叶病毒",
+   "status": "confirmed",
+   "source_url": "https://search.napstic.cn/literature/periodical/010zwbh202404028",
+   "source_title": "基于RPA-CRISPR/Cas12a的番茄花叶病毒可视化检测方法的建立 (植物保护 2024, 50(4))",
+   "evidence": "番茄花叶病毒(tomato mosaic virus,ToMV)",
+   "note": "ToMV"
+  },
+  "Tomato spotted wilt virus": {
+   "zh": "番茄斑萎病毒",
+   "status": "confirmed",
+   "source_url": "https://www.ippc.int/static/media/files/reportingobligation/2019/12/18/Catalogue_of_Quarantine_Pests_for_Import_Plants_to_China_update20130306.pdf",
+   "source_title": "中华人民共和国进境植物检疫性有害生物名录 (Catalogue of Quarantine Pests for Import Plants to China, update 2013-03-06, IPPC copy)",
+   "evidence": "391. Tomato spotted wilt virus, TSWV 番茄斑萎病毒",
+   "note": "TSWV; also paired on 热带作物学报 page (castjournals rdzwxb 1276213327835567092)."
+  },
+  "Tomato yellow leaf curl virus": {
+   "zh": "番茄黄化曲叶病毒",
+   "status": "confirmed",
+   "source_url": "https://html.rhhz.net/njnydxxb/201506004.htm",
+   "source_title": "番茄中受TYLCV诱导上调表达基因tetraspanin3的功能分析 (南京农业大学学报 2015, 38(6))",
+   "evidence": "Keyword 番茄黄化曲叶病毒 = Tomato yellow leaf curl virus (TYLCV)",
+   "also": [
+    "番茄黄曲叶病毒 — search snippet only (园艺学报 2024 title), not opened"
+   ],
+   "note": "TYLCV"
+  },
+  "Turnip mosaic virus": {
+   "zh": "芜菁花叶病毒",
+   "status": "confirmed",
+   "source_url": "https://search.napstic.cn/literature/periodical/010dbnydxxb200801030",
+   "source_title": "芜菁花叶病毒研究现状 (东北农业大学学报 2008, 39(1))",
+   "evidence": "芜菁花叶病毒(Turnip mosaic virus,TuMV)寄主范围广、危害大",
+   "note": "TuMV"
+  },
+  "Watermelon mosaic virus": {
+   "zh": "西瓜花叶病毒",
+   "status": "confirmed",
+   "source_url": "https://search.napstic.cn/literature/periodical/010zwblxb202403002",
+   "source_title": "河南省济源市西瓜病毒检测及和西瓜花叶病毒基因组分析 (植物病理学报 2024, 54(3))",
+   "evidence": "西瓜花叶病毒(watermelon mosaic virus,WMV)",
+   "note": "WMV"
+  },
+  "Watermelon silver mottle virus": {
+   "zh": "西瓜银色斑驳病毒",
+   "status": "confirmed",
+   "source_url": "https://search.napstic.cn/literature/periodical/010zwblxb202402005",
+   "source_title": "侵染云南早春西瓜的西瓜银色斑驳病毒和黄瓜花叶病毒分离鉴定 (植物病理学报 2024, 54(2))",
+   "evidence": "侵染早春西瓜的病毒为西瓜银色斑驳病毒(WS-MoV)和黄瓜花叶病毒(CMV)",
+   "also": [
+    "西瓜银斑驳病毒 — https://search.napstic.cn/literature/periodical/010zwblxb202401023 (植物病理学报 2024, 54(1) title)",
+    "西瓜银斑驳病毒 — https://qikan.com.cn/article/ccav20251233.html (中国瓜菜 2025)",
+    "西瓜银灰斑驳病毒 — https://search.napstic.cn/literature/periodical/010zwblxb202404024 (植物病理学报 2024, 54(4) title)"
+   ],
+   "note": "Three forms in use, even within one journal in one year; none clearly dominant. WSMoV"
+  },
+  "Woodiness-associated viruses": {
+   "status": "not_found",
+   "also": [
+    "东亚西番莲病毒 (East Asian Passiflora virus, EAPV) — https://castjournals.cast.org.cn/joweb/rdzwxb/CN/1276598102840709946 (member virus only)"
+   ],
+   "note": "Assumed passion fruit woodiness complex. No opened Chinese page gives a group term or a Chinese name for PWV (passion fruit woodiness virus); '木质化' not found on opened pages. Current AI form 木质化相关病毒 unverified. No source name found; the app keeps a Chinese description of the group, not a name.",
+   "zh": ""
+  },
+  "Yam virus complex": {
+   "status": "not_found",
+   "note": "3 searches; no opened page gives a Chinese group term. Search snippets only mention 山药病毒病 and member names (e.g. 日本山药花叶病毒 JYMV), not opened or verified. Current AI form 薯蓣病毒复合体 unverified. No source name found; the app keeps a Chinese description of the group, not a name.",
+   "zh": ""
+  },
+  "Zucchini yellow mosaic virus": {
+   "zh": "小西葫芦黄花叶病毒",
+   "status": "changed",
+   "source_url": "https://search.napstic.cn/literature/periodical/010zgxgtg202312002",
+   "source_title": "小西葫芦黄花叶病毒甜瓜分离物的基因组及其侵染性克隆 (中国瓜菜 2023, 36(12))",
+   "evidence": "小西葫芦黄花叶病毒(zucchini yellow mosaic virus,ZYMV)",
+   "also": [
+    "小西葫芦黄花叶病毒 — https://search.napstic.cn/literature/periodical/010zwblxb202403002 (植物病理学报 2024)"
+   ],
+   "note": "Standard mainland form has 小 prefix; many journal titles in search use it. ZYMV"
+  }
  }
 }

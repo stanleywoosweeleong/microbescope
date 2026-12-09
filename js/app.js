@@ -391,8 +391,8 @@ function renderStage() {
   const sideTag = isGood(m) && isBad(m) ? ['good', 'Beneficial, but can cause disease'] : isBad(m) ? ['bad', (m.amis.functions || []).includes('spoiler') && !(m.amis.functions || []).includes('pathogen') ? 'Ferment spoiler' : 'Crop pathogen'] : ['good', 'Beneficial'];
   if (a.F && a.F.safety && a.F.safety.level === 'high') sideTag.splice(0, 2, 'bad', 'Human health risk: not for farm use');
   $('#tag').innerHTML = `${esc(GROUP_LABEL[m.group] || '')} · <span class="sidetag ${sideTag[0]}">${sideTag[1]}</span>`;
-  const cn = m.sci ? I18N.name(m.name) : '';
-  $('#name').innerHTML = (m.sci ? `<i>${esc(m.name)}</i>` : esc(m.name)) + (cn ? ` <span class="cname" data-noi18n>${esc(cn)}</span>` : '');
+  const cn = I18N.name(m.name);
+  $("#name").innerHTML = (m.sci ? `<i>${esc(m.name)}</i>` : cn ? `<span data-noi18n>${esc(m.name)}</span>` : esc(m.name)) + (cn ? ` <span class="cname" data-noi18n>${esc(cn)}</span>` : '');
   $('#name').style.fontStyle = 'normal';
   $('#renamed').hidden = !m.renamed; $('#renamed').innerHTML = m.renamed ? sciText(m.renamed) : '';
   $('#look').textContent = m.look;
