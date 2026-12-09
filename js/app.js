@@ -160,6 +160,26 @@ const WARN_IC = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stro
 /* ---------- State ---------- */
 const state = { tab: 'scope', m: MICROBES.find(m => m.name === 'Bacillus subtilis') || MICROBES[0], view: null, mode: null, zoom: 1, labels: true, still: false, kind: 'all', job: 'any', q: '', side: 'good' };
 
+/* ---------- Theme: Auto follows the phone; Light or Dark overrides it (stored on this device) ---------- */
+const THEME_ICON = {
+  auto: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="8"/><path d="M12 4a8 8 0 0 1 0 16z" fill="currentColor" stroke="none"/></svg>',
+  light: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5.3 5.3l1.6 1.6M17.1 17.1l1.6 1.6M5.3 18.7l1.6-1.6M17.1 6.9l1.6-1.6"/></svg>',
+  dark: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/></svg>'
+};
+const THEME_LABEL = { auto: 'Theme: automatic (follows your phone). Tap for light.', light: 'Theme: light. Tap for dark.', dark: 'Theme: dark. Tap for automatic.' };
+let THEME = 'auto'; try { const t = localStorage.getItem('ms-theme'); if (t === 'light' || t === 'dark') THEME = t; } catch (e) {}
+function applyTheme(t, save) {
+  THEME = t; const r = document.documentElement;
+  if (t === 'auto') r.removeAttribute('data-theme'); else r.setAttribute('data-theme', t);
+  if (save) { try { if (t === 'auto') localStorage.removeItem('ms-theme'); else localStorage.setItem('ms-theme', t); } catch (e) {} }
+  document.querySelectorAll('[data-theme-btn]').forEach(b => { b.innerHTML = THEME_ICON[t]; b.setAttribute('aria-label', THEME_LABEL[t]); b.title = THEME_LABEL[t].split('.')[0]; });
+}
+document.querySelectorAll('[data-theme-btn]').forEach(b => b.addEventListener('click', () => {
+  applyTheme({ auto: 'light', light: 'dark', dark: 'auto' }[THEME], true);
+  const say = document.getElementById('dkSay'); if (say) say.textContent = THEME_LABEL[THEME].split('.')[0];
+}));
+applyTheme(THEME, false);
+
 /* ---------- Slide tray ---------- */
 const KINDS = [['all', 'All'], ['bacterium', 'Bacteria'], ['actino', 'Actinomycetes'], ['fungus', 'Fungi'], ['yeast', 'Yeasts'], ['virus', 'Viruses'], ['animal', 'Nematodes'], ['other', 'Others']];
 const JOBS = { good: [['any', 'Any job'], ['nitrogen_fixation', 'Fix nitrogen'], ['phosphate', 'Free phosphorus'], ['antifungal', 'Fight disease'], ['insect_control', 'Kill insects'], ['nematode_control', 'Nematodes'], ['mycorrhizal', 'Mycorrhiza'], ['compost_activator', 'Compost']], bad: [['any', 'All'], ['pathogen', 'Crop diseases'], ['spoiler', 'Ferment spoilers']] };

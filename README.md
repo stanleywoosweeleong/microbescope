@@ -20,6 +20,7 @@ Live site (once GitHub Pages is on): https://stanleywoosweeleong.github.io/micro
 - **Size ruler**: every microbe on one log scale, next to clay, silt, sand, root hairs and human hair.
 - **Quiz**: name the microbe from an unlabelled slide.
 - Works offline and installs as an app (PWA).
+- Light, dark or automatic theme: the button in the header (on phones, in the "Go to" sheet) cycles Auto → Light → Dark. Auto follows the phone setting; the choice is remembered on that device.
 
 ## Where it comes from
 
