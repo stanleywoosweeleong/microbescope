@@ -759,12 +759,19 @@ function renderMix() {
   const what = [A.name, B && B.name, key !== 'none' && ADDS.find(x => x[0] === key)[1].split(' (')[0].toLowerCase()].filter(Boolean);
   const unk = [pr, ea, eb].filter(x => x && x.lvl !== 'ok' && x.lvl !== 'good').every(x => x.unknown) && [pr, ea, eb].some(x => x && x.unknown);
   const sub = worst === 'bad' ? 'Do not use these together.' : worst === 'care' ? (unk ? 'We found no published test of this mix. Do the jar test below before you fill the tank.' : 'Do the jar test below before you fill the tank.') : worst === 'good' ? 'Published trials show they work well together.' : 'Published tests found no harm.';
-  $('#mixVerdict').innerHTML = !B && key === 'none' ? `<div class="verdict ok"><b>What else goes in the tank?</b><span>Choose a second microbe or a farm input above to check them together.</span></div>` : `<div class="verdict ${worst}"><b>${head}</b><span>${sciText(what.join(' + '))}. ${sciText(sub)}</span></div>`;
+  $('#mixVerdict').innerHTML = !B && key === 'none' ? `<div class="verdict ok"><b>What else goes in the tank?</b><span>Choose a second microbe or a farm input above to check them together.</span></div>` : `<div class="verdict ${worst}"><b>${head}</b><span>${what.map(w => `<bdi>${sciText(w)}</bdi>`).join(' + ')}. <bdi>${sciText(sub)}</bdi></span></div>`;
   // the drop
   const items = [{ m: A, state: ea ? ea.state : 'ok' }].concat(B && B !== A ? [{ m: B, state: eb ? eb.state : 'ok' }] : []);
   $('#mixDrop').innerHTML = dropSvg(items);
   const hurt = items.filter(it => it.state !== 'ok');
-  $('#mixDropCap').innerHTML = `<b>A drop from the jar, after 30 minutes.</b> ` + (hurt.length ? sciText(hurt.map(it => it.state === 'dead' ? `${it.m.name} is killed: ${isFungal(it.m) || AMF_RE.test(it.m.name) ? 'spores and threads shrivel and will not grow' : 'cells stop swimming, shrink and leak'}.` : `Some ${it.m.name} cells are damaged.`).join(' ')) : 'The cells look as they do in plain water.') + (items.length > 1 ? ' Each half is shown at its own magnification.' : '') + (pr && pr.rel !== 'meet' && !hurt.length ? ' A fight between the two microbes does not show in the jar; it shows on the dish.' : '');
+  // each sentence is its own piece, so it translates whatever the pair and the input
+  const nmH = m => m.sci ? `<i>${esc(m.name)}</i>` : esc(T(m.name));
+  const sent = [];
+  if (hurt.length) hurt.forEach(it => sent.push(`<bdi data-noi18n>${it.state === 'dead' ? fmt(isFungal(it.m) || AMF_RE.test(it.m.name) ? '{0} is killed: spores and threads shrivel and will not grow.' : '{0} is killed: cells stop swimming, shrink and leak.', [nmH(it.m)]) : fmt('Some {0} cells are damaged.', [nmH(it.m)])}</bdi>`));
+  else sent.push('<bdi>The cells look as they do in plain water.</bdi>');
+  if (items.length > 1) sent.push('<bdi>Each half is shown at its own magnification.</bdi>');
+  if (pr && pr.rel !== 'meet' && !hurt.length) sent.push('<bdi>A fight between the two microbes does not show in the jar; it shows on the dish.</bdi>');
+  $('#mixDropCap').innerHTML = `<b>A drop from the jar, after 30 minutes.</b> ` + sent.join(' ');
   // the dish
   $('#mixDishFig').hidden = !B || B === A;
   if (B && B !== A) {
