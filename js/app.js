@@ -73,6 +73,8 @@ function drawing(m, view) {
   return drawCache.get(k);
 }
 const SLOTS = [[10, 46, 'start'], [330, 46, 'end'], [10, 236, 'start'], [330, 236, 'end'], [10, 142, 'start'], [330, 142, 'end']];
+const LBL_CTX = (() => { try { const c = document.createElement('canvas').getContext('2d'); c.font = '650 10.5px "Instrument Sans", system-ui, -apple-system, "Segoe UI", sans-serif'; return c; } catch (e) { return null; } })();
+const lblW = l => LBL_CTX ? Math.max(LBL_CTX.measureText(l).width, tw(l) * 5.9) : tw(l) * 5.9;
 function wrapText(t, n) {
   if (I18N.wrap) return I18N.wrap(t, n);
   const w = t.split(' '), lines = []; let cur = '';
@@ -86,8 +88,8 @@ function resolveLabels(d, mode, z) {
   const used = [], out = [];
   const clear = p => used.every(u => Math.hypot(u[0] - p[0], u[1] - p[1]) > 22);
   let list = (d.labels || []).slice();
-  if (mode === 'flag') list.push(['cell', T('Flagella (shown by the stain)')]);
-  if (mode === 'caps') list.push(['cell', T('Clear halo = slime capsule')]);
+  if (mode === 'flag') list.push(['cell', 'Flagella (shown by the stain)']);
+  if (mode === 'caps') list.push(['cell', 'Clear halo = slime capsule']);
   list.forEach(l => {
     let pt = null, text, onlyMode;
     if (typeof l[0] === 'number') { pt = tp(l[0], l[1]); text = l[2]; onlyMode = l[3]; }
@@ -133,7 +135,7 @@ function eyepiece(m, view, mode, z, opts = {}) {
     let L = '';
     resolveLabels(d, mode, z).forEach(({ pt, text, slot }) => {
       const [sx, sy, an] = slot, lines = wrapText(text, 22), lh = 13, cw = 5.9;
-      const w = Math.max(...lines.map(l => tw(l))) * cw + 10, h = lines.length * lh + 5;
+      const w = Math.max(...lines.map(lblW)) + 12, h = lines.length * lh + 5;
       const top = sy > 140 ? sy - h : sy - 13;
       const bx = an === 'start' ? sx - 4 : sx - w + 4;
       const ex = an === 'start' ? bx + w : bx, ey = top + Math.min(h, 17) / 2;
@@ -147,8 +149,8 @@ function eyepiece(m, view, mode, z, opts = {}) {
     const bw = Math.max(sb.len, 40) + 20;
     s += `<rect x="${(CX - bw / 2).toFixed(1)}" y="244" width="${bw.toFixed(1)}" height="28" rx="8" fill="#1E1A16" opacity=".82"/><rect class="bar" x="${(CX - sb.len / 2).toFixed(1)}" y="250" width="${sb.len.toFixed(1)}" height="4"/><text x="${CX}" y="267" text-anchor="middle" class="lblm">${sb.txt}</text>`;
   }
-  const label = opts.aria || `${T(m.name)}, ${T(view.label)}${MODES[mode] ? ', ' + T(MODES[mode]) : ''}`;
-  return `<svg class="il${opts.cls ? ' ' + opts.cls : ''}" viewBox="0 0 340 284" data-stain="${mode}" data-gram="${d.gram || ''}" role="img" aria-label="${esc(label)}" xmlns="http://www.w3.org/2000/svg">${s}</svg>`;
+  const label = opts.aria ? T(opts.aria) : opts.aria === "" ? "" : `${T(m.name)}, ${T(view.label)}${MODES[mode] ? ', ' + T(MODES[mode]) : ''}`;
+  return `<svg class="il${opts.cls ? ' ' + opts.cls : ''}" viewBox="0 0 340 284" data-stain="${mode}" data-gram="${d.gram || ''}" role="img" aria-label="${esc(label)}" data-noi18n xmlns="http://www.w3.org/2000/svg">${s}</svg>`;
 }
 
 /* ---------- Fact helpers ---------- */
@@ -759,7 +761,7 @@ function renderMix() {
   const what = [A.name, B && B.name, key !== 'none' && ADDS.find(x => x[0] === key)[1].split(' (')[0].toLowerCase()].filter(Boolean);
   const unk = [pr, ea, eb].filter(x => x && x.lvl !== 'ok' && x.lvl !== 'good').every(x => x.unknown) && [pr, ea, eb].some(x => x && x.unknown);
   const sub = worst === 'bad' ? 'Do not use these together.' : worst === 'care' ? (unk ? 'We found no published test of this mix. Do the jar test below before you fill the tank.' : 'Do the jar test below before you fill the tank.') : worst === 'good' ? 'Published trials show they work well together.' : 'Published tests found no harm.';
-  $('#mixVerdict').innerHTML = !B && key === 'none' ? `<div class="verdict ok"><b>What else goes in the tank?</b><span>Choose a second microbe or a farm input above to check them together.</span></div>` : `<div class="verdict ${worst}"><b>${head}</b><span>${what.map(w => `<bdi>${sciText(w)}</bdi>`).join(' + ')}. <bdi>${sciText(sub)}</bdi></span></div>`;
+  $('#mixVerdict').innerHTML = !B && key === 'none' ? `<div class="verdict ok"><b>What else goes in the tank?</b><span>Choose a second microbe or a farm input above to check them together.</span></div>` : `<div class="verdict ${worst}"><b>${head}</b><span>${what.map(w => `<bdi>${sciText(w)}</bdi>`).join(' + ')}${I18N.lang().startsWith('zh') ? '。' : '. '}<bdi>${sciText(sub)}</bdi></span></div>`;
   // the drop
   const items = [{ m: A, state: ea ? ea.state : 'ok' }].concat(B && B !== A ? [{ m: B, state: eb ? eb.state : 'ok' }] : []);
   $('#mixDrop').innerHTML = dropSvg(items);
