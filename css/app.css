@@ -357,15 +357,8 @@ footer{border-top:1px solid var(--line);padding:18px 0 calc(24px + env(safe-area
 /* ---------- Phones ---------- */
 @media (max-width:600px){
   body{font-size:15px}
-  main{padding:12px 0 calc(84px + env(safe-area-inset-bottom,0px))}
+  main{padding-top:12px}
   .wrap{padding-left:max(12px,env(safe-area-inset-left,0px));padding-right:max(12px,env(safe-area-inset-right,0px))}
-  /* Header scrolls away; the section tabs become a bottom bar that is always in reach */
-  header.top{position:static}
-  .top .wrap{min-height:52px;padding-bottom:0}
-  nav.tabs{position:fixed;left:0;right:0;bottom:0;z-index:40;gap:0;overflow:visible;background:var(--bench);border-top:1px solid rgba(255,255,255,.08);padding:4px max(4px,env(safe-area-inset-left,0px)) calc(4px + env(safe-area-inset-bottom,0px)) max(4px,env(safe-area-inset-right,0px))}
-  nav.tabs a{flex:1 1 0;min-width:0;justify-content:center;text-align:center;white-space:normal;line-height:1.15;font-size:.8rem;padding:6px 2px;min-height:52px;border-radius:12px}
-  footer{padding-bottom:calc(84px + env(safe-area-inset-bottom,0px))}
-  #pwa-toast{bottom:calc(env(safe-area-inset-bottom,0px) + 72px)}
   .card{padding:14px;border-radius:12px}
   .stage{gap:12px}
   .stage-h h2{font-size:1.4rem}
@@ -378,21 +371,120 @@ footer{border-top:1px solid var(--line);padding:18px 0 calc(24px + env(safe-area
   .fact{padding:9px 11px}
   .fact span{font-weight:550}
   .warnbox{font-size:.9rem}
-  /* Slide tray: its own scroll area, so 83 microbes don't make the page endless */
-  .tray{scroll-margin-top:12px}
+  /* Filter chips: one sideways-scrolling row each */
   .chips{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;margin:0 -12px;padding:0 12px;scroll-padding:0 12px}
   .chips::-webkit-scrollbar{display:none}
   .chips button{flex:none;min-height:36px}
-  .tray ul{display:block;max-height:min(68vh,560px);overflow-y:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch}
   /* Size ruler: the phone version is drawn narrow, no sideways scrolling */
   .ruler.compact svg{min-width:0}
   /* Keep the tapped bar's name in view above the bottom bar */
-  .ruler-pick{position:sticky;bottom:calc(68px + env(safe-area-inset-bottom,0px));background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:8px 10px;box-shadow:0 4px 14px rgba(0,0,0,.12);min-height:0}
+  .ruler-pick{position:sticky;bottom:calc(80px + env(safe-area-inset-bottom,0px));background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:8px 10px;box-shadow:0 4px 14px rgba(0,0,0,.12);min-height:0}
   .quiz .opts{grid-template-columns:1fr}
   .mix-art{grid-template-columns:1fr}
   .prose h2{font-size:1.45rem}
 }
 @media (max-width:360px){
-  nav.tabs a{font-size:.7rem;letter-spacing:-.01em}
   .facts{grid-template-columns:1fr}
 }
+
+/* ---------- Phones and tablets: bottom dock + "Go to" sheet (same pattern as the Soil Recovery app) ---------- */
+.dock,.dk-sheet,.dk-back,#totop{display:none}
+button,a,select,input,label,.dock,.dk-sheet{touch-action:manipulation}
+@media (max-width:900px){
+  /* no header: the dock at the bottom does all the navigating */
+  header.top{display:none}
+  main{padding-top:calc(12px + env(safe-area-inset-top,0px))}
+  .to-tray{display:none!important}
+  main{padding-bottom:calc(96px + env(safe-area-inset-bottom,0px))}
+  footer{padding-bottom:calc(96px + env(safe-area-inset-bottom,0px))}
+  #pwa-toast{bottom:calc(env(safe-area-inset-bottom,0px) + 82px)}
+  .scope-grid{display:block}
+  .stage-h .nav{display:none}            /* previous/next live in the dock */
+  .dock:not([hidden]){display:block;position:fixed;left:0;right:0;bottom:0;z-index:30;background:var(--surface);border-top:1px solid var(--line);padding-bottom:env(safe-area-inset-bottom,0px);box-shadow:0 -4px 16px rgba(0,0,0,.06)}
+  .dk-prog{height:4px;background:var(--line)}
+  .dk-prog i{display:block;height:100%;width:0;background:var(--accent);border-radius:0 2px 2px 0}
+  .dk-in{display:flex;align-items:center;gap:10px;padding-top:8px;padding-bottom:8px}
+  .dk-where{flex:1;min-width:0;min-height:48px;display:flex;align-items:center;gap:10px;padding:0 14px;border:1px solid var(--line);border-radius:999px;background:var(--surface);color:var(--ink);font:inherit;font-weight:700;font-size:1rem;text-align:left;cursor:pointer}
+  .dk-where svg{width:22px;height:22px;flex:none}
+  .dk-where span{min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .dk-where[aria-expanded="true"]{background:var(--sunk);border-color:var(--accent)}
+  .dk-btn{width:48px;height:48px;flex:none;border-radius:50%;border:1px solid var(--line);background:var(--sunk);color:var(--ink);display:grid;place-items:center;cursor:pointer;padding:0}
+  .dk-btn svg{width:24px;height:24px}
+  .dk-pri{background:var(--accent);color:var(--surface);border-color:var(--accent)}
+  .dk-btn:disabled{opacity:.35;cursor:default}
+  .dk-where:focus-visible,.dk-btn:focus-visible,.dk-x:focus-visible,.dk-secs a:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+  .dk-back:not([hidden]){display:block;position:fixed;inset:0;background:#000;opacity:.5;z-index:28}
+  .dk-sheet:not([hidden]){display:flex;flex-direction:column;position:fixed;left:50%;transform:translateX(-50%);bottom:calc(69px + env(safe-area-inset-bottom,0px));width:min(100%,560px);max-height:calc(100% - 96px - env(safe-area-inset-bottom,0px));z-index:29;background:var(--surface);color:var(--ink);border-radius:22px 22px 0 0;padding:10px max(14px,env(safe-area-inset-right,0px)) 10px max(14px,env(safe-area-inset-left,0px));box-shadow:0 -6px 30px rgba(0,0,0,.25)}
+  .dk-sheet.has-tray{height:calc(100% - 96px - env(safe-area-inset-bottom,0px))}
+  .dk-head{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:2px 2px 8px 6px;flex:none}
+  .dk-head h3{margin:0;font-size:1.05rem}
+  .dk-x{width:44px;height:44px;border-radius:50%;border:1px solid var(--line);background:var(--surface);color:var(--ink);display:grid;place-items:center;cursor:pointer;padding:0}
+  .dk-x svg{width:22px;height:22px}
+  /* sections: numbered rows when they are all the sheet shows, a compact row above the microbe list */
+  .dk-secs{display:grid;gap:4px;flex:none}
+  .dk-secs a{display:flex;align-items:center;gap:12px;min-height:48px;padding:0 12px;border-radius:12px;text-decoration:none;color:var(--ink);font-weight:650}
+  .dk-secs a .num{width:30px;height:30px;border-radius:50%;background:var(--sunk);display:grid;place-items:center;font:700 .85rem var(--f-mono);flex:none}
+  .dk-secs a[aria-current="page"]{background:var(--accent);color:#fff}
+  .dk-secs a[aria-current="page"] .num{background:rgba(255,255,255,.25);color:#fff}
+  .has-tray .dk-secs{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;margin:0 -14px;padding:0 14px 8px}
+  .has-tray .dk-secs::-webkit-scrollbar{display:none}
+  .has-tray .dk-secs a{flex:none;min-height:38px;padding:0 12px;border:1px solid var(--line);border-radius:999px;font-size:.88rem}
+  .has-tray .dk-secs a .num{display:none}
+  .dk-tray{flex:1;min-height:0;display:flex;flex-direction:column}
+  .dk-tray:empty{display:none}
+  /* the slide tray, moved into the sheet */
+  .dk-tray .tray{position:static;max-height:none;border:0;background:transparent;border-radius:0;flex:1;min-height:0;display:flex;flex-direction:column;margin:0 -14px}
+  .dk-tray .tray-h{padding:8px 14px 8px;border-top:1px solid var(--line)}
+  .dk-tray .tray ul{display:block;flex:1;min-height:0;max-height:none;overflow-y:auto;overscroll-behavior:contain;padding:4px 8px}
+  .dk-tray .chips{margin:0 -14px;padding:0 14px}
+  /* the whole sheet scrolls as one; its title and the search box stay pinned */
+  .dk-sheet.has-tray:not([hidden]){display:block;overflow-y:auto;overscroll-behavior:contain;padding-top:0}
+  .has-tray .dk-head{position:sticky;top:0;z-index:3;background:var(--surface);padding-top:10px}
+  .has-tray .dk-tray,.has-tray .dk-tray .tray{display:block}
+  .has-tray .dk-tray .tray ul{overflow:visible;max-height:none}
+  .dk-tools{display:flex;gap:8px}
+  #dkFind{display:none}
+  .has-tray #dkFind{display:grid}
+  @media (prefers-color-scheme:dark){.dk-pri{color:#1A1530}.dk-secs a[aria-current="page"]{color:#1A1530}.dk-secs a[aria-current="page"] .num{color:#1A1530}}
+  #totop:not([hidden]){display:block;position:fixed;right:max(16px,calc(env(safe-area-inset-right,0px) + 16px));bottom:calc(env(safe-area-inset-bottom,0px) + 86px);z-index:20;font:inherit;font-size:.85rem;font-weight:650;padding:8px 14px;min-height:42px;border-radius:999px;border:1px solid var(--line);background:var(--surface);color:var(--ink);cursor:pointer;box-shadow:0 2px 8px rgba(0,0,0,.14)}
+  body.dk-open #totop{display:none}
+}
+@media (prefers-reduced-motion:no-preference){.dk-prog i{transition:width .25s}}
+@media print{.dock,.dk-sheet,.dk-back,#totop{display:none!important}}
+
+/* ---------- Dock extras: live thumbnail, counter, dice, springy sheet, swipe to flip ---------- */
+@media (max-width:900px){
+  .dk-where .dk-thumb{width:34px;height:34px;margin-left:-8px;box-shadow:inset 0 0 0 2px #3A332B;flex:none}
+  .dk-where .dk-thumb[hidden]{display:none}
+  .dk-where .dk-thumb svg{width:100%;height:100%}
+  .dk-where .dk-thumb:not([hidden]) + .dk-list{display:none}
+  .dk-count{margin-left:auto;flex:none;font:700 .74rem var(--f-mono);color:var(--muted);padding-left:6px}
+  .dk-count:empty{display:none}
+  #dkDice{display:none}
+  .has-tray #dkDice{display:grid}
+  .dk-brand{display:flex;align-items:center;gap:8px;margin:12px 6px 2px;font-size:.8rem;color:var(--muted)}
+  .dk-brand svg{width:22px;height:22px;flex:none}
+  .dk-brand b{color:var(--ink);font-family:var(--f-display)}
+  .has-tray .dk-brand{display:none}
+  .dk-tip:not([hidden]){display:flex;align-items:center;gap:10px;position:fixed;left:50%;transform:translateX(-50%);top:calc(env(safe-area-inset-top,0px) + 12px);z-index:31;width:max-content;max-width:calc(100% - 32px);padding:10px 16px;border-radius:999px;background:var(--ink);color:var(--bg);font-size:.9rem;font-weight:600;box-shadow:0 8px 24px rgba(0,0,0,.25)}
+}
+@media (max-width:900px) and (prefers-reduced-motion:no-preference){
+  .dk-sheet:not([hidden]){animation:dk-up .32s cubic-bezier(.2,1.25,.35,1)}
+  .dk-back:not([hidden]){animation:dk-fade .2s ease-out}
+  .stage.flip-next{animation:flip-next .28s cubic-bezier(.2,.9,.3,1)}
+  .stage.flip-prev{animation:flip-prev .28s cubic-bezier(.2,.9,.3,1)}
+  .stage.flip-dice{animation:flip-dice .42s cubic-bezier(.2,1.3,.35,1)}
+  .dk-btn:active,.dk-where:active{transform:scale(.93)}
+  .dk-btn,.dk-where{transition:transform .12s}
+  .dk-where .dk-thumb.spin{animation:dk-spin .5s cubic-bezier(.2,1.2,.4,1)}
+  .dk-tip:not([hidden]){animation:dk-tip .35s cubic-bezier(.2,1.3,.35,1)}
+  .dk-tip .hand{display:inline-block;animation:dk-hand 1.2s ease-in-out infinite}
+}
+@keyframes dk-up{from{transform:translate(-50%,100%)}to{transform:translate(-50%,0)}}
+@keyframes dk-fade{from{opacity:0}to{opacity:.5}}
+@keyframes flip-next{from{opacity:0;transform:translateX(48px)}to{opacity:1;transform:none}}
+@keyframes flip-prev{from{opacity:0;transform:translateX(-48px)}to{opacity:1;transform:none}}
+@keyframes flip-dice{0%{opacity:0;transform:scale(.88) rotate(-2deg)}100%{opacity:1;transform:none}}
+@keyframes dk-spin{from{transform:rotate(-180deg) scale(.6)}to{transform:none}}
+@keyframes dk-tip{from{opacity:0;transform:translate(-50%,-14px)}to{opacity:1;transform:translate(-50%,0)}}
+@keyframes dk-hand{0%,100%{transform:translateX(-5px)}50%{transform:translateX(5px)}}

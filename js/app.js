@@ -201,6 +201,7 @@ function renderTray() {
   if (thumbObs) thumbObs.disconnect();
   thumbObs = 'IntersectionObserver' in window ? new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { fillThumb(e.target); thumbObs.unobserve(e.target); } }), { root: null, rootMargin: '200px' }) : null;
   ul.querySelectorAll('[data-thumb]').forEach(t => thumbObs ? thumbObs.observe(t) : fillThumb(t));
+  dkPaint();
 }
 function fillThumb(el) {
   const m = BY_SLUG[el.dataset.thumb]; if (!m || el.firstChild) return;
@@ -214,7 +215,7 @@ function pick(m, keepView) {
   const vOk = keepView && m.views.find(v => v.id === state.view);
   state.view = vOk ? state.view : m.views[0].id;
   state.mode = null; state.zoom = 1; state.temp = null;
-  renderStage(); markTray(); writeHash();
+  renderStage(); markTray(); writeHash(); dkPaint();
 }
 function markTray() { document.querySelectorAll('#trayList button').forEach(b => b.toggleAttribute('aria-current', b.dataset.slug === state.m.slug)); const cur = $('#trayList button[aria-current]'); if (cur) cur.setAttribute('aria-current', 'true'); }
 function curView() { return state.view === '3d' && model3(state.m) ? { id: '3d', label: '3D model' } : state.m.views.find(v => v.id === state.view) || state.m.views[0]; }
@@ -392,12 +393,15 @@ function wideFacts(root) {
 
 /* Scroll the slide tray's own list to the current microbe without moving the page
    (scrollIntoView would also scroll the page, which on a phone jumps to the list). */
-function revealInTray(btn) {
+function revealInTray(btn, center) {
   const ul = $('#trayList'); if (!btn || !ul) return;
-  if (ul.scrollHeight <= ul.clientHeight + 1) return; // list is not its own scroller
-  const top = btn.offsetTop - ul.offsetTop, bot = top + btn.offsetHeight;
-  if (top < ul.scrollTop) ul.scrollTop = top - 6;
-  else if (bot > ul.scrollTop + ul.clientHeight) ul.scrollTop = bot - ul.clientHeight + 6;
+  // the scroller is the list itself (desktop), or the whole sheet (phones)
+  const sc = ul.scrollHeight > ul.clientHeight + 1 ? ul : ul.closest('.dk-sheet');
+  if (!sc || sc.hidden || sc.scrollHeight <= sc.clientHeight + 1) return;
+  const top = btn.getBoundingClientRect().top - sc.getBoundingClientRect().top + sc.scrollTop, bot = top + btn.offsetHeight;
+  if (center) { sc.scrollTop = top - (sc.clientHeight - btn.offsetHeight) / 2; return; }
+  if (top < sc.scrollTop) sc.scrollTop = top - 6;
+  else if (bot > sc.scrollTop + sc.clientHeight) sc.scrollTop = bot - sc.clientHeight + 6;
 }
 
 /* ---------- Size ruler ---------- */
@@ -698,7 +702,83 @@ function route() {
     if (t === 'ruler' && !$('#ruler').firstChild) renderRuler();
     if (t === 'quiz' && !quiz.cur) nextQuiz();
   }
+  dkPaint();
 }
+
+/* ---------- Dock (phones and tablets) ----------
+   One bar at the bottom: where you are, previous, next, and a thin progress line.
+   Tapping "where" opens a sheet with the sections and, on the microscope, the slide tray.
+   Same pattern as the Soil Recovery app, so nothing needs scrolling to the end of the page. */
+const SMALL = matchMedia('(max-width:900px)');
+const SECS = [...document.querySelectorAll('nav.tabs a')].map(a => ({ tab: a.dataset.tab, name: a.textContent.trim(), href: a.getAttribute('href') }));
+let trayHome = null;
+function dkPool() { const list = MICROBES.filter(matches); return list.length ? list : MICROBES; }
+function placeTray() {
+  const tray = $('#tray'); if (!tray) return;
+  if (!trayHome) { trayHome = document.createComment('slide tray home'); tray.parentNode.insertBefore(trayHome, tray); }
+  if (SMALL.matches) { if (tray.parentNode !== $('#dkTrayHost')) $('#dkTrayHost').appendChild(tray); }
+  else if (tray.previousSibling !== trayHome) { trayHome.parentNode.insertBefore(tray, trayHome.nextSibling); dkSheet(false); }
+  $('#dock').hidden = !SMALL.matches;
+  dkPaint();
+}
+function dkPaint() {
+  const dock = $('#dock'); if (!dock || !state.m) return;
+  const scope = state.tab === 'scope', where = $('#dkWhere'), lbl = $('#dkWhereLbl');
+  $('#dkSheet').classList.toggle('has-tray', scope);
+  $('#dkTrayHost').hidden = !scope;
+  $('#dkSecs').innerHTML = SECS.map((x, i) => `<a href="${x.href}"${x.tab === state.tab ? ' aria-current="page"' : ''}><span class="num">${i + 1}</span><span>${esc(x.name)}</span></a>`).join('');
+  if (scope) {
+    const pool = dkPool(), i = pool.indexOf(state.m), n = pool.length;
+    lbl.innerHTML = state.m.sci ? `<i>${esc(state.m.name)}</i>` : esc(state.m.name);
+    const th = $('#dkThumb'); th.hidden = false;
+    if (th.dataset.thumb !== state.m.slug) { th.dataset.thumb = state.m.slug; th.innerHTML = ''; fillThumb(th); }
+    $('#dkCount').textContent = i >= 0 ? `${i + 1}/${n}` : '';
+    $('#dkProg').style.width = (n > 1 && i >= 0 ? i / (n - 1) * 100 : 0) + '%';
+    $('#dkPrev').disabled = $('#dkNext').disabled = false;
+    $('#dkPrev').setAttribute('aria-label', 'Previous microbe'); $('#dkNext').setAttribute('aria-label', 'Next microbe');
+    $('#dkPrev').title = 'Previous microbe'; $('#dkNext').title = 'Next microbe';
+    where.setAttribute('aria-label', `Choose a microbe or section. Now showing ${state.m.name}` + (i >= 0 ? `, ${i + 1} of ${n}` : ''));
+    $('#dkSheetT').textContent = 'Choose a microbe';
+  } else {
+    const i = Math.max(0, SECS.findIndex(x => x.tab === state.tab)), n = SECS.length;
+    lbl.textContent = `${i + 1}. ${SECS[i].name}`;
+    $('#dkThumb').hidden = true; $('#dkCount').textContent = '';
+    $('#dkProg').style.width = (i / (n - 1) * 100) + '%';
+    $('#dkPrev').disabled = i === 0; $('#dkNext').disabled = i === n - 1;
+    $('#dkPrev').setAttribute('aria-label', 'Previous section'); $('#dkNext').setAttribute('aria-label', 'Next section');
+    $('#dkPrev').title = 'Previous section'; $('#dkNext').title = 'Next section';
+    where.setAttribute('aria-label', `All sections. Now showing section ${i + 1} of ${n}, ${SECS[i].name}`);
+    $('#dkSheetT').textContent = 'All sections';
+  }
+}
+function dkSheet(open) {
+  const sh = $('#dkSheet'); if (!sh) return;
+  const was = !sh.hidden; if (open === was) return;
+  sh.hidden = $('#dkBack').hidden = !open;
+  $('#dkWhere').setAttribute('aria-expanded', String(open));
+  document.body.classList.toggle('dk-open', open);
+  // the page behind is out of reach while the sheet is open; the dock stays usable
+  document.querySelectorAll('header.top, main, footer').forEach(el => { el.inert = open; });
+  if (open) {
+    if (state.tab === 'scope') { const cur = $('#trayList button[aria-current]'); revealInTray(cur, true); (cur || $('#q')).focus({ preventScroll: true }); }
+    else { const a = $('#dkSecs [aria-current="page"]'); if (a) a.focus(); }
+  } else if (sh.contains(document.activeElement)) $('#dkWhere').focus({ preventScroll: true });
+}
+// A short slide (or bounce, for the dice) so flipping feels like moving a slide under the lens
+function dkFlip(kind) {
+  const st = $('#stage'); if (!st) return;
+  st.classList.remove('flip-next', 'flip-prev', 'flip-dice'); void st.offsetWidth; st.classList.add('flip-' + kind);
+  const th = $('#dkThumb'); th.classList.remove('spin'); void th.offsetWidth; th.classList.add('spin');
+  if (navigator.vibrate && kind !== 'dice') try { navigator.vibrate(8); } catch (e) { /* not allowed */ }
+}
+function dkTip(show) {
+  const tip = $('#dkTip'); if (!tip) return;
+  if (!show) { tip.hidden = true; clearTimeout(dkTip.t); return; }
+  try { if (localStorage.getItem('ms-swipe-tip')) return; localStorage.setItem('ms-swipe-tip', '1'); } catch (e) { return; }
+  tip.innerHTML = '<span class="hand" aria-hidden="true">👆</span> Swipe sideways to flip through the microbes';
+  tip.hidden = false; dkTip.t = setTimeout(() => { tip.hidden = true; }, 5000);
+}
+function dkSay(text) { const el = $('#dkSay'); if (el) { el.textContent = ''; setTimeout(() => { el.textContent = text; }, 30); } }
 
 /* ---------- Events ---------- */
 function init() {
@@ -710,7 +790,8 @@ function init() {
   $('#trayList').onclick = e => {
     const b = e.target.closest('button[data-slug]'); if (!b) return;
     pick(BY_SLUG[b.dataset.slug], true);
-    if (matchMedia('(max-width:900px)').matches) $('#stage').scrollIntoView({ behavior: 'smooth', block: 'start' });
+    // on phones the tray sits in the sheet: close it and show the new microbe from the top
+    if (SMALL.matches) { dkSheet(false); window.scrollTo(0, 0); }
   };
   $('#views').onclick = e => { const b = e.target.closest('button'); if (!b) return; state.view = b.dataset.view; state.zoom = 1; $('#views').querySelectorAll('button').forEach(x => x.setAttribute('aria-pressed', x === b)); renderEyepiece(); writeHash(); };
   $('#stains').onclick = e => { const b = e.target.closest('button'); if (!b) return; state.mode = b.dataset.mode; renderEyepiece(); writeHash(); };
@@ -733,7 +814,43 @@ function init() {
   $('#quizNext').onclick = nextQuiz;
   // Redraw the size ruler when the screen crosses the phone width (e.g. rotating a tablet)
   matchMedia('(max-width:600px)').addEventListener('change', () => { if ($('#ruler').firstChild) renderRuler(); });
-  $('#toTray').onclick = e => { e.preventDefault(); $('#tray').scrollIntoView({ behavior: 'smooth' }); setTimeout(() => $('#q').focus({ preventScroll: true }), 400); };
+  $('#toTray').onclick = e => { e.preventDefault(); if (SMALL.matches) { dkSheet(true); return; } $('#tray').scrollIntoView({ behavior: 'smooth' }); setTimeout(() => $('#q').focus({ preventScroll: true }), 400); };
+  // Dock and sheet
+  $('#dkWhere').onclick = () => dkSheet($('#dkSheet').hidden);
+  $('#dkClose').onclick = () => dkSheet(false);
+  $('#dkFind').onclick = () => { $('#dkSheet').scrollTop = 0; $('#q').focus(); };
+  $('#dkBack').onclick = () => dkSheet(false);
+  $('#dkSecs').onclick = e => { const a = e.target.closest('a'); if (!a) return; dkSheet(false); window.scrollTo(0, 0); };
+  const dkGo = dir => {
+    dkSheet(false);
+    if (state.tab === 'scope') { step(dir); window.scrollTo(0, 0); dkFlip(dir > 0 ? 'next' : 'prev'); dkTip(false); dkSay(state.m.name); return; }
+    const i = SECS.findIndex(x => x.tab === state.tab), j = i + dir;
+    if (j < 0 || j >= SECS.length) return;
+    location.hash = SECS[j].href; window.scrollTo(0, 0); dkSay(SECS[j].name);
+  };
+  $('#dkPrev').onclick = () => dkGo(-1); $('#dkNext').onclick = () => dkGo(1);
+  // Dice: a random microbe from the current filter
+  $('#dkDice').onclick = () => {
+    const pool = dkPool().filter(m => m !== state.m); if (!pool.length) return;
+    pick(pool[Math.floor(Math.random() * pool.length)]); dkSheet(false); window.scrollTo(0, 0); dkFlip('dice'); dkSay(state.m.name);
+  };
+  // Swipe sideways on the microscope page to flip to the next or previous microbe
+  let sw = null;
+  $('#v-scope').addEventListener('touchstart', e => {
+    if (!SMALL.matches || e.touches.length !== 1 || e.target.closest('canvas, input, select, textarea, .seg, .chips, .ruler-wrap')) { sw = null; return; }
+    sw = { x: e.touches[0].clientX, y: e.touches[0].clientY, t: Date.now() };
+  }, { passive: true });
+  $('#v-scope').addEventListener('touchend', e => {
+    if (!sw) return; const t = e.changedTouches[0], dx = t.clientX - sw.x, dy = t.clientY - sw.y, dt = Date.now() - sw.t; sw = null;
+    if (Math.abs(dx) > 70 && Math.abs(dy) < Math.abs(dx) * 0.6 && dt < 700) dkGo(dx < 0 ? 1 : -1);
+  }, { passive: true });
+  document.addEventListener('keydown', e => { if (e.key === 'Escape' && !$('#dkSheet').hidden) { e.preventDefault(); dkSheet(false); } });
+  SMALL.addEventListener('change', placeTray);
+  placeTray();
+  if (SMALL.matches && state.tab === 'scope') setTimeout(() => dkTip(true), 1200);
+  // "Top" button once a long page has been scrolled
+  const tt = $('#totop'); tt.onclick = () => window.scrollTo({ top: 0, behavior: 'smooth' });
+  addEventListener('scroll', () => { tt.hidden = scrollY < 700; }, { passive: true });
   initMix();
   $('#count').textContent = MICROBES.length;
   renderTray();
