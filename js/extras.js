@@ -90,6 +90,55 @@ const X = [
   views: [cells({ L: [1.6, 2.6], W: 0.6, arr: 'single', flag: 'peri', motile: true, gram: 'neg', n: 20, seed: 84 }, [['cell', 'Gram-negative rod']], 'Gram-negative rods with flagella all round. Enteric bacteria such as E. coli and Salmonella come from manure and dirty water.')],
   functions: ['spoiler'], facts: { Problem: 'Food-safety hazard in manure-based ferments and teas', Signs: 'None you can see or smell', Prevent: 'Compost manure fully, clean water, do not spray on crops near harvest' }, extraWarn: 'Some strains cause serious illness. Wash hands and do not apply raw manure brews to food crops.' },
 
+/* ---------------- Beneficial: named in Soil Recovery, not in AMIS ---------------- */
+{ id: 'x-lysinibacillus-sphaericus', name: 'Lysinibacillus sphaericus', group: 'bacterium', look: 'Rods with a round spore that swells one end', size: '0.5–0.65 × 1.9–3.1 µm',
+  renamed: 'Formerly Bacillus sphaericus.',
+  views: [view('cells', 'Cells', V.bacteria({ L: [2, 3.1], W: 0.6, arr: r => r() < 0.35 ? 'chains' : 'single', chain: [2, 3], spore: 'terminal', swell: true, roundSpore: true, sporeRate: 0.65, flag: 'peri', motile: true, gram: 'pos', n: 12, seed: 92 },
+    [['spore', 'Round spore swelling the end of the cell'], ['chain', 'Short chain of rods'], ['cell', 'Rod-shaped cell']]),
+    'A slim Gram-positive rod. When it makes a spore, the spore is round (that is where "sphaericus" comes from) and sits at one end, swelling the cell like a drumstick. Cells stain purple while growing but can stain unevenly once they start making spores. Some strains swim; others do not.')],
+  functions: ['insect_control', 'nitrogen_fixation'],
+  F: (() => {
+    const BAC = { title: 'BacDive 1532: Lysinibacillus sphaericus DSM 28 (type strain)', url: 'https://bacdive.dsmz.de/strain/1532' };
+    const LPSN = { title: 'LPSN: Lysinibacillus sphaericus', url: 'https://lpsn.dsmz.de/species/lysinibacillus-sphaericus' };
+    const DSMZ = { title: 'DSMZ catalogue: Lysinibacillus sphaericus DSM 28', url: 'https://www.dsmz.de/catalogues/details/culture/DSM-28.html' };
+    const OT4 = { title: 'Genome sequence and description of the heavy metal tolerant bacterium Lysinibacillus sphaericus strain OT4b.31. Stand Genomic Sci 2013, 9:42-56', url: 'https://pmc.ncbi.nlm.nih.gov/articles/PMC3910547/' };
+    const CBAM = { title: 'Genome sequence and description of the mosquitocidal and heavy metal tolerant strain Lysinibacillus sphaericus CBAM5. Stand Genomic Sci 10:2', url: 'https://pmc.ncbi.nlm.nih.gov/articles/PMC4317669/' };
+    const UPM = { title: 'Zakry et al. 2012. Inoculation of Bacillus sphaericus UPMB-10 to young oil palm and measurement of its uptake of fixed nitrogen using the 15N isotope dilution technique. Microbes Environ 27:257-262', url: 'https://pmc.ncbi.nlm.nih.gov/articles/PMC4036051/' };
+    const EPAFS = { title: 'US EPA fact sheet: Larvicides for mosquito control (copy hosted by the City of Albuquerque)', url: 'https://www.cabq.gov/environmentalhealth/documents/epa_larvicides.pdf/@@download/file/EPA%20Larvicides.pdf' };
+    const VLX = { title: 'US EPA label: VectoLex FG Biological Larvicide Fine Granule, Reg. 73049-20 (2015)', url: 'https://www3.epa.gov/pesticides/chem_search/ppls/073049-00020-20150225.pdf' };
+    return {
+      name: 'Lysinibacillus sphaericus', amisName: 'Bacillus sphaericus', synonyms: ['Bacillus sphaericus'],
+      nameNote: 'Moved from Bacillus to the new genus Lysinibacillus in 2007 (Ahmed et al.); LPSN lists Lysinibacillus sphaericus as the correct name. Product labels, the oil palm study and the Soil Recovery app still say Bacillus sphaericus.',
+      taxonomy: { kingdom: 'Bacteria (LPSN kingdom: Bacillati)', phylum: 'Bacillota', class: 'Bacilli', order: 'Caryophanales (LPSN; older sources: Bacillales)', family: 'Caryophanaceae' },
+      group: 'bacterium',
+      cell: { gram: 'pos', shape: 'rod', arrangement: null,
+        size: '0.52–0.65 × 1.9–3.1 µm, measured by electron microscope in two strains (OT4b.31 and CBAM5)',
+        spores: 'Yes: round spores at the end of the cell, inside a swollen sporangium (strain CBAM5). Vegetative cells are Gram-positive; sporulating cells can stain Gram-variable.',
+        motility: 'Varies: strain CBAM5 is motile, strain OT4b.31 is not', colony: null, sources: [CBAM, OT4, BAC] },
+      oxygen: 'aerobic (BacDive: type strain DSM 28 is an aerobe)',
+      habitat: 'Soil and other environments; the oil palm strain UPMB-10 came from oil palm roots in Malaysia.',
+      growth: { temp: { min: 15, opt: 30, max: 45 }, ph: { min: 6, opt: null, max: 9 },
+        note: 'Type strain (BacDive): grows at 22–45 °C, not at 10 or 55 °C; grows at pH 6 and 0–4% salt. Strain CBAM5: 15–40 °C, best at 30 °C, pH 6–9. Strain OT4b.31: pH 6–9, best at 30 °C.',
+        sources: [BAC, CBAM, OT4] },
+      roles: [
+        { role: 'mosquito larvicide', evidence: 'product', text: 'First registered by the US EPA in 1991 against mosquito larvae. The larvae eat the bacteria, and the toxin damages their gut by binding to receptors found in insects but not in mammals. Sold as VectoLex (strain 2362, ABTS 1743); a treatment lasts about one to four weeks.', sources: [EPAFS, VLX] },
+        { role: 'nitrogen fixation for young oil palm', evidence: 'field', text: 'In a field trial in Johor, Malaysia, strain UPMB-10 raked into the soil around young oil palms supplied about 63% of the nitrogen the palms took up over 8 months (15N method). With 67% of the normal nitrogen fertiliser, inoculated palms had more nitrogen and dry matter in their leaflets and rachis than uninoculated palms. Fruit yield was not measured.', sources: [UPM] },
+        { role: 'heavy-metal tolerance (bioremediation research)', evidence: 'lab', text: 'Strains OT4b.31 and CBAM5 from Colombia tolerate heavy metals and are studied for cleaning polluted sites. Not a farm use yet.', sources: [OT4, CBAM] }
+      ],
+      applied: { text: 'Oil palm trial: a solid carrier inoculum (at least 10⁹ cells per gram) was raked into the top 5 cm of soil over 1 m² around each palm, then applied again four months later. Mosquito control: larvicides are applied to the water where mosquitoes breed.', sources: [UPM, EPAFS] },
+      crops: { list: ['oil palm (young palms, field trial)'], sources: [UPM] },
+      products: [
+        { product: 'VectoLex FG Biological Larvicide', strain: '2362, serotype H5a5b, strain ABTS 1743', company: 'Valent BioSciences', note: 'US EPA Reg. 73049-20. A mosquito larvicide, not a soil inoculant.', source: VLX },
+        { product: 'UPMB-10', strain: 'UPMB-10', company: 'Universiti Putra Malaysia (research strain)', note: 'Isolated from oil palm roots in Malaysia; tested as a nitrogen biofertiliser. We found no product on sale.', source: UPM }
+      ],
+      safety: { risk_group: '1 (German TRBA, DSMZ DSM 28)',
+        human_health: 'Low risk. BacDive notes human infection only in single cases, and LPSN cites a 2022 list that counts it among established human pathogens, so people with weak immunity should take care. The US EPA calls its mosquito larvicides essentially nontoxic to humans when used by the label.',
+        regulatory: 'US EPA registered as a mosquito larvicide since 1991.',
+        advice: 'The VectoLex label (signal word CAUTION) says it causes moderate eye irritation: wear protective eyewear, avoid breathing the dust, and wash with soap and water after handling. Store in a cool, dry place.',
+        level: 'low', sources: [DSMZ, BAC, LPSN, EPAFS, VLX] }
+    };
+  })() },
+
 /* ---------------- Others ---------------- */
 { id: 'x-saccharopolyspora-spinosa', name: 'Saccharopolyspora spinosa', group: 'actino', look: 'Chains of spores in a spiny sheath', size: 'Hyphae 0.5–1 µm; spores 1 × 1.5 µm',
   views: [view('cells', 'Threads', V.saccharopolyspora(), 'An actinomycete: thin branching threads that end in chains of spores wrapped in a spiny sheath.')],

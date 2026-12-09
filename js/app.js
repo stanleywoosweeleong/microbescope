@@ -30,7 +30,7 @@ const MICROBES = AMIS.filter(m => SPEC[m.id]).map(m => {
   const s = SPEC[m.id];
   const nm = m.name.replace(/^Consortium:\s*/, '');
   return Object.assign({}, s, { id: m.id, name: nm, sci: !/consortium|mixed/i.test(m.name), slug: slug(nm), amis: factsAmis(m.id, nm) });
-}).concat((window.MS_EXTRAS || []).map(x => Object.assign({}, x, { sci: true, slug: slug(x.name), amis: { functions: x.functions, genus: x.name.split(' ')[0] } }))).sort((a, b) => (GROUP_ORDER[a.group] - GROUP_ORDER[b.group]) || a.name.localeCompare(b.name));
+}).concat((window.MS_EXTRAS || []).map(x => Object.assign({}, x, { sci: true, slug: slug(x.name), amis: x.F ? { functions: x.functions, genus: x.name.split(' ')[0], F: x.F, temp: x.F.growth.temp, ph: null } : { functions: x.functions, genus: x.name.split(' ')[0] } }))).sort((a, b) => (GROUP_ORDER[a.group] - GROUP_ORDER[b.group]) || a.name.localeCompare(b.name));
 /* Crop pathogens from the Fieldwise library: add each one, or add its facts to the entry that already draws it. */
 {
   const FW = window.FIELDWISE || [], PS = window.MS_PATHOGENS || {};
@@ -55,7 +55,7 @@ const BY_SLUG = Object.fromEntries(MICROBES.map(m => [m.slug, m]));
 {
   const names = new Set();
   MICROBES.forEach(m => { if (!m.sci) return; const w = m.name.split(' '); names.add(m.name.replace(/\s*\(.*\)/, '')); if (w[1]) names.add(w[0][0] + '\\. ' + w[1]); names.add(w[0]); });
-  ['Rhizophagus irregularis', 'Funneliformis', 'Akanthomyces lecanii', 'Cordyceps fumosorosea', 'Serendipita indica', 'Lactiplantibacillus plantarum', 'Cereibacter sphaeroides', 'Heyndrickxia coagulans', 'Weizmannia coagulans', 'Ensifer meliloti', 'Trichormus azollae', 'Nostoc azollae', 'Linnemannia elongata', 'Paecilomyces lilacinus', 'Verticillium chlamydosporium', 'Gliocladium virens', 'Gliocladium roseum', 'Akanthomyces', 'K. pneumoniae', 'E. coli', 'P. bilaii', 'A. lecanii', 'Anabaena', 'Oscillatoria', 'Nostoc', 'Azolla', 'Gigaspora', 'Rhizobium', 'Bacillus', 'Paenibacillus', 'Pseudomonas', 'Pythium', 'Glomus', 'Mycoavidus cysteinexigens', 'Corticium salmonicolor', 'Rigidoporus lignosus', 'Salmonella', 'Purpureocillium', 'Pochonia', 'Trichoderma', 'Coniothyrium', 'P. oligandrum'].forEach(n => names.add(n.replace('.', '\\.')));
+  ['Bacillus sphaericus', 'Lysinibacillus', 'Rhizophagus irregularis', 'Funneliformis', 'Akanthomyces lecanii', 'Cordyceps fumosorosea', 'Serendipita indica', 'Lactiplantibacillus plantarum', 'Cereibacter sphaeroides', 'Heyndrickxia coagulans', 'Weizmannia coagulans', 'Ensifer meliloti', 'Trichormus azollae', 'Nostoc azollae', 'Linnemannia elongata', 'Paecilomyces lilacinus', 'Verticillium chlamydosporium', 'Gliocladium virens', 'Gliocladium roseum', 'Akanthomyces', 'K. pneumoniae', 'E. coli', 'P. bilaii', 'A. lecanii', 'Anabaena', 'Oscillatoria', 'Nostoc', 'Azolla', 'Gigaspora', 'Rhizobium', 'Bacillus', 'Paenibacillus', 'Pseudomonas', 'Pythium', 'Glomus', 'Mycoavidus cysteinexigens', 'Corticium salmonicolor', 'Rigidoporus lignosus', 'Salmonella', 'Purpureocillium', 'Pochonia', 'Trichoderma', 'Coniothyrium', 'P. oligandrum'].forEach(n => names.add(n.replace('.', '\\.')));
   const list = [...names].sort((a, b) => b.length - a.length).map(n => n.includes('\\.') ? n : n.replace(/[.*+?^${}()|[\]\\]/g, '\\$&'));
   SCI_RE = new RegExp('\\b(' + list.join('|') + ')(?![a-z])', 'g');
 }
@@ -198,7 +198,7 @@ function matches(m) {
     if (!ok) return false;
   }
   if (state.q) {
-    const hay = (m.name + ' ' + m.look + ' ' + (m.renamed || '') + ' ' + (m.fw || []).map(f => f.disease + ' ' + f.sci + ' ' + f.crops.join(' ')).join(' ') + ' ' + f.map(x => FN[x] || x).join(' ') + ' ' + (m.amis.genus || '')).toLowerCase();
+    const hay = (m.name + ' ' + m.look + ' ' + (m.renamed || '') + ' ' + (m.fw || []).map(f => f.disease + ' ' + f.sci + ' ' + f.crops.join(' ')).join(' ') + ' ' + f.map(x => FN[x] || x).join(' ') + (f.some(x => x === 'phosphate' || x === 'p_solubiliser') ? ' psb phosphate-solubilising' : '') + (f.includes('mycorrhizal') ? ' amf arbuscular mycorrhizal' : '') + ' ' + (m.amis.genus || '')).toLowerCase();
     if (!state.q.toLowerCase().split(/\s+/).every(w => hay.includes(w))) return false;
   }
   return true;
@@ -393,7 +393,7 @@ function factsHtml(m, F, d0) {
   if (F.crops) H += `<div class="sec mix-why"><h3>Crops with published records</h3><p>${F.crops.list.map(esc).join(', ')}</p>${srcLinks(F.crops.sources)}</div>`;
   if (F.products.length) H += `<div class="sec mix-why"><h3>Known strains and products</h3><div class="strains">${F.products.map(p => `<div><b>${esc(p.product)}</b>${p.strain ? ` <span class="mono">${esc(p.strain)}</span>` : ''}${p.company ? ` <span>· ${esc(p.company)}</span>` : ''}${p.note ? ` <span>· ${sciText(p.note)}</span>` : ''}${p.source ? ` <a class="srcs" style="display:inline" href="${esc(p.source.url)}" target="_blank" rel="noopener">source</a>` : ''}</div>`).join('')}</div><p class="small-note" style="margin-top:6px">Listed for identification only. Check that a product is registered in your country.</p></div>`;
   const T = F.taxonomy;
-  H += `<div class="sec">${T && m.sci ? `<p class="tax">${['kingdom', 'phylum', 'class', 'order', 'family'].map(k => T[k]).filter(Boolean).map(esc).join(' › ')} › <i>${esc(a.genus)}</i></p>` : ''}<p class="small-note" style="margin-top:4px">Facts researched from published papers, culture collections, biosafety lists and product labels. Only the name comes from AMIS.</p></div>`;
+  H += `<div class="sec">${T && m.sci ? `<p class="tax">${['kingdom', 'phylum', 'class', 'order', 'family'].map(k => T[k]).filter(Boolean).map(esc).join(' › ')} › <i>${esc(a.genus)}</i></p>` : ''}<p class="small-note" style="margin-top:4px">Facts researched from published papers, culture collections, biosafety lists and product labels. ${typeof m.id === 'number' ? 'Only the name comes from AMIS.' : 'Not in the AMIS microbe list; named in the Soil Recovery app.'}</p></div>`;
   return H;
 }
 

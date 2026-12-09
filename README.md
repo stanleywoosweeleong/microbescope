@@ -1,6 +1,6 @@
 # MicrobeScope
 
-**Farm microbes under the microscope.** A small offline web app that shows what 313 farm microbes and crop pathogens actually look like: the 83 beneficial bacteria and fungi in AMIS (*Bacillus*, *Trichoderma*, mycorrhizal fungi, rhizobia, *Streptomyces*, insect-killing fungi, yeasts and more), plus the crop pathogens and ferment spoilers that the AMIS and Soil Recovery apps warn about (*Phytophthora*, *Fusarium*, *Ganoderma*, *Ralstonia*, root-knot nematode, film yeast and more), and every pathogen in the Fieldwise tropical crop-health library: fungi, oomycetes, bacteria, nematodes, parasitic plants, phytoplasmas, viruses and viroids.
+**Farm microbes under the microscope.** A small offline web app that shows what 316 farm microbes and crop pathogens actually look like: the 83 beneficial bacteria and fungi in AMIS (*Bacillus*, *Trichoderma*, mycorrhizal fungi, rhizobia, *Streptomyces*, insect-killing fungi, yeasts and more), plus the crop pathogens and ferment spoilers that the AMIS and Soil Recovery apps warn about (*Phytophthora*, *Fusarium*, *Ganoderma*, *Ralstonia*, root-knot nematode, film yeast and more), and every pathogen in the Fieldwise tropical crop-health library: fungi, oomycetes, bacteria, nematodes, parasitic plants, phytoplasmas, viruses and viroids.
 
 Live site (once GitHub Pages is on): https://stanleywoosweeleong.github.io/microbescope/
 

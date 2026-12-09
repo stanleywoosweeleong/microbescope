@@ -87,7 +87,8 @@ function bCell(L, W, o, r, k) {
   // inner details
   if (o.spore && k.spore) {
     const pos = { central: 0, sub: L * 0.24, terminal: L / 2 - W * 0.62 }[o.spore] * (r() < 0.5 ? 1 : -1);
-    const srx = Math.min(L * 0.2, W * 0.72), sry = W * (o.swell ? 0.5 : 0.33);
+    k.sporeX = pos; // lets the label point at the spore itself
+    const srx = o.roundSpore ? W * 0.56 : Math.min(L * 0.2, W * 0.72), sry = o.roundSpore ? W * 0.56 : W * (o.swell ? 0.5 : 0.33);
     if (o.swell) body += `<ellipse class="c${cn}" cx="${f1(pos)}" rx="${f1(srx * 1.25)}" ry="${f1(W * 0.72)}"/>`;
     body += `<ellipse class="sp" cx="${f1(pos)}" rx="${f1(srx)}" ry="${f1(sry)}"/>`;
     if (o.crystal) {
@@ -156,10 +157,11 @@ function renderUnit(o, r, U, anchors, ux, uy, ua) {
     if (tag === 'bud') { sub.flag = null; sub.spore = null; sub.granules = false; sub.membranes = null; }
     if ((o.shape === 'oval' || o.arr === 'diplo') && i > 0) sub.flag = null;
     const hasSpore = o.spore && tag !== 'bud' && r() < (o.sporeRate || 0.55);
-    s += `<g transform="translate(${f1(dx)} ${f1(dy)}) rotate(${f1(a)})">${bCell(L, W * (tag === 'bud' ? 0.85 : 1), sub, r, { spore: hasSpore })}</g>`;
+    const kk = { spore: hasSpore };
+    s += `<g transform="translate(${f1(dx)} ${f1(dy)}) rotate(${f1(a)})">${bCell(L, W * (tag === 'bud' ? 0.85 : 1), sub, r, kk)}</g>`;
     const [gx, gy] = G(dx, dy);
     anchors.push(['cell', gx, gy]);
-    if (hasSpore) anchors.push(['spore', gx, gy]);
+    if (hasSpore) { const sx = kk.sporeX || 0, ar = a * Math.PI / 180; anchors.push(['spore', ...G(dx + sx * Math.cos(ar), dy + sx * Math.sin(ar))]); }
     if (tag) anchors.push([tag === 'coccus1' ? 'coccus' : tag, ...(tag === 'v' ? G(0, 0) : tag === 'rosette' ? G(0, 0) : [gx, gy])]);
   });
   if (U.cells.length >= 3 && U.arr === 'chains') anchors.push(['chain', ux, uy]);
