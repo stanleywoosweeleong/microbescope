@@ -145,8 +145,8 @@ function cacheLang(l) {
 }
 function paintControls() {
   document.querySelectorAll('[data-lang]').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.lang === LANG)));
-  const cur = document.getElementById('langCur'); if (cur) cur.textContent = SHORT[LANG];
-  const btn = document.getElementById('langBtn'); if (btn) { btn.setAttribute('aria-label', ARIA[LANG]); btn.title = ARIA[LANG]; }
+  document.querySelectorAll('.lang-cur').forEach(c => { c.textContent = SHORT[LANG]; });
+  document.querySelectorAll('.langbtn').forEach(btn => { btn.setAttribute('aria-label', ARIA[LANG]); btn.title = ARIA[LANG]; });
 }
 let pending = 0;
 function setLang(l, save) {
@@ -168,8 +168,9 @@ function setLang(l, save) {
     alert('This language could not be loaded. Connect to the internet once and try again.\n语言包无法下载。请连接网络后再试。\nBahasa ini tidak dapat dimuatkan. Sambung ke internet dan cuba lagi.');
   }).finally(() => { if (ticket === pending) document.documentElement.classList.remove('lang-loading'); });
 }
-function menu(open, refocus) {
-  const btn = document.getElementById('langBtn'), m = document.getElementById('langMenu'); if (!btn || !m) return;
+/* a language button and its menu live together in a .langbox (the header has one, the phone "Go to" sheet another) */
+function menu(box, open, refocus) {
+  const btn = box && box.querySelector('.langbtn'), m = box && box.querySelector('.langmenu'); if (!btn || !m) return;
   if (open === !m.hidden) return;
   m.hidden = !open; btn.setAttribute('aria-expanded', String(open));
   if (open) (m.querySelector('[aria-pressed="true"]') || m.querySelector('button')).focus(); else if (refocus) btn.focus();
@@ -191,13 +192,14 @@ function pickDialog(suggested) {
 function init() {
   document.addEventListener('click', e => {
     const b = e.target.closest('button[data-lang]');
-    if (b) { setLang(b.dataset.lang); if (b.closest('#langMenu')) menu(false, true); return; }
-    if (e.target.closest('#langBtn')) { menu(document.getElementById('langMenu').hidden); return; }
-    const m = document.getElementById('langMenu'); if (m && !m.hidden && !e.target.closest('#langMenu')) menu(false);
+    if (b) { setLang(b.dataset.lang); if (b.closest('.langmenu')) menu(b.closest('.langbox'), false, true); return; }
+    const lb = e.target.closest('.langbtn');
+    if (lb) { const box = lb.closest('.langbox'); menu(box, box.querySelector('.langmenu').hidden); }
+    document.querySelectorAll('.langmenu:not([hidden])').forEach(m => { if (!m.closest('.langbox').contains(e.target)) menu(m.closest('.langbox'), false); });
   });
   document.addEventListener('keydown', e => {
-    const m = document.getElementById('langMenu');
-    if (e.key === 'Escape' && m && !m.hidden) { e.stopPropagation(); menu(false, true); }
+    const m = document.querySelector('.langmenu:not([hidden])');
+    if (e.key === 'Escape' && m) { e.stopPropagation(); menu(m.closest('.langbox'), false, true); }
   }, true);
   MO.observe(document.body, { childList: true, subtree: true, characterData: true, attributes: true, attributeFilter: ATTRS });
   let l = null, storage = true;
