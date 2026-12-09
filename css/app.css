@@ -103,6 +103,16 @@ main{padding:18px 0 48px}
 .seg button:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
 .zoom{display:flex;align-items:center;gap:10px;flex:1;min-width:220px}
 .zoom input{flex:1;accent-color:var(--accent);min-height:40px}
+/* Sliders drawn by hand: iOS Safari ignores accent-color and draws a white handle that vanishes on the pale page */
+.zoom input[type=range]{--rc:var(--accent);-webkit-appearance:none;appearance:none;background:transparent;height:40px;margin:0;padding:0;cursor:pointer}
+.zoom input[type=range]::-webkit-slider-runnable-track{height:8px;border-radius:99px;background:var(--sunk);box-shadow:inset 0 0 0 1px var(--line)}
+.zoom input[type=range]::-moz-range-track{height:8px;border-radius:99px;background:var(--sunk);box-shadow:inset 0 0 0 1px var(--line)}
+.zoom input[type=range]::-moz-range-progress{height:8px;border-radius:99px;background:var(--rc)}
+.zoom input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;appearance:none;width:28px;height:28px;margin-top:-10px;border-radius:50%;background:var(--rc);border:3px solid var(--surface);box-shadow:0 0 0 1.5px var(--rc),0 2px 6px rgba(0,0,0,.35)}
+.zoom input[type=range]::-moz-range-thumb{width:22px;height:22px;border-radius:50%;background:var(--rc);border:3px solid var(--surface);box-shadow:0 0 0 1.5px var(--rc),0 2px 6px rgba(0,0,0,.35)}
+.zoom input[type=range]:focus{outline:none}
+.zoom input[type=range]:focus-visible::-webkit-slider-thumb{box-shadow:0 0 0 1.5px var(--rc),0 0 0 5px var(--accent-soft),0 2px 6px rgba(0,0,0,.35)}
+.zoom input[type=range]:focus-visible::-moz-range-thumb{box-shadow:0 0 0 1.5px var(--rc),0 0 0 5px var(--accent-soft),0 2px 6px rgba(0,0,0,.35)}
 .zoom output{font:700 .9rem var(--f-mono);min-width:4.5em;text-align:right}
 .toggle{display:inline-flex;align-items:center;gap:6px;font-size:.88rem;font-weight:600;cursor:pointer;min-height:40px}
 .toggle input{width:18px;height:18px;accent-color:var(--accent)}
@@ -313,7 +323,7 @@ footer{border-top:1px solid var(--line);padding:18px 0 calc(24px + env(safe-area
 .temp-row .zoom{max-width:520px}
 .temp-note{margin:0;font-size:.9rem;color:var(--muted)}
 .temp-note b{color:var(--ink)}
-#temp{accent-color:var(--t-col,var(--accent))}
+#temp{accent-color:var(--t-col,var(--accent));--rc:var(--t-col,var(--accent))}
 .il.cold .u{opacity:.8}
 .il.hot .u{opacity:.55}
 
