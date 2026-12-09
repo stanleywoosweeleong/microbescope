@@ -5,6 +5,8 @@ const { CX, CY, R, V } = MSArt, f1 = MSArt.H.f1;
 const SPEC = window.MS_SPECIMENS, AMIS = window.AMIS, MODES = window.MS_MODES, NOTES = window.MS_MODE_NOTES;
 const $ = (s, el) => (el || document).querySelector(s);
 const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+const I18N = window.MSI18N || { T: s => s, width: s => String(s).length, wrap: null, lang: () => 'en', onChange() {}, setNames() {}, name: () => '', init() {} };
+const T = I18N.T, tw = I18N.width;
 const slug = s => s.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
 /* Italicise scientific names inside a caption: any "Genus species" or "G. species" we know. */
 let SCI_RE = null;
@@ -58,6 +60,7 @@ const BY_SLUG = Object.fromEntries(MICROBES.map(m => [m.slug, m]));
   ['Bacillus sphaericus', 'Lysinibacillus', 'Rhizophagus irregularis', 'Funneliformis', 'Akanthomyces lecanii', 'Cordyceps fumosorosea', 'Serendipita indica', 'Lactiplantibacillus plantarum', 'Cereibacter sphaeroides', 'Heyndrickxia coagulans', 'Weizmannia coagulans', 'Ensifer meliloti', 'Trichormus azollae', 'Nostoc azollae', 'Linnemannia elongata', 'Paecilomyces lilacinus', 'Verticillium chlamydosporium', 'Gliocladium virens', 'Gliocladium roseum', 'Akanthomyces', 'K. pneumoniae', 'E. coli', 'P. bilaii', 'A. lecanii', 'Anabaena', 'Oscillatoria', 'Nostoc', 'Azolla', 'Gigaspora', 'Rhizobium', 'Bacillus', 'Paenibacillus', 'Pseudomonas', 'Pythium', 'Glomus', 'Mycoavidus cysteinexigens', 'Corticium salmonicolor', 'Rigidoporus lignosus', 'Salmonella', 'Purpureocillium', 'Pochonia', 'Trichoderma', 'Coniothyrium', 'P. oligandrum'].forEach(n => names.add(n.replace('.', '\\.')));
   const list = [...names].sort((a, b) => b.length - a.length).map(n => n.includes('\\.') ? n : n.replace(/[.*+?^${}()|[\]\\]/g, '\\$&'));
   SCI_RE = new RegExp('\\b(' + list.join('|') + ')(?![a-z])', 'g');
+  I18N.setNames(list);
 }
 const sciText = t => esc(t).replace(SCI_RE, '<i>$1</i>');
 
@@ -71,6 +74,7 @@ function drawing(m, view) {
 }
 const SLOTS = [[10, 46, 'start'], [330, 46, 'end'], [10, 236, 'start'], [330, 236, 'end'], [10, 142, 'start'], [330, 142, 'end']];
 function wrapText(t, n) {
+  if (I18N.wrap) return I18N.wrap(t, n);
   const w = t.split(' '), lines = []; let cur = '';
   w.forEach(x => { if ((cur + ' ' + x).trim().length > n && cur) { lines.push(cur); cur = x; } else cur = (cur + ' ' + x).trim(); });
   if (cur) lines.push(cur);
@@ -82,8 +86,8 @@ function resolveLabels(d, mode, z) {
   const used = [], out = [];
   const clear = p => used.every(u => Math.hypot(u[0] - p[0], u[1] - p[1]) > 22);
   let list = (d.labels || []).slice();
-  if (mode === 'flag') list.push(['cell', 'Flagella (shown by the stain)']);
-  if (mode === 'caps') list.push(['cell', 'Clear halo = slime capsule']);
+  if (mode === 'flag') list.push(['cell', T('Flagella (shown by the stain)')]);
+  if (mode === 'caps') list.push(['cell', T('Clear halo = slime capsule')]);
   list.forEach(l => {
     let pt = null, text, onlyMode;
     if (typeof l[0] === 'number') { pt = tp(l[0], l[1]); text = l[2]; onlyMode = l[3]; }
@@ -97,7 +101,7 @@ function resolveLabels(d, mode, z) {
     if (onlyMode && onlyMode !== mode) return;
     if (!pt || !inField(pt)) return;
     used.push(pt);
-    out.push({ pt, text });
+    out.push({ pt, text: T(text) });
   });
   // assign slots: greedy, nearest free slot
   const free = SLOTS.slice();
@@ -114,7 +118,7 @@ function scaleBar(pxPerUm) {
   return { len: best * pxPerUm, txt };
 }
 function magText(d, z) {
-  if (d.magText) return d.magText + (z > 1.05 ? ` · zoom ×${(Math.round(z * 10) / 10)}` : '');
+  if (d.magText) return T(d.magText) + (z > 1.05 ? ' · ' + T(`zoom ×${(Math.round(z * 10) / 10)}`) : '');
   const m = d.px * z * 80.6, p = Math.pow(10, Math.floor(Math.log10(m)) - 1);
   return '≈ ×' + (Math.round(m / p) * p).toLocaleString('en');
 }
@@ -129,7 +133,7 @@ function eyepiece(m, view, mode, z, opts = {}) {
     let L = '';
     resolveLabels(d, mode, z).forEach(({ pt, text, slot }) => {
       const [sx, sy, an] = slot, lines = wrapText(text, 22), lh = 13, cw = 5.9;
-      const w = Math.max(...lines.map(l => l.length)) * cw + 10, h = lines.length * lh + 5;
+      const w = Math.max(...lines.map(l => tw(l))) * cw + 10, h = lines.length * lh + 5;
       const top = sy > 140 ? sy - h : sy - 13;
       const bx = an === 'start' ? sx - 4 : sx - w + 4;
       const ex = an === 'start' ? bx + w : bx, ey = top + Math.min(h, 17) / 2;
@@ -137,13 +141,13 @@ function eyepiece(m, view, mode, z, opts = {}) {
       L += `<path class="leadh" d="M${pt[0].toFixed(1)} ${pt[1].toFixed(1)}L${ex.toFixed(1)} ${ey.toFixed(1)}"/><path class="lead" d="M${pt[0].toFixed(1)} ${pt[1].toFixed(1)}L${ex.toFixed(1)} ${ey.toFixed(1)}"/><circle class="dot" cx="${pt[0].toFixed(1)}" cy="${pt[1].toFixed(1)}" r="2.4"/>`;
       L += `<rect class="pill" x="${bx.toFixed(1)}" y="${top.toFixed(1)}" width="${w.toFixed(1)}" height="${h}" rx="5"/><text class="lbl" x="${tx.toFixed(1)}" y="${(top + 12.5).toFixed(1)}">${lines.map((l, i) => `<tspan x="${tx.toFixed(1)}" dy="${i ? lh : 0}">${esc(l)}</tspan>`).join('')}</text>`;
     });
-    s += `<g class="labels">${L}</g>`;
+    s += `<g class="labels" data-noi18n>${L}</g>`;
     const mt = magText(d, z), sb = scaleBar(d.px * z);
-    s += `<rect x="${CX - 52}" y="9" width="104" height="17" rx="8.5" fill="#1E1A16" opacity=".82"/><text x="${CX}" y="21" text-anchor="middle" class="lblm">${esc(mt)}</text>`;
+    s += `<rect x="${CX - Math.max(52, tw(mt) * 3 + 8)}" y="9" width="${Math.max(104, tw(mt) * 6 + 16)}" height="17" rx="8.5" fill="#1E1A16" opacity=".82"/><text x="${CX}" y="21" text-anchor="middle" class="lblm">${esc(mt)}</text>`;
     const bw = Math.max(sb.len, 40) + 20;
     s += `<rect x="${(CX - bw / 2).toFixed(1)}" y="244" width="${bw.toFixed(1)}" height="28" rx="8" fill="#1E1A16" opacity=".82"/><rect class="bar" x="${(CX - sb.len / 2).toFixed(1)}" y="250" width="${sb.len.toFixed(1)}" height="4"/><text x="${CX}" y="267" text-anchor="middle" class="lblm">${sb.txt}</text>`;
   }
-  const label = opts.aria || `${m.name}, ${view.label}${MODES[mode] ? ', ' + MODES[mode] : ''}`;
+  const label = opts.aria || `${T(m.name)}, ${T(view.label)}${MODES[mode] ? ', ' + T(MODES[mode]) : ''}`;
   return `<svg class="il${opts.cls ? ' ' + opts.cls : ''}" viewBox="0 0 340 284" data-stain="${mode}" data-gram="${d.gram || ''}" role="img" aria-label="${esc(label)}" xmlns="http://www.w3.org/2000/svg">${s}</svg>`;
 }
 
@@ -200,7 +204,7 @@ function openShare() {
   shareFromSheet = !!(sh && !sh.hidden);
   shareReturn = shareFromSheet ? document.getElementById('dkWhere') : document.activeElement;
   if (sh && !sh.hidden && typeof dkSheet === 'function') dkSheet(false);
-  document.getElementById('shareWa').href = 'https://wa.me/?text=' + encodeURIComponent(SHARE_MSG + ' ' + APP_URL);
+  document.getElementById('shareWa').href = 'https://wa.me/?text=' + encodeURIComponent(T(SHARE_MSG) + ' ' + APP_URL);
   let canNative = false; try { canNative = !!navigator.share && window.top === window; } catch (e) {}
   document.getElementById('shareMore').hidden = !canNative; setShareStatus('');
   const tip = document.getElementById('dkTip'); if (tip) tip.hidden = true;
@@ -229,7 +233,7 @@ document.getElementById('shareCopy').addEventListener('click', () => {
     setShareStatus(ok ? 'Link copied' : "Couldn't copy automatically. The link is selected; copy it from there.", !ok); };
   try { navigator.clipboard.writeText(APP_URL).then(() => setShareStatus('Link copied'), fallback); } catch (e) { fallback(); }
 });
-document.getElementById('shareMore').addEventListener('click', () => { navigator.share({ title: 'MicrobeScope', text: SHARE_MSG, url: APP_URL }).catch(() => {}); });
+document.getElementById('shareMore').addEventListener('click', () => { navigator.share({ title: 'MicrobeScope', text: T(SHARE_MSG), url: APP_URL }).catch(() => {}); });
 
 /* ---------- Slide tray ---------- */
 const KINDS = [['all', 'All'], ['bacterium', 'Bacteria'], ['actino', 'Actinomycetes'], ['fungus', 'Fungi'], ['yeast', 'Yeasts'], ['virus', 'Viruses'], ['animal', 'Nematodes'], ['other', 'Others']];
@@ -254,7 +258,7 @@ function renderPickers() {
     const cur = opts.find(([k]) => k === state[key]) || opts[0];
     out.textContent = cur[1]; sel.closest('.pick').classList.toggle('on', cur[0] !== 'all' && cur[0] !== 'any');
   };
-  fill($('#pkKind'), $('#pkKindV'), 'kind', [...$('#kinds').querySelectorAll('button')].map(b => [b.dataset.kind, b.textContent]));
+  fill($('#pkKind'), $('#pkKindV'), 'kind', [...$('#kinds').querySelectorAll('button')].map(b => [b.dataset.kind, b.dataset.en || (b.dataset.en = b.textContent)]));
   fill($('#pkJob'), $('#pkJobV'), 'job', JOBS[state.side]);
 }
 function setSide(side) { if (state.side === side) return; state.side = side; state.job = 'any'; renderSideCtl(); renderTray(); }
@@ -270,7 +274,8 @@ function matches(m) {
   }
   if (state.q) {
     const hay = (m.name + ' ' + m.look + ' ' + (m.renamed || '') + ' ' + (m.fw || []).map(f => f.disease + ' ' + f.sci + ' ' + f.crops.join(' ')).join(' ') + ' ' + f.map(x => FN[x] || x).join(' ') + (f.some(x => x === 'phosphate' || x === 'p_solubiliser') ? ' psb phosphate-solubilising' : '') + (f.includes('mycorrhizal') ? ' amf arbuscular mycorrhizal' : '') + ' ' + (m.amis.genus || '')).toLowerCase();
-    if (!state.q.toLowerCase().split(/\s+/).every(w => hay.includes(w))) return false;
+    const hay2 = I18N.lang() === 'en' ? '' : [I18N.name(m.name), T(m.name), T(m.look), T(GROUP_LABEL[m.group] || ''), ...(m.fw || []).map(f => T(f.disease)), ...f.map(x => T(FN[x] || x))].join(' ').toLowerCase();
+    if (!state.q.toLowerCase().split(/\s+/).every(w => hay.includes(w) || hay2.includes(w))) return false;
   }
   return true;
 }
@@ -282,7 +287,7 @@ function renderTray() {
   const note = $('#trayNote'); if (note) { note.hidden = !psb; if (psb) note.innerHTML = sciText(PSB_CAUTION); }
   $('#trayCount').textContent = `${list.length} of ${MICROBES.filter(m => onSide(m, state.side)).length} ${state.side === 'good' ? 'beneficial microbes' : 'pathogens'}`;
   const ul = $('#trayList');
-  ul.innerHTML = list.length ? list.map(m => `<li><button type="button" data-slug="${m.slug}"${m === state.m ? ' aria-current="true"' : ''}><span class="thumb" data-thumb="${m.slug}"></span><span><span class="nm">${m.sci ? '' : '<span style="font-style:normal">'}${esc(m.name)}${m.sci ? '' : '</span>'}</span><span class="lk">${esc(m.look)}</span>${isGood(m) && isBad(m) ? `<span class="both">${state.side === 'good' ? 'Also causes a crop disease' : 'Also sold as a farm microbe'}</span>` : ''}</span></button></li>`).join('') : '<li class="empty">No microbe matches. Try another word or clear the filters.</li>';
+  ul.innerHTML = list.length ? list.map(m => `<li><button type="button" data-slug="${m.slug}"${m === state.m ? ' aria-current="true"' : ''}><span class="thumb" data-thumb="${m.slug}"></span><span><span class="nm"${m.sci ? '' : ' style="font-style:normal"'}>${esc(m.name)}</span><span class="lk">${esc(m.look)}</span>${isGood(m) && isBad(m) ? `<span class="both">${state.side === 'good' ? 'Also causes a crop disease' : 'Also sold as a farm microbe'}</span>` : ''}</span></button></li>`).join('') : '<li class="empty">No microbe matches. Try another word or clear the filters.</li>';
   renderPickers();
   if (thumbObs) thumbObs.disconnect();
   thumbObs = 'IntersectionObserver' in window ? new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { fillThumb(e.target); thumbObs.unobserve(e.target); } }), { root: null, rootMargin: '200px' }) : null;
@@ -364,9 +369,11 @@ function renderTemp(moving, d) {
   const t = state.temp, st = tempState(t, T);
   $('#temp').value = t; rangeFill($('#temp')); $('#tempOut').textContent = t + ' °C';
   wrap.style.setProperty('--t-col', st.k === 'cold' ? '#4A7FC1' : st.k === 'hot' ? '#C2452D' : st.k === 'best' ? '#3E8E55' : '#B5802A');
-  svg.style.setProperty('--sp', Math.max(st.sp, 0.05).toFixed(2));
-  svg.classList.toggle('frozen', st.sp === 0);
-  svg.classList.toggle('cold', st.k === 'cold'); svg.classList.toggle('hot', st.k === 'hot');
+  if (svg) {
+    svg.style.setProperty('--sp', Math.max(st.sp, 0.05).toFixed(2));
+    svg.classList.toggle('frozen', st.sp === 0);
+    svg.classList.toggle('cold', st.k === 'cold'); svg.classList.toggle('hot', st.k === 'hot');
+  }
   const sporer = state.m.views.some(v => drawing(state.m, v).modes.includes('spore'));
   const rng = `It grows between ${T.min} and ${T.max} °C, best at ${bestTxt(T, ' °C')}.`;
   $('#tempNote').innerHTML = {
@@ -382,7 +389,8 @@ function renderStage() {
   const sideTag = isGood(m) && isBad(m) ? ['good', 'Beneficial, but can cause disease'] : isBad(m) ? ['bad', (m.amis.functions || []).includes('spoiler') && !(m.amis.functions || []).includes('pathogen') ? 'Ferment spoiler' : 'Crop pathogen'] : ['good', 'Beneficial'];
   if (a.F && a.F.safety && a.F.safety.level === 'high') sideTag.splice(0, 2, 'bad', 'Human health risk: not for farm use');
   $('#tag').innerHTML = `${esc(GROUP_LABEL[m.group] || '')} · <span class="sidetag ${sideTag[0]}">${sideTag[1]}</span>`;
-  $('#name').innerHTML = m.sci ? `<i>${esc(m.name)}</i>` : esc(m.name);
+  const cn = m.sci ? I18N.name(m.name) : '';
+  $('#name').innerHTML = (m.sci ? `<i>${esc(m.name)}</i>` : esc(m.name)) + (cn ? ` <span class="cname" data-noi18n>${esc(cn)}</span>` : '');
   $('#name').style.fontStyle = 'normal';
   $('#renamed').hidden = !m.renamed; $('#renamed').innerHTML = m.renamed ? sciText(m.renamed) : '';
   $('#look').textContent = m.look;
@@ -391,8 +399,8 @@ function renderStage() {
   renderEyepiece();
   // facts
   const d0 = drawing(m, m.views[0]);
-  if (a.F) { $('#info').innerHTML = factsHtml(m, a.F, d0); wideFacts($('#info')); document.title = `${m.name} · MicrobeScope`; return; }
-  if (typeof m.id === 'number') { $('#info').innerHTML = `<div class="sec"><div class="facts"><div class="fact"><b>Size</b><span>${esc(m.size)}</span></div></div></div>${sprayHtml(m)}<div class="sec"><p class="small-note">We have not finished checking the farm facts for this microbe against published sources, so none are shown yet. The drawing and size are from microscopy references.</p></div>`; wideFacts($('#info')); document.title = `${m.name} · MicrobeScope`; return; }
+  if (a.F) { $('#info').innerHTML = factsHtml(m, a.F, d0); wideFacts($('#info')); document.title = T(m.name) + ' · MicrobeScope'; return; }
+  if (typeof m.id === 'number') { $('#info').innerHTML = `<div class="sec"><div class="facts"><div class="fact"><b>Size</b><span>${esc(m.size)}</span></div></div></div>${sprayHtml(m)}<div class="sec"><p class="small-note">We have not finished checking the farm facts for this microbe against published sources, so none are shown yet. The drawing and size are from microscopy references.</p></div>`; wideFacts($('#info')); document.title = T(m.name) + ' · MicrobeScope'; return; }
   const gram = d0.gram === 'pos' ? 'Gram-positive (purple)' : d0.gram === 'neg' ? 'Gram-negative (pink)' : d0.gram === 'var' ? 'Gram-variable' : null;
   let F = `<div class="facts">`;
   F += `<div class="fact"><b>Size</b><span>${esc(m.size)}</span></div>`;
@@ -414,11 +422,11 @@ function renderStage() {
   if (a.temp || a.ph) H += `<div class="sec"><h3>Where it grows best</h3><div class="facts">${a.temp ? `<div class="fact"><b>Temperature</b>${rangeBar(a.temp, 0, 60, '°C')}</div>` : ''}${a.ph ? `<div class="fact"><b>Soil pH</b>${rangeBar(a.ph, 3, 10, '')}</div>` : ''}</div></div>`;
   if (a.application && a.application.length) H += `<div class="sec"><h3>How it is applied</h3><p>${a.application.map(esc).join(' · ')}</p>${a.paddy_niche ? `<p class="small-note" style="margin-top:6px">In rice paddies: ${esc(a.paddy_niche)}</p>` : ''}</div>`;
   if (a.documentedCrops && a.documentedCrops.length) H += `<div class="sec"><h3>Crops with records</h3><p>${a.documentedCrops.map(esc).join(', ')}</p></div>`;
-  if (a.strains && a.strains.length) H += `<div class="sec"><h3>Known strains and products</h3><div class="strains">${a.strains.map(s => `<div><b class="mono">${esc(s.id)}</b> ${esc(s.product)} <span>· ${esc(s.company)}</span></div>`).join('')}</div><p class="small-note" style="margin-top:6px">Listed for identification only. Check that a product is registered in your country.</p></div>`;
-  if (a.taxonomy && m.sci) H += `<div class="sec"><p class="tax">${['kingdom', 'phylum', 'class', 'order', 'family'].map(k => a.taxonomy[k]).filter(Boolean).map(esc).join(' › ')} › <i>${esc(a.genus)}</i></p><p class="small-note" style="margin-top:4px">Farm facts from AMIS.</p></div>`;
+  if (a.strains && a.strains.length) H += `<div class="sec"><h3>Known strains and products</h3><div class="strains">${a.strains.map(s => `<div data-noi18n><b class="mono">${esc(s.id)}</b> ${esc(s.product)} <span>· ${esc(s.company)}</span></div>`).join('')}</div><p class="small-note" style="margin-top:6px">Listed for identification only. Check that a product is registered in your country.</p></div>`;
+  if (a.taxonomy && m.sci) H += `<div class="sec"><p class="tax" data-noi18n>${['kingdom', 'phylum', 'class', 'order', 'family'].map(k => a.taxonomy[k]).filter(Boolean).map(esc).join(' › ')} › <i>${esc(a.genus)}</i></p><p class="small-note" style="margin-top:4px">Farm facts from AMIS.</p></div>`;
   $('#info').innerHTML = H;
   wideFacts($('#info'));
-  document.title = `${m.name} · MicrobeScope`;
+  document.title = T(m.name) + ' · MicrobeScope';
 }
 
 function sprayHtml(m) {
@@ -433,7 +441,7 @@ const EVLEVEL = { field: ['Field trials', 'ev-field'], product: ['Registered pro
 const SAFE = { none: '', low: '', caution: 'warnbox', high: 'warnbox bad' };
 function srcLinks(list) {
   if (!list || !list.length) return '';
-  return `<span class="srcs">Sources: ${list.map(x => `<a href="${esc(x.url)}" target="_blank" rel="noopener">${esc(x.title.length > 70 ? x.title.slice(0, 68) + '…' : x.title)}</a>`).join(' · ')}</span>`;
+  return `<span class="srcs">Sources: ${list.map(x => `<a data-noi18n href="${esc(x.url)}" target="_blank" rel="noopener">${esc(x.title.length > 70 ? x.title.slice(0, 68) + '…' : x.title)}</a>`).join(' · ')}</span>`;
 }
 const numOr = v => typeof v === 'number';
 function partRange(o, unit) {
@@ -458,18 +466,18 @@ function factsHtml(m, F, d0) {
   if (F.nameNote || (cur && cur !== binomial(F.amisName))) H += `<div class="sec"><p class="small-note">${cur && cur !== binomial(F.amisName) ? `Current name: <i>${esc(cur)}</i>. ` : ''}${sciText(F.nameNote)}</p></div>`;
   if (m.extra) H += `<div class="sec"><p>${sciText(m.extra)}</p></div>`;
   const S = F.safety;
-  if (S && (S.human_health || S.advice)) H += `<div class="sec"><div class="${SAFE[S.level] || 'warnbox'} safety">${S.level === 'caution' || S.level === 'high' ? WARN_IC : ''}<div><b>Safety${S.risk_group ? ` · ${esc(S.risk_group)}` : ''}:</b> ${sciText(S.human_health || '')}${S.regulatory ? ` ${sciText(S.regulatory)}` : ''}${S.advice ? `<br><b>Advice:</b> ${sciText(S.advice)}` : ''}${srcLinks(S.sources)}</div></div></div>`;
+  if (S && (S.human_health || S.advice)) H += `<div class="sec"><div class="${SAFE[S.level] || 'warnbox'} safety">${S.level === 'caution' || S.level === 'high' ? WARN_IC : ''}<div><span><b>Safety${S.risk_group ? ` · ${esc(S.risk_group)}` : ''}:</b> ${sciText(S.human_health || '')}${S.regulatory ? ` ${sciText(S.regulatory)}` : ''}</span>${S.advice ? `<br><span><b>Advice:</b> ${sciText(S.advice)}</span>` : ''}${srcLinks(S.sources)}</div></div></div>`;
   if (m.extraWarn) H += `<div class="sec"><div class="warnbox">${WARN_IC}<div><b>Handle with care:</b> ${sciText(m.extraWarn)}</div></div></div>`;
-  if (F.roles.length) H += `<div class="sec mix-why"><h3>What it does on the farm</h3><div class="facts">${F.roles.map(r => { const e = EVLEVEL[r.evidence]; return `<div class="fact"><b>${sciText(cap1(r.role))}${e ? ` <span class="ev ${e[1]}">${e[0]}</span>` : ''}</b><span>${sciText(r.text)}${srcLinks(r.sources)}${/phosph/i.test(r.role) ? `<span class="psb-note">${sciText(PSB_CAUTION)}</span>` : ''}</span></div>`; }).join('')}</div><p class="small-note" style="margin-top:6px">The label shows the strongest evidence we found: field trials, a registered product, pot trials, or lab tests only.</p></div>`;
+  if (F.roles.length) H += `<div class="sec mix-why"><h3>What it does on the farm</h3><div class="facts">${F.roles.map(r => { const e = EVLEVEL[r.evidence]; return `<div class="fact"><b>${sciText(cap1(r.role))}${e ? ` <span class="ev ${e[1]}">${e[0]}</span>` : ''}</b><span><span>${sciText(r.text)}</span>${srcLinks(r.sources)}${/phosph/i.test(r.role) ? `<span class="psb-note">${sciText(PSB_CAUTION)}</span>` : ''}</span></div>`; }).join('')}</div><p class="small-note" style="margin-top:6px">The label shows the strongest evidence we found: field trials, a registered product, pot trials, or lab tests only.</p></div>`;
   if (typeof m.id === 'number') H += sprayHtml(m);
   const gr = F.growth, a = m.amis;
   const tP = partRange(gr.temp, ' °C'), pP = partRange(gr.ph, '');
   if (a.temp || a.ph || tP || pP || gr.note) H += `<div class="sec mix-why"><h3>Where it grows best</h3><div class="facts">${a.temp ? `<div class="fact"><b>Temperature</b>${rangeBar(a.temp, 0, 60, '°C')}</div>` : tP ? row('Temperature', tP) : ''}${a.ph ? `<div class="fact"><b>pH</b>${rangeBar(a.ph, 3, 10, '')}</div>` : pP ? row('pH', pP) : ''}</div>${gr.note ? `<p class="small-note" style="margin-top:6px">${sciText(gr.note)}</p>` : ''}${srcLinks(gr.sources)}</div>`;
   if (F.applied) H += `<div class="sec mix-why"><h3>How it is applied</h3><p>${sciText(F.applied.text)}</p>${srcLinks(F.applied.sources)}</div>`;
   if (F.crops) H += `<div class="sec mix-why"><h3>Crops with published records</h3><p>${F.crops.list.map(esc).join(', ')}</p>${srcLinks(F.crops.sources)}</div>`;
-  if (F.products.length) H += `<div class="sec mix-why"><h3>Known strains and products</h3><div class="strains">${F.products.map(p => `<div><b>${esc(p.product)}</b>${p.strain ? ` <span class="mono">${esc(p.strain)}</span>` : ''}${p.company ? ` <span>· ${esc(p.company)}</span>` : ''}${p.note ? ` <span>· ${sciText(p.note)}</span>` : ''}${p.source ? ` <a class="srcs" style="display:inline" href="${esc(p.source.url)}" target="_blank" rel="noopener">source</a>` : ''}</div>`).join('')}</div><p class="small-note" style="margin-top:6px">Listed for identification only. Check that a product is registered in your country.</p></div>`;
+  if (F.products.length) H += `<div class="sec mix-why"><h3>Known strains and products</h3><div class="strains">${F.products.map(p => `<div><b data-noi18n>${esc(p.product)}</b>${p.strain ? ` <span class="mono" data-noi18n>${esc(p.strain)}</span>` : ''}${p.company ? ` <span data-noi18n>· ${esc(p.company)}</span>` : ''}${p.note ? ` <span>· ${sciText(p.note)}</span>` : ''}${p.source ? ` <a class="srcs" style="display:inline" href="${esc(p.source.url)}" target="_blank" rel="noopener">source</a>` : ''}</div>`).join('')}</div><p class="small-note" style="margin-top:6px">Listed for identification only. Check that a product is registered in your country.</p></div>`;
   const T = F.taxonomy;
-  H += `<div class="sec">${T && m.sci ? `<p class="tax">${['kingdom', 'phylum', 'class', 'order', 'family'].map(k => T[k]).filter(Boolean).map(esc).join(' › ')} › <i>${esc(a.genus)}</i></p>` : ''}<p class="small-note" style="margin-top:4px">Facts researched from published papers, culture collections, biosafety lists and product labels. ${typeof m.id === 'number' ? 'Only the name comes from AMIS.' : 'Not in the AMIS microbe list; named in the Soil Recovery app.'}</p></div>`;
+  H += `<div class="sec">${T && m.sci ? `<p class="tax" data-noi18n>${['kingdom', 'phylum', 'class', 'order', 'family'].map(k => T[k]).filter(Boolean).map(esc).join(' › ')} › <i>${esc(a.genus)}</i></p>` : ''}<p class="small-note" style="margin-top:4px">Facts researched from published papers, culture collections, biosafety lists and product labels. ${typeof m.id === 'number' ? 'Only the name comes from AMIS.' : 'Not in the AMIS microbe list; named in the Soil Recovery app.'}</p></div>`;
   return H;
 }
 
@@ -559,9 +567,9 @@ function renderRuler() {
   // A name label drawn on the chart next to the chosen bar
   const tip = (o) => {
     const old = $('#rlTip'); if (old) old.remove();
-    const NS = 'http://www.w3.org/2000/svg', gEl = document.createElementNS(NS, 'g'); gEl.id = 'rlTip'; gEl.setAttribute('aria-hidden', 'true');
+    const NS = 'http://www.w3.org/2000/svg', gEl = document.createElementNS(NS, 'g'); gEl.id = 'rlTip'; gEl.setAttribute('aria-hidden', 'true'); gEl.setAttribute('data-noi18n', '');
     const r = document.createElementNS(NS, 'rect'), t = document.createElementNS(NS, 'text');
-    t.textContent = o.m.name; t.setAttribute('class', 'tiptx'); if (o.m.sci) t.setAttribute('font-style', 'italic');
+    t.textContent = T(o.m.name); t.setAttribute('class', 'tiptx'); if (o.m.sci) t.setAttribute('font-style', 'italic');
     gEl.append(r, t); svgEl.appendChild(gEl);
     const fs = 12, pad = 7, tw = t.getComputedTextLength(), bw = tw + pad * 2, bh = fs + 10;
     let bx = o.x + o.w / 2 - bw / 2; bx = Math.max(4, Math.min(W - bw - 4, bx));
@@ -615,7 +623,7 @@ function answerQuiz(sl) {
   document.querySelectorAll('#quizOpts button').forEach(b => { b.disabled = true; if (b.dataset.slug === quiz.cur.slug) b.classList.add('right'); else if (b.dataset.slug === sl) b.classList.add('wrong'); });
   const v = quiz.cur.views[0], d = drawing(quiz.cur, v);
   $('#quizArt').innerHTML = eyepiece(quiz.cur, v, d.modes[0], 1);
-  $('#quizFb').innerHTML = `<p><b>${ok ? 'Right!' : 'Not quite.'}</b> It is <i>${esc(quiz.cur.name)}</i>: ${esc(quiz.cur.look.toLowerCase())}.</p><p style="margin-top:6px"><a href="#/m/${quiz.cur.slug}">Open it in the microscope →</a></p>`;
+  $('#quizFb').innerHTML = `<p><b>${ok ? 'Right!' : 'Not quite.'}</b> It is <i>${esc(quiz.cur.name)}</i>.</p><p>${esc(quiz.cur.look)}</p><p style="margin-top:6px"><a href="#/m/${quiz.cur.slug}">Open it in the microscope →</a></p>`;
   $('#quizScore').textContent = `${quiz.right} / ${quiz.n} right`;
   $('#quizNext').hidden = false; $('#quizNext').focus();
 }
@@ -679,7 +687,7 @@ function evidAdd(m, key) {
   EVID.forEach(e => { if (e.b !== key) return; let s = termFit(e.a, m); if (s && e.rating !== 'unknown') s += 10; if (s > bs) { bs = s; best = e; } });
   return best;
 }
-const srcHtml = e => !e ? '' : (e.note && e.rating !== 'unknown' ? `<span class="srcs"><b>Evidence:</b> ${esc(e.note)}</span>` : '') + (e.sources && e.sources.length ? '<span class="srcs"><b>Sources:</b> ' + e.sources.map(s => `<a href="${esc(s.url)}" target="_blank" rel="noopener">${esc(s.title)}</a>`).join('; ') + '</span>' : '');
+const srcHtml = e => !e ? '' : (e.note && e.rating !== 'unknown' ? `<span class="srcs"><b>Evidence:</b> ${esc(e.note)}</span>` : '') + (e.sources && e.sources.length ? '<span class="srcs"><b>Sources:</b> ' + e.sources.map(s => `<a data-noi18n href="${esc(s.url)}" target="_blank" rel="noopener">${esc(s.title)}</a>`).join('; ') + '</span>' : '');
 const STATE_OF = { good: 'ok', ok: 'ok', care: 'weak', bad: 'dead' };
 /* What the additive does to one microbe: {lvl:'ok'|'care'|'bad', why, state, ev} */
 function addEffect(m, key) {
@@ -733,10 +741,10 @@ function dropSvg(list) {
   if (list.length > 1) s += `<path d="M170 ${CY - R}V${CY + R}" stroke="#1E1A16" stroke-width="3"/>`;
   s += `<circle cx="${CX}" cy="${CY}" r="${R}" fill="url(#${id}v)"/></g>`;
   list.forEach((it, i) => {
-    const cx = list.length === 1 ? CX : i ? 240 : 100, nm = shortName(it.m), st = it.state === 'dead' ? 'Killed' : it.state === 'weak' ? 'Some cells damaged' : 'Looks healthy';
-    const w1 = Math.max(nm.length, it.mag.length + 2) * 6.4 + 14, w2 = st.length * 5.9 + 14;
-    s += `<rect x="${f1(cx - w1 / 2)}" y="12" width="${f1(w1)}" height="30" rx="8" fill="#1E1A16" opacity=".85"/><text class="mixname" x="${cx}" y="25" text-anchor="middle" font-style="${it.m.sci ? 'italic' : 'normal'}">${esc(nm)}</text><text class="lblm" x="${cx}" y="37" text-anchor="middle">${esc(it.mag)}</text>`;
-    s += `<rect class="pill" x="${f1(cx - w2 / 2)}" y="236" width="${f1(w2)}" height="18" rx="6"/><text class="lbl" x="${cx}" y="249" text-anchor="middle">${st}</text>`;
+    const cx = list.length === 1 ? CX : i ? 240 : 100, nm = T(shortName(it.m)), st = T(it.state === 'dead' ? 'Killed' : it.state === 'weak' ? 'Some cells damaged' : 'Looks healthy');
+    const w1 = Math.max(tw(nm), tw(it.mag) + 2) * 6.4 + 14, w2 = tw(st) * 5.9 + 14;
+    s += `<g data-noi18n><rect x="${f1(cx - w1 / 2)}" y="12" width="${f1(w1)}" height="30" rx="8" fill="#1E1A16" opacity=".85"/><text class="mixname" x="${cx}" y="25" text-anchor="middle" font-style="${it.m.sci ? 'italic' : 'normal'}">${esc(nm)}</text><text class="lblm" x="${cx}" y="37" text-anchor="middle">${esc(it.mag)}</text>`;
+    s += `<rect class="pill" x="${f1(cx - w2 / 2)}" y="236" width="${f1(w2)}" height="18" rx="6"/><text class="lbl" x="${cx}" y="249" text-anchor="middle">${esc(st)}</text></g>`;
   });
   return `<svg class="il" viewBox="0 0 340 284" role="img" aria-label="${esc('A drop from the jar under the microscope: ' + list.map(it => it.m.name).join(' and '))}" xmlns="http://www.w3.org/2000/svg">${s}</svg>`;
 }
@@ -772,8 +780,8 @@ function renderMix() {
   }
   // reasons
   let W = '<div class="facts mix-why">';
-  if (pr) W += `<div class="fact"><b>${esc(shortName(A))} with ${esc(shortName(B))}</b><span>${sciText(pr.why)}${srcHtml(pr.ev)}</span></div>`;
-  [[A, ea], [B, eb]].forEach(([m, e]) => { if (m && e && !(m === B && B === A)) W += `<div class="fact"><b>${esc(shortName(m))} with ${esc(ADDS.find(x => x[0] === key)[1].split(' (')[0].toLowerCase())}</b><span>${sciText(e.why)}${srcHtml(e.ev)}</span></div>`; });
+  if (pr) W += `<div class="fact"><b>${esc(shortName(A))} with ${esc(shortName(B))}</b><span><span>${sciText(pr.why)}</span>${srcHtml(pr.ev)}</span></div>`;
+  [[A, ea], [B, eb]].forEach(([m, e]) => { if (m && e && !(m === B && B === A)) W += `<div class="fact"><b>${esc(shortName(m))} with ${esc(ADDS.find(x => x[0] === key)[1].split(' (')[0].toLowerCase())}</b><span><span>${sciText(e.why)}</span>${srcHtml(e.ev)}</span></div>`; });
   const tmax = Math.min(...[A, B].filter(m => m && m.amis.temp).map(m => m.amis.temp.max));
   if (isFinite(tmax)) W += `<div class="fact"><b>Tank water</b><span>Keep the tank below ${tmax} °C and spray it the same day. In the sun a tank can get hot enough to kill microbes.</span></div>`;
   W += '</div>';
@@ -813,9 +821,9 @@ function route() {
       renderStage(); markTray();
       const cur = $('#trayList button[aria-current]'); if (cur && sl) revealInTray(cur);
     }
-    document.title = `${state.m.name} · MicrobeScope`;
+    document.title = T(state.m.name) + ' · MicrobeScope';
   } else {
-    document.title = { ruler: 'Size ruler', quiz: 'Quiz', about: 'About', mix: 'Tank mix' }[t] + ' · MicrobeScope';
+    document.title = T({ ruler: 'Size ruler', quiz: 'Quiz', about: 'About', mix: 'Tank mix' }[t]) + ' · MicrobeScope';
     if (t === 'mix') { if (BY_SLUG[sl] && typeof BY_SLUG[sl].id === 'number') mix.a = BY_SLUG[sl]; if (vw) mix.b = BY_SLUG[vw] && typeof BY_SLUG[vw].id === 'number' ? BY_SLUG[vw] : null; if (md && ADDS.some(x => x[0] === md)) mix.c = md; renderMix(); }
     if (t === 'ruler' && !$('#ruler').firstChild) renderRuler();
     if (t === 'quiz' && !quiz.cur) nextQuiz();
@@ -893,7 +901,7 @@ function dkTip(show) {
   const tip = $('#dkTip'); if (!tip) return;
   if (!show) { tip.hidden = true; clearTimeout(dkTip.t); return; }
   try { if (localStorage.getItem('ms-swipe-tip')) return; localStorage.setItem('ms-swipe-tip', '1'); } catch (e) { return; }
-  tip.innerHTML = '<span class="hand" aria-hidden="true">👆</span> Swipe sideways to flip through the microbes';
+  tip.innerHTML = '<span class="hand" aria-hidden="true">👆</span> <span>Swipe sideways to flip through the microbes</span>';
   tip.hidden = false; dkTip.t = setTimeout(() => { tip.hidden = true; }, 5000);
 }
 function dkSay(text) { const el = $('#dkSay'); if (el) { el.textContent = ''; setTimeout(() => { el.textContent = text; }, 30); } }
@@ -974,6 +982,14 @@ function init() {
   route();
   if (!state.view) { state.view = state.m.views[0].id; renderStage(); }
 }
+I18N.onChange(() => {
+  renderEyepiece(); renderTray();
+  if ($('#ruler').firstChild) renderRuler();
+  if (state.tab === 'mix') renderMix();
+  if (state.tab === 'scope') { const cn = state.m.sci ? I18N.name(state.m.name) : ''; $('#name').innerHTML = (state.m.sci ? `<i>${esc(state.m.name)}</i>` : esc(state.m.name)) + (cn ? ` <span class="cname" data-noi18n>${esc(cn)}</span>` : ''); }
+  document.title = state.tab === 'scope' ? T(state.m.name) + ' · MicrobeScope' : T({ ruler: 'Size ruler', quiz: 'Quiz', about: 'About', mix: 'Tank mix' }[state.tab]) + ' · MicrobeScope';
+});
 init();
-window.MS_debug = { MICROBES, eyepiece, drawing, pairEffect, addEffect, evidFor, evidAdd, MIXABLE };
+I18N.init();
+window.MS_debug = { STRINGS: () => [SHARE_MSG, PSB_CAUTION, ...Object.values(THEME_LABEL), ...Object.values(THEME_LABEL).map(x => x.split('.')[0]), ...Object.values(FN), ...Object.values(OXY), ...Object.values(GROUP_LABEL), ...KINDS.map(x => x[1]), ...Object.values(JOBS).flat().map(x => x[1]), ...Object.values(MODES || {}), ...Object.values(EVLEVEL).map(x => x[0]), ...ADDS.map(x => x[1]), 'Link copied', "Couldn't copy automatically. The link is selected; copy it from there."], MICROBES, eyepiece, drawing, pairEffect, addEffect, evidFor, evidAdd, MIXABLE };
 })();

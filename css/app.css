@@ -586,3 +586,39 @@ footer .more-apps{margin:6px auto 0;font-size:.875rem}
 /* sheet title: short words on narrow phones, so five round buttons fit */
 .t-short{display:none}
 @media (max-width:440px){.t-long{display:none}.t-short{display:inline}}
+
+/* ---------- Languages ---------- */
+:root:lang(zh-Hans){--f-display:"Bricolage Grotesque","PingFang SC","Hiragino Sans GB","Noto Sans SC","Microsoft YaHei",system-ui,sans-serif;--f-body:"Instrument Sans","PingFang SC","Hiragino Sans GB","Noto Sans SC","Microsoft YaHei",system-ui,sans-serif}
+:root:lang(zh-Hant){--f-display:"Bricolage Grotesque","PingFang TC","Noto Sans TC","Microsoft JhengHei",system-ui,sans-serif;--f-body:"Instrument Sans","PingFang TC","Noto Sans TC","Microsoft JhengHei",system-ui,sans-serif}
+:root:lang(zh) body{line-height:1.7}
+:root:lang(zh) .ctl-row .lbl,:root:lang(zh) .mix-pick .lbl{letter-spacing:.02em}
+.langbox{position:relative;flex:none}
+.langbtn{width:auto;min-width:40px;padding:0 10px 0 9px;border-radius:999px;gap:5px;grid-auto-flow:column;font-weight:700;font-size:.8125rem}
+.langbtn svg{width:18px;height:18px}
+.langmenu{position:absolute;right:0;top:calc(100% + 8px);z-index:30;background:var(--surface);color:var(--ink);border:1px solid var(--line);border-radius:12px;box-shadow:0 10px 30px rgba(0,0,0,.25);padding:6px;display:flex;flex-direction:column;min-width:170px}
+.langmenu button{border:0;background:transparent;text-align:left;padding:10px 12px;border-radius:8px;font-weight:600;font-size:.9375rem;cursor:pointer;min-height:44px}
+.langmenu button:hover,.langmenu button:focus-visible{background:var(--sunk);outline:none}
+.langmenu button[aria-pressed="true"]{background:var(--accent-soft);color:var(--accent)}
+.langrow{display:flex;align-items:center;flex-wrap:wrap;gap:8px 12px;margin:10px 0 14px}
+.langrow .lr-l{display:inline-flex;align-items:center;gap:6px;font-size:.8125rem;font-weight:700;color:var(--muted)}
+.langrow .lr-l svg{width:18px;height:18px}
+.langrow .lr-b{display:flex;flex-wrap:wrap;gap:6px}
+.langrow button{border:1px solid var(--line);background:var(--surface);border-radius:999px;padding:6px 13px;min-height:40px;font-size:.875rem;font-weight:600;cursor:pointer}
+.langrow button:hover{border-color:var(--accent)}
+.langrow button[aria-pressed="true"]{background:var(--ink);border-color:var(--ink);color:var(--surface)}
+.langrow button:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.dk-sheet .langrow{margin:12px 2px 4px}
+.cname{display:block;font-style:normal;font-size:.6em;font-weight:700;color:var(--muted);margin-top:4px}
+.langpick{position:fixed;inset:0;z-index:100;background:rgba(20,18,14,.72);display:grid;place-items:center;padding:20px}
+.lp-card{background:var(--surface);color:var(--ink);border-radius:18px;padding:26px 22px 20px;width:min(380px,100%);text-align:center;box-shadow:0 20px 60px rgba(0,0,0,.35)}
+.lp-logo{width:52px;height:52px}
+.lp-card h2{font-size:1.125rem;margin:10px 0 16px;display:flex;flex-direction:column;gap:2px}
+.lp-card h2 span+span{font-size:.9375rem;color:var(--muted);font-weight:700}
+.lp-btns{display:flex;flex-direction:column;gap:8px}
+.lp-btns button{min-height:50px;border-radius:12px;border:1px solid var(--line);background:var(--bg);font-size:1.0625rem;font-weight:700;cursor:pointer}
+.lp-btns button:hover,.lp-btns button:focus-visible{border-color:var(--accent);outline:none}
+.lp-btns button.suggest{border:2px solid var(--accent);background:var(--accent-soft)}
+.lp-note{margin-top:14px;font-size:.8125rem;color:var(--muted);display:flex;flex-direction:column;gap:2px}
+.lang-loading main{opacity:.6;transition:opacity .2s}
+@media (forced-colors:active){.langrow button[aria-pressed="true"],.langmenu button[aria-pressed="true"]{border:2px solid Highlight}}
+.lang-note{margin:-6px 0 14px}

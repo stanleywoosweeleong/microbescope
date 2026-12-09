@@ -8,12 +8,31 @@ self.addEventListener('install', (event) => {
   event.waitUntil((async () => {
     const cache = await caches.open(CACHE);
     await cache.addAll(PRECACHE.map((u) => new Request(u, { cache: 'reload' })));
+    // keep the language dictionaries this device already saved, in their new version
+    for (const k of await caches.keys()) {
+      if (!k.startsWith('microbescope-') || k === CACHE || k === FONT_CACHE) continue;
+      for (const r of await (await caches.open(k)).keys()) {
+        const u = new URL(r.url);
+        if (!/\/data\/i18n\/[\w-]+\.js$/.test(u.pathname)) continue;
+        try { const res = await fetch(new Request(u.origin + u.pathname, { cache: 'reload' })); if (res.ok) await cache.put(u.origin + u.pathname, res); } catch (e) { /* fetched again when chosen */ }
+      }
+    }
     if (!self.registration.active) await self.skipWaiting(); // first install: take over at once
   })());
 });
 
 self.addEventListener('message', (event) => {
   if (event.data === 'skipWaiting') self.skipWaiting();
+  // a language the person chose: keep its dictionary for offline use
+  if (event.data && event.data.type === 'cacheLang' && typeof event.data.url === 'string') {
+    const u = new URL(event.data.url);
+    if (u.origin !== self.location.origin || !/\/data\/i18n\/[\w-]+\.js$/.test(u.pathname)) return;
+    event.waitUntil((async () => {
+      const cache = await caches.open(CACHE);
+      if (await cache.match(u.origin + u.pathname)) return;
+      try { const res = await fetch(u.href); if (res.ok) await cache.put(u.origin + u.pathname, res); } catch (e) { /* offline: try again next time */ }
+    })());
+  }
   if (event.data && event.data.type === 'cacheFonts' && Array.isArray(event.data.urls)) {
     event.waitUntil((async () => {
       const cache = await caches.open(FONT_CACHE);

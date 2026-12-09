@@ -29,6 +29,7 @@
       <a href="#/quiz" data-tab="quiz">Quiz</a>
       <a href="#/about" data-tab="about">About</a>
     </nav>
+    <div class="langbox"><button type="button" class="themebtn langbtn" id="langBtn" aria-haspopup="true" aria-expanded="false" aria-controls="langMenu" aria-label="Language: English" title="Language: English"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.6 2.6 3.8 5.6 3.8 9s-1.2 6.4-3.8 9c-2.6-2.6-3.8-5.6-3.8-9S9.4 5.6 12 3z"/></svg><span id="langCur" data-noi18n>EN</span></button><div class="langmenu" id="langMenu" role="group" aria-label="Language" hidden><button type="button" data-lang="en" lang="en" data-noi18n>English</button><button type="button" data-lang="zh-Hans" lang="zh-Hans" data-noi18n>简体中文</button><button type="button" data-lang="zh-Hant" lang="zh-Hant" data-noi18n>繁體中文</button><button type="button" data-lang="ms" lang="ms" data-noi18n>Bahasa Melayu</button></div></div>
     <button type="button" class="themebtn" data-share-btn aria-label="Share this app" title="Share this app"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="M8.6 13.5l6.8 4M15.4 6.5l-6.8 4"/></svg></button>
     <button type="button" class="themebtn" data-theme-btn aria-label="Theme: automatic" title="Theme: automatic"></button>
   </div>
@@ -153,6 +154,8 @@
   <section class="view" id="v-about" hidden aria-labelledby="aboutH">
     <div class="card prose">
       <h2 id="aboutH">About MicrobeScope</h2>
+      <div class="langrow" role="group" aria-label="Language"><span class="lr-l"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.6 2.6 3.8 5.6 3.8 9s-1.2 6.4-3.8 9c-2.6-2.6-3.8-5.6-3.8-9S9.4 5.6 12 3z"/></svg><span>Language</span></span><span class="lr-b"><button type="button" data-lang="en" lang="en" data-noi18n>English</button><button type="button" data-lang="zh-Hans" lang="zh-Hans" data-noi18n>简体中文</button><button type="button" data-lang="zh-Hant" lang="zh-Hant" data-noi18n>繁體中文</button><button type="button" data-lang="ms" lang="ms" data-noi18n>Bahasa Melayu</button></span></div>
+      <p class="small-note lang-note">The Chinese and Malay text was translated with AI help and is still being checked by fluent speakers. If a safety warning is unclear, the English text is the reference.</p>
       <p>Farm microbe products are sold by name: <i>Bacillus subtilis</i>, <i>Trichoderma harzianum</i>, mycorrhiza. MicrobeScope shows what each of the <span id="count"></span> microbes actually looks like under a microscope, so the names become things you can picture, and so you know what to expect if you look at a product or a sample yourself. It also shows the crop diseases and ferment spoilers they work against, so you can tell friend from foe: over 200 tropical crop diseases, from blights and mildews to rusts, nematodes and plant viruses.</p>
       <h3>How to use it</h3>
       <ul>
@@ -170,7 +173,7 @@
       </ul>
       <h3>Where it comes from</h3>
       <ul>
-        <li>The drawings started as the "Under the microscope" picture in the <a href="https://stanleywoosweeleong.github.io/soilimprovement/" rel="noopener">Soil Recovery</a> app (AMF, PSB, <i>Bacillus</i>, <i>Rhizobium</i> and <i>Trichoderma</i>), and were extended in the same style to every microbe.</li>
+        <li data-i18n-unit>The drawings started as the "Under the microscope" picture in the <a href="https://stanleywoosweeleong.github.io/soilimprovement/" rel="noopener">Soil Recovery</a> app (AMF, PSB, <i>Bacillus</i>, <i>Rhizobium</i> and <i>Trichoderma</i>), and were extended in the same style to every microbe.</li>
         <li>The list of 83 beneficial microbes comes from the AMIS app, but only their names. Every fact about them (cell size and shape, jobs on the farm, growth ranges, safety, crops and products) was looked up in published papers, culture collections, biosafety lists and product labels, and each one links to its sources. Jobs are labelled by how strong the evidence is: field trials, a registered product, pot trials, or lab tests only.</li>
         <li>Microbes that are human pathogens (risk group 2), such as <i>Bacillus cereus</i>, are marked "Human health risk: not for farm use".</li>
         <li>Tank-mix verdicts come from published trials, extension guides and product compatibility charts, checked in December 2026, with a link to each source. Where nothing was published, the app says so and asks you to do a jar test.</li>
@@ -185,12 +188,12 @@
       <h3>Share this app</h3>
       <p>Show the QR code to a friend, or send the link on WhatsApp.</p>
       <p><button type="button" class="btn" data-share-btn>Share this app</button></p>
-      <p class="more-apps">More apps: <a href="https://woobrothers.my/">Woo Brothers · woobrothers.my</a></p>
+      <p class="more-apps">More apps: <a href="https://woobrothers.my/" data-noi18n>Woo Brothers · woobrothers.my</a></p>
     </div>
   </section>
 </main>
 
-<footer><div class="wrap">MicrobeScope · drawings and text are simplified for teaching · facts link to their published sources · works offline once loaded</div><p class="wrap more-apps wb-row">More apps: <a href="https://woobrothers.my/">Woo Brothers · woobrothers.my</a></p></footer>
+<footer><div class="wrap">MicrobeScope · drawings and text are simplified for teaching · facts link to their published sources · works offline once loaded</div><p class="wrap more-apps wb-row">More apps: <a href="https://woobrothers.my/" data-noi18n>Woo Brothers · woobrothers.my</a></p></footer>
 
 <!-- Phones and tablets: one bar at the bottom (where you are, previous, next) and a sheet to jump anywhere -->
 <div class="dock" id="dock" hidden>
@@ -205,7 +208,8 @@
 <div class="dk-sheet" id="dkSheet" role="dialog" aria-modal="true" aria-labelledby="dkSheetT" hidden>
   <div class="dk-head"><h3 id="dkSheetT">Go to</h3><div class="dk-tools"><button type="button" class="dk-x" id="dkFind" aria-label="Search microbes" title="Search microbes"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="M20 20l-4-4"/></svg></button><button type="button" class="dk-x" data-share-btn aria-label="Share this app" title="Share this app"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="M8.6 13.5l6.8 4M15.4 6.5l-6.8 4"/></svg></button><button type="button" class="dk-x" data-theme-btn aria-label="Theme: automatic" title="Theme: automatic"></button><button type="button" class="dk-x" id="dkClose" aria-label="Close" title="Close"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/></svg></button></div></div>
   <nav class="dk-secs" id="dkSecs" aria-label="Sections"></nav>
-  <p class="dk-brand"><svg viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="19" fill="#3A332B"/><circle cx="20" cy="20" r="15" fill="#F6F1E2"/><rect x="9" y="15" width="12" height="4.6" rx="2.3" fill="#5E3796" transform="rotate(-24 15 17)"/><rect x="19" y="21" width="12" height="4.6" rx="2.3" fill="#D2577F" transform="rotate(18 25 23)"/></svg><b>MicrobeScope</b> · farm microbes under the microscope</p>
+  <div class="langrow" role="group" aria-label="Language"><span class="lr-l"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.6 2.6 3.8 5.6 3.8 9s-1.2 6.4-3.8 9c-2.6-2.6-3.8-5.6-3.8-9S9.4 5.6 12 3z"/></svg><span>Language</span></span><span class="lr-b"><button type="button" data-lang="en" lang="en" data-noi18n>English</button><button type="button" data-lang="zh-Hans" lang="zh-Hans" data-noi18n>简体中文</button><button type="button" data-lang="zh-Hant" lang="zh-Hant" data-noi18n>繁體中文</button><button type="button" data-lang="ms" lang="ms" data-noi18n>Bahasa Melayu</button></span></div>
+  <p class="dk-brand"><svg viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="19" fill="#3A332B"/><circle cx="20" cy="20" r="15" fill="#F6F1E2"/><rect x="9" y="15" width="12" height="4.6" rx="2.3" fill="#5E3796" transform="rotate(-24 15 17)"/><rect x="19" y="21" width="12" height="4.6" rx="2.3" fill="#D2577F" transform="rotate(18 25 23)"/></svg><span><b>MicrobeScope</b> · farm microbes under the microscope</span></p>
   <div class="dk-tray" id="dkTrayHost"></div>
 </div>
 <div id="shareDlg" class="sheet" role="dialog" aria-modal="true" aria-labelledby="shareTitle" hidden>
@@ -214,7 +218,7 @@
     <h2 id="shareTitle">Share this app</h2>
     <div class="qr-box"><!--QR--><svg class="qr" viewBox="0 0 37 37" role="img" aria-label="QR code: https://stanleywoosweeleong.github.io/microbescope/" shape-rendering="crispEdges"><rect width="37" height="37" fill="#fff"/><path d="M2 2h7v1h-7zM10 2h3v1h-3zM14 2h2v1h-2zM18 2h6v1h-6zM25 2h1v1h-1zM28 2h7v1h-7zM2 3h1v1h-1zM8 3h1v1h-1zM10 3h1v1h-1zM12 3h2v1h-2zM15 3h1v1h-1zM18 3h1v1h-1zM20 3h1v1h-1zM24 3h2v1h-2zM28 3h1v1h-1zM34 3h1v1h-1zM2 4h1v1h-1zM4 4h3v1h-3zM8 4h1v1h-1zM11 4h2v1h-2zM17 4h1v1h-1zM19 4h1v1h-1zM21 4h2v1h-2zM26 4h1v1h-1zM28 4h1v1h-1zM30 4h3v1h-3zM34 4h1v1h-1zM2 5h1v1h-1zM4 5h3v1h-3zM8 5h1v1h-1zM10 5h2v1h-2zM13 5h2v1h-2zM16 5h3v1h-3zM24 5h3v1h-3zM28 5h1v1h-1zM30 5h3v1h-3zM34 5h1v1h-1zM2 6h1v1h-1zM4 6h3v1h-3zM8 6h1v1h-1zM11 6h3v1h-3zM15 6h2v1h-2zM19 6h1v1h-1zM22 6h1v1h-1zM24 6h1v1h-1zM26 6h1v1h-1zM28 6h1v1h-1zM30 6h3v1h-3zM34 6h1v1h-1zM2 7h1v1h-1zM8 7h1v1h-1zM11 7h2v1h-2zM15 7h1v1h-1zM20 7h2v1h-2zM28 7h1v1h-1zM34 7h1v1h-1zM2 8h7v1h-7zM10 8h1v1h-1zM12 8h1v1h-1zM14 8h1v1h-1zM16 8h1v1h-1zM18 8h1v1h-1zM20 8h1v1h-1zM22 8h1v1h-1zM24 8h1v1h-1zM26 8h1v1h-1zM28 8h7v1h-7zM10 9h1v1h-1zM19 9h2v1h-2zM22 9h1v1h-1zM24 9h1v1h-1zM2 10h1v1h-1zM4 10h2v1h-2zM7 10h3v1h-3zM11 10h4v1h-4zM16 10h1v1h-1zM18 10h4v1h-4zM23 10h1v1h-1zM28 10h1v1h-1zM31 10h1v1h-1zM33 10h2v1h-2zM3 11h2v1h-2zM6 11h1v1h-1zM10 11h1v1h-1zM14 11h1v1h-1zM16 11h1v1h-1zM18 11h1v1h-1zM20 11h6v1h-6zM28 11h2v1h-2zM31 11h2v1h-2zM34 11h1v1h-1zM3 12h1v1h-1zM5 12h4v1h-4zM13 12h2v1h-2zM16 12h1v1h-1zM19 12h1v1h-1zM23 12h1v1h-1zM25 12h1v1h-1zM27 12h1v1h-1zM29 12h3v1h-3zM33 12h2v1h-2zM2 13h2v1h-2zM5 13h3v1h-3zM9 13h9v1h-9zM20 13h1v1h-1zM22 13h1v1h-1zM25 13h2v1h-2zM29 13h1v1h-1zM31 13h1v1h-1zM2 14h1v1h-1zM5 14h4v1h-4zM11 14h1v1h-1zM20 14h1v1h-1zM24 14h4v1h-4zM29 14h3v1h-3zM33 14h1v1h-1zM2 15h1v1h-1zM5 15h1v1h-1zM10 15h6v1h-6zM18 15h1v1h-1zM20 15h1v1h-1zM22 15h2v1h-2zM26 15h1v1h-1zM29 15h1v1h-1zM31 15h1v1h-1zM33 15h1v1h-1zM2 16h9v1h-9zM12 16h1v1h-1zM14 16h1v1h-1zM17 16h2v1h-2zM20 16h3v1h-3zM24 16h1v1h-1zM26 16h1v1h-1zM28 16h2v1h-2zM32 16h1v1h-1zM4 17h1v1h-1zM7 17h1v1h-1zM11 17h1v1h-1zM14 17h1v1h-1zM18 17h1v1h-1zM20 17h6v1h-6zM27 17h2v1h-2zM30 17h1v1h-1zM32 17h1v1h-1zM2 18h4v1h-4zM7 18h5v1h-5zM15 18h3v1h-3zM20 18h2v1h-2zM23 18h2v1h-2zM27 18h2v1h-2zM30 18h3v1h-3zM2 19h2v1h-2zM6 19h2v1h-2zM9 19h2v1h-2zM12 19h1v1h-1zM14 19h1v1h-1zM17 19h3v1h-3zM22 19h1v1h-1zM25 19h2v1h-2zM28 19h1v1h-1zM30 19h2v1h-2zM34 19h1v1h-1zM6 20h1v1h-1zM8 20h2v1h-2zM11 20h3v1h-3zM15 20h5v1h-5zM22 20h1v1h-1zM28 20h3v1h-3zM32 20h2v1h-2zM12 21h1v1h-1zM17 21h2v1h-2zM21 21h2v1h-2zM24 21h2v1h-2zM27 21h2v1h-2zM30 21h1v1h-1zM34 21h1v1h-1zM2 22h2v1h-2zM5 22h1v1h-1zM7 22h2v1h-2zM11 22h1v1h-1zM14 22h2v1h-2zM20 22h2v1h-2zM23 22h1v1h-1zM31 22h4v1h-4zM2 23h1v1h-1zM4 23h1v1h-1zM6 23h1v1h-1zM15 23h3v1h-3zM20 23h2v1h-2zM23 23h1v1h-1zM25 23h1v1h-1zM28 23h2v1h-2zM31 23h1v1h-1zM34 23h1v1h-1zM5 24h1v1h-1zM7 24h2v1h-2zM11 24h3v1h-3zM15 24h1v1h-1zM18 24h3v1h-3zM23 24h3v1h-3zM28 24h7v1h-7zM3 25h1v1h-1zM5 25h1v1h-1zM7 25h1v1h-1zM10 25h1v1h-1zM12 25h5v1h-5zM18 25h1v1h-1zM20 25h3v1h-3zM25 25h1v1h-1zM28 25h2v1h-2zM31 25h1v1h-1zM34 25h1v1h-1zM2 26h1v1h-1zM4 26h1v1h-1zM6 26h1v1h-1zM8 26h1v1h-1zM10 26h1v1h-1zM12 26h1v1h-1zM15 26h3v1h-3zM19 26h1v1h-1zM22 26h1v1h-1zM24 26h1v1h-1zM26 26h5v1h-5zM10 27h2v1h-2zM16 27h4v1h-4zM21 27h1v1h-1zM23 27h1v1h-1zM25 27h2v1h-2zM30 27h2v1h-2zM2 28h7v1h-7zM10 28h5v1h-5zM16 28h1v1h-1zM18 28h1v1h-1zM21 28h3v1h-3zM25 28h2v1h-2zM28 28h1v1h-1zM30 28h1v1h-1zM2 29h1v1h-1zM8 29h1v1h-1zM10 29h1v1h-1zM12 29h2v1h-2zM15 29h2v1h-2zM18 29h1v1h-1zM21 29h6v1h-6zM30 29h3v1h-3zM2 30h1v1h-1zM4 30h3v1h-3zM8 30h1v1h-1zM11 30h1v1h-1zM15 30h3v1h-3zM19 30h1v1h-1zM21 30h10v1h-10zM32 30h3v1h-3zM2 31h1v1h-1zM4 31h3v1h-3zM8 31h1v1h-1zM10 31h3v1h-3zM14 31h1v1h-1zM19 31h2v1h-2zM22 31h2v1h-2zM29 31h1v1h-1zM32 31h1v1h-1zM34 31h1v1h-1zM2 32h1v1h-1zM4 32h3v1h-3zM8 32h1v1h-1zM10 32h1v1h-1zM12 32h1v1h-1zM14 32h3v1h-3zM19 32h1v1h-1zM24 32h6v1h-6zM31 32h2v1h-2zM2 33h1v1h-1zM8 33h1v1h-1zM11 33h1v1h-1zM14 33h2v1h-2zM17 33h4v1h-4zM22 33h1v1h-1zM24 33h1v1h-1zM26 33h1v1h-1zM28 33h3v1h-3zM34 33h1v1h-1zM2 34h7v1h-7zM10 34h1v1h-1zM12 34h3v1h-3zM17 34h5v1h-5zM23 34h1v1h-1zM25 34h1v1h-1zM28 34h1v1h-1zM30 34h1v1h-1zM32 34h1v1h-1z" fill="#000"/></svg><!--/QR--></div>
     <p class="sheet-hint">Scan this code with a phone camera to open the app.</p>
-    <p class="more-apps wb-row">More apps: <a href="https://woobrothers.my/">Woo Brothers · woobrothers.my</a></p>
+    <p class="more-apps wb-row">More apps: <a href="https://woobrothers.my/" data-noi18n>Woo Brothers · woobrothers.my</a></p>
     <p id="shareUrl" class="share-url" tabindex="0">https://stanleywoosweeleong.github.io/microbescope/</p>
     <div class="share-actions">
       <a id="shareWa" class="btn-wa" href="https://wa.me/" target="_blank" rel="noopener"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20l1.3-3.9A8 8 0 1 1 8 19z"/><path d="M9.2 9.6c.2 1.9 2.4 4.3 4.6 4.8l1.2-1.2 1.9.9c-.2 1.1-1 1.7-2 1.7-3.4-.3-6.4-3.4-6.7-6.7 0-1 .6-1.8 1.7-2l.9 1.9z" fill="currentColor" stroke="none"/></svg>Share on WhatsApp</a>
@@ -227,6 +231,15 @@
 <button type="button" id="totop" hidden>↑ Top</button>
 <div class="dk-tip" id="dkTip" role="status" hidden></div>
 <p class="vh" id="dkSay" aria-live="polite" aria-atomic="true"></p>
+
+<div class="langpick" id="langPick" role="dialog" aria-modal="true" aria-labelledby="langPickT" data-noi18n hidden>
+  <div class="lp-card">
+    <svg class="lp-logo" viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="19" fill="#3A332B"/><circle cx="20" cy="20" r="15" fill="#F6F1E2"/><rect x="9" y="15" width="12" height="4.6" rx="2.3" fill="#5E3796" transform="rotate(-20 15 17)"/><rect x="19" y="22" width="11" height="4.2" rx="2.1" fill="#D2577F" transform="rotate(25 24 24)"/><circle cx="27" cy="13" r="2.4" fill="#4E9F62"/></svg>
+    <h2 id="langPickT"><span lang="en">Choose your language</span><span lang="zh-Hans">选择语言</span><span lang="zh-Hant">選擇語言</span><span lang="ms">Pilih bahasa</span></h2>
+    <div class="lp-btns"><button type="button" data-pick="en" lang="en">English</button><button type="button" data-pick="zh-Hans" lang="zh-Hans">简体中文</button><button type="button" data-pick="zh-Hant" lang="zh-Hant">繁體中文</button><button type="button" data-pick="ms" lang="ms">Bahasa Melayu</button></div>
+    <p class="lp-note"><span lang="en">You can change this later on the About page.</span> <span lang="zh-Hans">以后可在“关于”页面更改。</span> <span lang="zh-Hant">以後可在「關於」頁面更改。</span> <span lang="ms">Boleh ditukar kemudian di halaman Perihal.</span></p>
+  </div>
+</div>
 
 <script src="data/amis.js"></script>
 <script src="data/compat.js"></script>
@@ -242,6 +255,7 @@
 <script src="js/pathogens.js"></script>
 <script src="js/model3d.js"></script>
 <script src="js/live.js"></script>
+<script src="js/i18n.js"></script>
 <script src="js/app.js"></script>
 <script src="js/pwa.js"></script>
 </body>

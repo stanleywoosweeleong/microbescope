@@ -1,0 +1,1928 @@
+[
+ {
+  "name": "Acetobacter aceti",
+  "group": "bacterium",
+  "look": "Pink rods; slippery film on top",
+  "disease": []
+ },
+ {
+  "name": "Acidovorax citrulli",
+  "group": "bacterium",
+  "look": "Pink rods with one flagellum",
+  "disease": [
+   "Bacterial fruit blotch"
+  ]
+ },
+ {
+  "name": "Anabaena azollae",
+  "group": "bacterium",
+  "look": "Bead-chains with pale heterocysts",
+  "disease": []
+ },
+ {
+  "name": "Arthrobacter globiformis",
+  "group": "bacterium",
+  "look": "Purple rods in V-shapes; later round",
+  "disease": []
+ },
+ {
+  "name": "Azospirillum brasilense",
+  "group": "bacterium",
+  "look": "Curved pink rods with bright granules",
+  "disease": []
+ },
+ {
+  "name": "Azospirillum lipoferum",
+  "group": "bacterium",
+  "look": "Curved pink rods with bright granules",
+  "disease": []
+ },
+ {
+  "name": "Azotobacter chroococcum",
+  "group": "bacterium",
+  "look": "Plump ovals in pairs, wrapped in slime",
+  "disease": []
+ },
+ {
+  "name": "Azotobacter vinelandii",
+  "group": "bacterium",
+  "look": "Plump ovals in pairs, wrapped in slime",
+  "disease": []
+ },
+ {
+  "name": "Bacillus amyloliquefaciens",
+  "group": "bacterium",
+  "look": "Purple rods in short chains, with oval spores",
+  "disease": []
+ },
+ {
+  "name": "Bacillus cereus",
+  "group": "bacterium",
+  "look": "Big purple rods in long chains",
+  "disease": []
+ },
+ {
+  "name": "Bacillus coagulans",
+  "group": "bacterium",
+  "look": "Purple rods with spores at one end",
+  "disease": []
+ },
+ {
+  "name": "Bacillus licheniformis",
+  "group": "bacterium",
+  "look": "Purple rods, often in chains",
+  "disease": []
+ },
+ {
+  "name": "Bacillus megaterium",
+  "group": "bacterium",
+  "look": "Big, fat purple rods in chains",
+  "disease": []
+ },
+ {
+  "name": "Bacillus pumilus",
+  "group": "bacterium",
+  "look": "Slim purple rods with oval spores",
+  "disease": []
+ },
+ {
+  "name": "Bacillus subtilis",
+  "group": "bacterium",
+  "look": "Purple rods in short chains, with oval spores",
+  "disease": []
+ },
+ {
+  "name": "Bacillus thuringiensis",
+  "group": "bacterium",
+  "look": "Rods carrying a spore and a diamond-shaped crystal",
+  "disease": []
+ },
+ {
+  "name": "Bacillus thuringiensis var. israelensis",
+  "group": "bacterium",
+  "look": "Rods with a spore and a round crystal",
+  "disease": []
+ },
+ {
+  "name": "Bacillus velezensis",
+  "group": "bacterium",
+  "look": "Slim purple rods, single or in pairs, with oval spores",
+  "disease": []
+ },
+ {
+  "name": "Bradyrhizobium japonicum",
+  "group": "bacterium",
+  "look": "Small pink rods; round soybean nodules",
+  "disease": []
+ },
+ {
+  "name": "Burkholderia cepacia",
+  "group": "bacterium",
+  "look": "Straight pink rods",
+  "disease": []
+ },
+ {
+  "name": "Burkholderia glumae",
+  "group": "bacterium",
+  "look": "Pink rods with a tuft of flagella",
+  "disease": [
+   "Bacterial panicle blight (grain rot)"
+  ]
+ },
+ {
+  "name": "Candidatus Liberibacter asiaticus",
+  "group": "bacterium",
+  "look": "Thin rods living inside sap tubes",
+  "disease": [
+   "Citrus greening (huanglongbing, HLB)"
+  ]
+ },
+ {
+  "name": "Cellulomonas fimi",
+  "group": "bacterium",
+  "look": "Irregular purple rods, some in V-shapes",
+  "disease": []
+ },
+ {
+  "name": "Chryseobacterium indologenes",
+  "group": "bacterium",
+  "look": "Pink rods; yellow-orange colonies",
+  "disease": []
+ },
+ {
+  "name": "Clavibacter michiganensis",
+  "group": "bacterium",
+  "look": "Club-shaped purple rods, often in V-shapes",
+  "disease": [
+   "Bacterial canker (Clavibacter michiganensis)"
+  ]
+ },
+ {
+  "name": "Clostridium",
+  "group": "bacterium",
+  "look": "Rods swollen by a spore at one end",
+  "disease": []
+ },
+ {
+  "name": "Cytophaga hutchinsonii",
+  "group": "bacterium",
+  "look": "Long, thin, flexible pink rods that glide",
+  "disease": []
+ },
+ {
+  "name": "Dickeya spp.",
+  "group": "bacterium",
+  "look": "Pink rods with flagella all round",
+  "disease": [
+   "Dickeya soft rot and heart rot"
+  ]
+ },
+ {
+  "name": "Enterobacter cloacae",
+  "group": "bacterium",
+  "look": "Short pink rods",
+  "disease": [
+   "Dragon fruit bacterial soft rot"
+  ]
+ },
+ {
+  "name": "Erwinia mallotivora",
+  "group": "bacterium",
+  "look": "Pink rods with flagella all round",
+  "disease": [
+   "Papaya bacterial dieback"
+  ]
+ },
+ {
+  "name": "Escherichia coli",
+  "group": "bacterium",
+  "look": "Pink rods with many flagella",
+  "disease": []
+ },
+ {
+  "name": "Gluconacetobacter diazotrophicus",
+  "group": "bacterium",
+  "look": "Short pink rods with rounded ends",
+  "disease": []
+ },
+ {
+  "name": "Gluconobacter oxydans",
+  "group": "bacterium",
+  "look": "Short oval pink rods",
+  "disease": []
+ },
+ {
+  "name": "Herbaspirillum seropedicae",
+  "group": "bacterium",
+  "look": "Curved to spiral pink rods",
+  "disease": []
+ },
+ {
+  "name": "Klebsiella variicola",
+  "group": "bacterium",
+  "look": "Short pink rods in thick slime",
+  "disease": []
+ },
+ {
+  "name": "Lactobacillus acidophilus",
+  "group": "bacterium",
+  "look": "Purple rods in chains",
+  "disease": []
+ },
+ {
+  "name": "Lactobacillus plantarum",
+  "group": "bacterium",
+  "look": "Purple rods singly, in pairs, short chains",
+  "disease": []
+ },
+ {
+  "name": "Leifsonia xyli subsp. xyli",
+  "group": "bacterium",
+  "look": "Tiny club-shaped purple rods in the sap tubes",
+  "disease": [
+   "Sugarcane ratoon stunting"
+  ]
+ },
+ {
+  "name": "Leuconostoc mesenteroides",
+  "group": "bacterium",
+  "look": "Lens-shaped cocci in pairs and chains",
+  "disease": []
+ },
+ {
+  "name": "Lysinibacillus sphaericus",
+  "group": "bacterium",
+  "look": "Rods with a round spore that swells one end",
+  "disease": []
+ },
+ {
+  "name": "Lysobacter enzymogenes",
+  "group": "bacterium",
+  "look": "Long, thin pink rods with no flagella",
+  "disease": []
+ },
+ {
+  "name": "Mesorhizobium ciceri",
+  "group": "bacterium",
+  "look": "Small pink rods; chickpea nodules",
+  "disease": []
+ },
+ {
+  "name": "Nitrobacter winogradskyi",
+  "group": "bacterium",
+  "look": "Pear-shaped pink cells that bud",
+  "disease": []
+ },
+ {
+  "name": "Nitrosomonas europaea",
+  "group": "bacterium",
+  "look": "Short oval pink rods with inner membranes",
+  "disease": []
+ },
+ {
+  "name": "Paenibacillus elgii",
+  "group": "bacterium",
+  "look": "Rods with spores that swell the cell",
+  "disease": []
+ },
+ {
+  "name": "Paenibacillus glucanolyticus",
+  "group": "bacterium",
+  "look": "Rods with spores that swell the cell",
+  "disease": []
+ },
+ {
+  "name": "Paenibacillus polymyxa",
+  "group": "bacterium",
+  "look": "Rods with spores that swell the cell",
+  "disease": []
+ },
+ {
+  "name": "Pectobacterium carotovorum",
+  "group": "bacterium",
+  "look": "Pink rods with flagella all round",
+  "disease": [
+   "Cempedak bacterial dieback"
+  ]
+ },
+ {
+  "name": "Pectobacterium spp.",
+  "group": "bacterium",
+  "look": "Pink rods with flagella all round",
+  "disease": [
+   "Bacterial soft rot"
+  ]
+ },
+ {
+  "name": "Phyllobacterium brassicacearum",
+  "group": "bacterium",
+  "look": "Small pink rods",
+  "disease": []
+ },
+ {
+  "name": "Pseudomonas aeruginosa",
+  "group": "bacterium",
+  "look": "Straight pink rods; blue-green pigment",
+  "disease": []
+ },
+ {
+  "name": "Pseudomonas fluorescens",
+  "group": "bacterium",
+  "look": "Straight pink rods; glows under UV",
+  "disease": []
+ },
+ {
+  "name": "Pseudomonas putida",
+  "group": "bacterium",
+  "look": "Straight pink rods; glows under UV",
+  "disease": []
+ },
+ {
+  "name": "Pseudomonas syringae pv. lachrymans",
+  "group": "bacterium",
+  "look": "Pink rods; colonies glow under UV",
+  "disease": [
+   "Angular leaf spot of cucurbits"
+  ]
+ },
+ {
+  "name": "Pseudomonas syringae pv. tomato",
+  "group": "bacterium",
+  "look": "Pink rods; colonies glow under UV",
+  "disease": [
+   "Bacterial speck"
+  ]
+ },
+ {
+  "name": "Ralstonia solanacearum",
+  "group": "bacterium",
+  "look": "Pink rods; milky threads from a cut stem",
+  "disease": [
+   "Bacterial wilt (Ralstonia solanacearum)"
+  ]
+ },
+ {
+  "name": "Ralstonia syzygii subsp. celebesensis",
+  "group": "bacterium",
+  "look": "Pink rods; red-brown ooze from cut stems",
+  "disease": [
+   "Banana blood disease"
+  ]
+ },
+ {
+  "name": "Rhizobium leguminosarum",
+  "group": "bacterium",
+  "look": "Small pink rods; lives in root nodules",
+  "disease": []
+ },
+ {
+  "name": "Rhodobacter sphaeroides",
+  "group": "bacterium",
+  "look": "Oval pink cells; red-brown culture",
+  "disease": []
+ },
+ {
+  "name": "Rhodopseudomonas palustris",
+  "group": "bacterium",
+  "look": "Pink rods that bud and form rosettes; red culture",
+  "disease": []
+ },
+ {
+  "name": "Serratia marcescens",
+  "group": "bacterium",
+  "look": "Short pink rods; red colonies",
+  "disease": []
+ },
+ {
+  "name": "Sinorhizobium meliloti",
+  "group": "bacterium",
+  "look": "Small pink rods; finger-shaped alfalfa nodules",
+  "disease": []
+ },
+ {
+  "name": "Sphingomonas paucimobilis",
+  "group": "bacterium",
+  "look": "Pink rods; yellow colonies",
+  "disease": []
+ },
+ {
+  "name": "Stenotrophomonas maltophilia",
+  "group": "bacterium",
+  "look": "Straight pink rods",
+  "disease": []
+ },
+ {
+  "name": "Variovorax paradoxus",
+  "group": "bacterium",
+  "look": "Pink rods; yellow colonies",
+  "disease": []
+ },
+ {
+  "name": "Xanthomonas albilineans",
+  "group": "bacterium",
+  "look": "Short pink rods; small honey-yellow colonies",
+  "disease": [
+   "Sugarcane leaf scald"
+  ]
+ },
+ {
+  "name": "Xanthomonas campestris pv. campestris",
+  "group": "bacterium",
+  "look": "Short pink rods; yellow slimy colonies",
+  "disease": [
+   "Brassica black rot"
+  ]
+ },
+ {
+  "name": "Xanthomonas citri pv. glycines",
+  "group": "bacterium",
+  "look": "Short pink rods; yellow slimy colonies",
+  "disease": [
+   "Soybean bacterial pustule"
+  ]
+ },
+ {
+  "name": "Xanthomonas citri pv. mangiferaeindicae",
+  "group": "bacterium",
+  "look": "Short pink rods; cream colonies",
+  "disease": [
+   "Mango bacterial black spot"
+  ]
+ },
+ {
+  "name": "Xanthomonas citri subsp. citri",
+  "group": "bacterium",
+  "look": "Short pink rods; yellow slimy colonies",
+  "disease": [
+   "Citrus canker"
+  ]
+ },
+ {
+  "name": "Xanthomonas oryzae pv. oryzae",
+  "group": "bacterium",
+  "look": "Short pink rods; yellow slimy colonies",
+  "disease": [
+   "Bacterial leaf blight (BLB)"
+  ]
+ },
+ {
+  "name": "Xanthomonas oryzae pv. oryzicola",
+  "group": "bacterium",
+  "look": "Short pink rods; yellow slimy colonies",
+  "disease": [
+   "Bacterial leaf streak (BLS)"
+  ]
+ },
+ {
+  "name": "Xanthomonas phaseoli pv. manihotis",
+  "group": "bacterium",
+  "look": "Short pink rods; yellow slimy colonies",
+  "disease": [
+   "Cassava bacterial blight"
+  ]
+ },
+ {
+  "name": "Xanthomonas spp.",
+  "group": "bacterium",
+  "look": "Short pink rods; yellow slimy colonies",
+  "disease": [
+   "Bacterial spot"
+  ]
+ },
+ {
+  "name": "Frankia alni",
+  "group": "actino",
+  "look": "Threads with spore cases and round vesicles",
+  "disease": []
+ },
+ {
+  "name": "Micromonospora sp.",
+  "group": "actino",
+  "look": "Threads carrying single spores on short stalks",
+  "disease": []
+ },
+ {
+  "name": "Nocardia asteroides",
+  "group": "actino",
+  "look": "Beaded branching threads that break into rods",
+  "disease": []
+ },
+ {
+  "name": "Saccharopolyspora spinosa",
+  "group": "actino",
+  "look": "Chains of spores in a spiny sheath",
+  "disease": []
+ },
+ {
+  "name": "Streptomyces griseus",
+  "group": "actino",
+  "look": "Thin branching threads with chains of spores",
+  "disease": []
+ },
+ {
+  "name": "Streptomyces lydicus",
+  "group": "actino",
+  "look": "Thin branching threads with chains of spores",
+  "disease": []
+ },
+ {
+  "name": "Streptomyces scabiei",
+  "group": "actino",
+  "look": "Threads ending in spiral chains of grey spores",
+  "disease": [
+   "Common scab"
+  ]
+ },
+ {
+  "name": "Streptomyces viridosporus",
+  "group": "actino",
+  "look": "Thin branching threads with green spores",
+  "disease": []
+ },
+ {
+  "name": "Acaulospora",
+  "group": "fungus",
+  "look": "Spore on the side of a bladder's neck",
+  "disease": []
+ },
+ {
+  "name": "Albugo candida",
+  "group": "oomycete",
+  "look": "Chains of round white spores under a blister",
+  "disease": [
+   "Brassica white rust"
+  ]
+ },
+ {
+  "name": "Albugo ipomoeae-panduratae",
+  "group": "oomycete",
+  "look": "Chains of round white spores under a blister",
+  "disease": [
+   "Kangkung white rust"
+  ]
+ },
+ {
+  "name": "Alternaria brassicicola",
+  "group": "fungus",
+  "look": "Chains of club-shaped brown spores",
+  "disease": [
+   "Brassica Alternaria leaf spot"
+  ]
+ },
+ {
+  "name": "Alternaria cucumerina",
+  "group": "fungus",
+  "look": "Club-shaped brown spores with a beak",
+  "disease": [
+   "Alternaria leaf blight of cucurbits"
+  ]
+ },
+ {
+  "name": "Alternaria dauci",
+  "group": "fungus",
+  "look": "Long-beaked brown spores",
+  "disease": [
+   "Carrot Alternaria leaf blight"
+  ]
+ },
+ {
+  "name": "Alternaria passiflorae",
+  "group": "fungus",
+  "look": "Club-shaped brown spores with a beak",
+  "disease": [
+   "Passion fruit brown spot"
+  ]
+ },
+ {
+  "name": "Alternaria porri",
+  "group": "fungus",
+  "look": "Long-beaked brown spores",
+  "disease": [
+   "Onion purple blotch"
+  ]
+ },
+ {
+  "name": "Alternaria solani",
+  "group": "fungus",
+  "look": "Club-shaped brown spores with a long beak",
+  "disease": [
+   "Early blight"
+  ]
+ },
+ {
+  "name": "Aspergillus awamori",
+  "group": "fungus",
+  "look": "Stalk with a round head of black spore chains",
+  "disease": []
+ },
+ {
+  "name": "Aspergillus niger",
+  "group": "fungus",
+  "look": "Stalk with a round head of black spore chains",
+  "disease": [
+   "Onion black mould (neck rot)"
+  ]
+ },
+ {
+  "name": "Asperisporium caricae",
+  "group": "fungus",
+  "look": "Warty, dark, pear-shaped spores",
+  "disease": [
+   "Papaya black spot"
+  ]
+ },
+ {
+  "name": "Athelia rolfsii",
+  "group": "fungus",
+  "look": "White fan of threads and mustard-seed sclerotia",
+  "disease": [
+   "Southern blight"
+  ]
+ },
+ {
+  "name": "Beauveria bassiana",
+  "group": "fungus",
+  "look": "Clusters of cells with zigzag tips and tiny round spores",
+  "disease": []
+ },
+ {
+  "name": "Bipolaris cactivora",
+  "group": "fungus",
+  "look": "Curved dark spores with many cross-walls",
+  "disease": [
+   "Dragon fruit Bipolaris fruit rot"
+  ]
+ },
+ {
+  "name": "Bipolaris maydis",
+  "group": "fungus",
+  "look": "Curved dark spores with many cross-walls",
+  "disease": [
+   "Southern corn leaf blight"
+  ]
+ },
+ {
+  "name": "Bipolaris oryzae",
+  "group": "fungus",
+  "look": "Long, curved, dark spores with many cross-walls",
+  "disease": [
+   "Rice brown spot"
+  ]
+ },
+ {
+  "name": "Botrytis cinerea",
+  "group": "fungus",
+  "look": "Grey spores in grape-like bunches",
+  "disease": [
+   "Grey mould"
+  ]
+ },
+ {
+  "name": "Bremia lactucae",
+  "group": "oomycete",
+  "look": "Branched stalks ending in small discs that hold the spores",
+  "disease": [
+   "Lettuce downy mildew"
+  ]
+ },
+ {
+  "name": "Ceratobasidium theobromae",
+  "group": "fungus",
+  "look": "Club-shaped cells with four spores on leaf scars",
+  "disease": [
+   "Vascular-streak dieback and witches' broom (Ceratobasidium theobromae)"
+  ]
+ },
+ {
+  "name": "Ceratocystis fimbriata",
+  "group": "fungus",
+  "look": "Long-necked fruiting bodies and chains of barrel spores",
+  "disease": [
+   "Ceratocystis wilt and canker",
+   "Sweet potato black rot"
+  ]
+ },
+ {
+  "name": "Cercospora averrhoae",
+  "group": "fungus",
+  "look": "Long, thin, clear spores from tufts",
+  "disease": [
+   "Starfruit Cercospora leaf spot"
+  ]
+ },
+ {
+  "name": "Cercospora capsici",
+  "group": "fungus",
+  "look": "Long, thin, clear spores from tufts",
+  "disease": [
+   "Frog-eye leaf spot (Cercospora)"
+  ]
+ },
+ {
+  "name": "Cercospora citrullina",
+  "group": "fungus",
+  "look": "Long, thin, clear spores from tufts",
+  "disease": [
+   "Cercospora leaf spot of cucurbits"
+  ]
+ },
+ {
+  "name": "Cercospora coffeicola",
+  "group": "fungus",
+  "look": "Long, thin, clear spores from tufts",
+  "disease": [
+   "Coffee brown-eye spot (berry blotch)"
+  ]
+ },
+ {
+  "name": "Cercospora ipomoeae",
+  "group": "fungus",
+  "look": "Long, thin, clear spores from tufts",
+  "disease": [
+   "Kangkung Cercospora leaf spot"
+  ]
+ },
+ {
+  "name": "Cercospora kikuchii",
+  "group": "fungus",
+  "look": "Long, thin, clear spores with many cross-walls",
+  "disease": [
+   "Cercospora leaf blight and purple seed stain"
+  ]
+ },
+ {
+  "name": "Cercospora lactucae-sativae",
+  "group": "fungus",
+  "look": "Long, thin, clear spores from tufts",
+  "disease": [
+   "Lettuce Cercospora leaf spot"
+  ]
+ },
+ {
+  "name": "Cercospora sojina",
+  "group": "fungus",
+  "look": "Clear, spindle-shaped spores from tufts",
+  "disease": [
+   "Soybean frogeye leaf spot"
+  ]
+ },
+ {
+  "name": "Cerotelium fici",
+  "group": "fungus",
+  "look": "Small yellow-orange spiny spores",
+  "disease": [
+   "Breadfruit (fig) rust"
+  ]
+ },
+ {
+  "name": "Choanephora cucurbitarum",
+  "group": "fungus",
+  "look": "Pin-like heads of brown spores",
+  "disease": [
+   "Amaranth wet rot"
+  ]
+ },
+ {
+  "name": "Cladosporium colocasiae",
+  "group": "fungus",
+  "look": "Several fungi; Cladosporium spores shown",
+  "disease": [
+   "Taro minor leaf spots (ghost spot, shot-hole)"
+  ]
+ },
+ {
+  "name": "Clonostachys rosea",
+  "group": "fungus",
+  "look": "Branched stalks with slimy heads of spores",
+  "disease": []
+ },
+ {
+  "name": "Colletotrichum falcatum",
+  "group": "fungus",
+  "look": "Sickle-shaped spores from spore beds",
+  "disease": [
+   "Sugarcane red rot"
+  ]
+ },
+ {
+  "name": "Colletotrichum gloeosporioides",
+  "group": "fungus",
+  "look": "Spore beds with dark bristles",
+  "disease": [
+   "Anthracnose (Colletotrichum gloeosporioides)"
+  ]
+ },
+ {
+  "name": "Colletotrichum higginsianum",
+  "group": "fungus",
+  "look": "Rod-shaped spores from small spore beds",
+  "disease": [
+   "Brassica anthracnose (Colletotrichum higginsianum)"
+  ]
+ },
+ {
+  "name": "Colletotrichum lindemuthianum",
+  "group": "fungus",
+  "look": "Spore beds with bristles and rod-shaped spores",
+  "disease": [
+   "Common bean anthracnose"
+  ]
+ },
+ {
+  "name": "Colletotrichum musae",
+  "group": "fungus",
+  "look": "Several fungi together; anthracnose spores shown",
+  "disease": [
+   "Banana crown rot"
+  ]
+ },
+ {
+  "name": "Colletotrichum orbiculare",
+  "group": "fungus",
+  "look": "Spore beds with bristles and rod-shaped spores",
+  "disease": [
+   "Cucurbit anthracnose"
+  ]
+ },
+ {
+  "name": "Colletotrichum spp.",
+  "group": "fungus",
+  "look": "Spore beds ooze rod-shaped spores",
+  "disease": [
+   "Anthracnose (other Colletotrichum species)"
+  ]
+ },
+ {
+  "name": "Colletotrichum truncatum",
+  "group": "fungus",
+  "look": "Sickle-shaped spores from spore beds with bristles",
+  "disease": [
+   "Colletotrichum truncatum leaf spot and anthracnose"
+  ]
+ },
+ {
+  "name": "Corynespora cassiicola",
+  "group": "fungus",
+  "look": "Long club-shaped spores, often in chains",
+  "disease": [
+   "Target spot"
+  ]
+ },
+ {
+  "name": "Curvularia oryzae",
+  "group": "fungus",
+  "look": "Bent, dark spores with one big cell",
+  "disease": [
+   "Oil palm seedling leaf spot (Curvularia)"
+  ]
+ },
+ {
+  "name": "Curvularia spp.",
+  "group": "fungus",
+  "look": "Bent, dark spores with one big cell",
+  "disease": [
+   "Lemongrass Curvularia leaf blight"
+  ]
+ },
+ {
+  "name": "Diaporthe citri",
+  "group": "fungus",
+  "look": "Spindle-shaped and thread-like spores from small flasks",
+  "disease": [
+   "Citrus melanose"
+  ]
+ },
+ {
+  "name": "Diaporthe spp.",
+  "group": "fungus",
+  "look": "Spindle-shaped and thread-like spores from small flasks",
+  "disease": [
+   "Dragon fruit stem gray blight"
+  ]
+ },
+ {
+  "name": "Diaporthe vexans",
+  "group": "fungus",
+  "look": "Spindle-shaped and thread-like spores from small flasks",
+  "disease": [
+   "Phomopsis blight"
+  ]
+ },
+ {
+  "name": "Dolabra nepheliae",
+  "group": "fungus",
+  "look": "Small dark fruiting bodies in corky bark",
+  "disease": [
+   "Corky bark / stem canker"
+  ]
+ },
+ {
+  "name": "Elsinoe batatas",
+  "group": "fungus",
+  "look": "Tiny clear spores from scabby spots",
+  "disease": [
+   "Sweet potato scab"
+  ]
+ },
+ {
+  "name": "Elsinoë fawcettii",
+  "group": "fungus",
+  "look": "Tiny clear spores from corky spots",
+  "disease": [
+   "Citrus scab"
+  ]
+ },
+ {
+  "name": "Elsinoë mangiferae",
+  "group": "fungus",
+  "look": "Tiny clear spores from scab spots",
+  "disease": [
+   "Mango scab"
+  ]
+ },
+ {
+  "name": "Entrophospora",
+  "group": "fungus",
+  "look": "Spore inside a bladder's neck",
+  "disease": []
+ },
+ {
+  "name": "Erysiphe diffusa",
+  "group": "fungus",
+  "look": "Spores on upright stalks on the leaf surface",
+  "disease": [
+   "Papaya powdery mildew"
+  ]
+ },
+ {
+  "name": "Erysiphe quercicola",
+  "group": "fungus",
+  "look": "Single spores on upright stalks",
+  "disease": [
+   "Mango powdery mildew"
+  ]
+ },
+ {
+  "name": "Erythricium salmonicolor",
+  "group": "fungus",
+  "look": "Pink crust on branches",
+  "disease": [
+   "Mangosteen pink disease"
+  ]
+ },
+ {
+  "name": "Exserohilum turcicum",
+  "group": "fungus",
+  "look": "Long spores with a sticking-out scar",
+  "disease": [
+   "Northern corn leaf blight"
+  ]
+ },
+ {
+  "name": "Fulvia fulva",
+  "group": "fungus",
+  "look": "Short olive spores in chains",
+  "disease": [
+   "Tomato leaf mould"
+  ]
+ },
+ {
+  "name": "Fusarium ananatum",
+  "group": "fungus",
+  "look": "Chains of small oval spores",
+  "disease": [
+   "Pineapple fruitlet core rot"
+  ]
+ },
+ {
+  "name": "Fusarium fujikuroi",
+  "group": "fungus",
+  "look": "Long chains of small oval spores",
+  "disease": [
+   "Bakanae (foolish seedling)"
+  ]
+ },
+ {
+  "name": "Fusarium mangiferae",
+  "group": "fungus",
+  "look": "Small oval spores in wet heads",
+  "disease": [
+   "Mango malformation"
+  ]
+ },
+ {
+  "name": "Fusarium oxysporum",
+  "group": "fungus",
+  "look": "Canoe-shaped spores and small oval spores",
+  "disease": [
+   "Fusarium wilt (Fusarium oxysporum)"
+  ]
+ },
+ {
+  "name": "Fusarium proliferatum",
+  "group": "fungus",
+  "look": "Chains of small spores from forked stalks",
+  "disease": [
+   "Dragon fruit Fusarium stem rot"
+  ]
+ },
+ {
+  "name": "Fusarium sacchari",
+  "group": "fungus",
+  "look": "Canoe-shaped spores and small spores in wet heads",
+  "disease": [
+   "Sugarcane pokkah boeng"
+  ]
+ },
+ {
+  "name": "Fusarium solani",
+  "group": "fungus",
+  "look": "Stout canoe-shaped spores and resting spores",
+  "disease": [
+   "Durian Fusarium dieback and stem rot",
+   "Pepper yellowing (slow decline)"
+  ]
+ },
+ {
+  "name": "Fusarium verticillioides",
+  "group": "fungus",
+  "look": "Very long chains of small spores",
+  "disease": [
+   "Fusarium ear and stalk rot of corn"
+  ]
+ },
+ {
+  "name": "Ganoderma boninense",
+  "group": "fungus",
+  "look": "Brown spores with a cut-off end; bracket on the trunk",
+  "disease": [
+   "Ganoderma basal stem rot"
+  ]
+ },
+ {
+  "name": "Gigaspora margarita",
+  "group": "fungus",
+  "look": "Huge white spores; no vesicles in the root",
+  "disease": []
+ },
+ {
+  "name": "Gliocephalotrichum bacillisporum",
+  "group": "fungus",
+  "look": "Brushes of spore cells under a tall sterile stalk",
+  "disease": [
+   "Rambutan fruit rot (Gliocephalotrichum)"
+  ]
+ },
+ {
+  "name": "Glomus intraradices",
+  "group": "fungus",
+  "look": "Tree-like arbuscules and vesicles inside roots",
+  "disease": []
+ },
+ {
+  "name": "Glomus mosseae",
+  "group": "fungus",
+  "look": "Arbuscules in roots; yellow-brown spores with a funnel base",
+  "disease": []
+ },
+ {
+  "name": "Hemileia vastatrix",
+  "group": "fungus",
+  "look": "Kidney-shaped orange spores, warty on one side",
+  "disease": [
+   "Coffee leaf rust"
+  ]
+ },
+ {
+  "name": "Hirsutella rhossiliensis",
+  "group": "fungus",
+  "look": "Cells with a swollen base, long neck and one sticky spore",
+  "disease": []
+ },
+ {
+  "name": "Hyaloperonospora parasitica",
+  "group": "oomycete",
+  "look": "Forked stalks with clear oval spores",
+  "disease": [
+   "Brassica downy mildew"
+  ]
+ },
+ {
+  "name": "Isaria fumosorosea",
+  "group": "fungus",
+  "look": "Whorls of cells with chains of spores; pinkish colony",
+  "disease": []
+ },
+ {
+  "name": "Lasiodiplodia theobromae",
+  "group": "fungus",
+  "look": "Dark two-celled striped spores",
+  "disease": [
+   "Lasiodiplodia dieback, stem-end & fruit rot"
+  ]
+ },
+ {
+  "name": "Lecanicillium lecanii",
+  "group": "fungus",
+  "look": "Whorls of slender cells with sticky spore heads",
+  "disease": []
+ },
+ {
+  "name": "Macrophomina phaseolina",
+  "group": "fungus",
+  "look": "Tiny black resting bodies inside stems",
+  "disease": [
+   "Charcoal rot"
+  ]
+ },
+ {
+  "name": "Marasmiellus scandens",
+  "group": "fungus",
+  "look": "White threads along branches",
+  "disease": [
+   "White thread blight"
+  ]
+ },
+ {
+  "name": "Marasmius palmivorus",
+  "group": "fungus",
+  "look": "White threads and small mushrooms on bunches",
+  "disease": [
+   "Oil palm bunch rot (Marasmius)"
+  ]
+ },
+ {
+  "name": "Metarhizium anisopliae",
+  "group": "fungus",
+  "look": "Columns of long olive-green spores",
+  "disease": []
+ },
+ {
+  "name": "Monosporascus cannonballus",
+  "group": "fungus",
+  "look": "Black dots on roots; one huge black spore per sac",
+  "disease": []
+ },
+ {
+  "name": "Mortierella alpina",
+  "group": "fungus",
+  "look": "Threads without cross-walls; spore sacs on tapering stalks",
+  "disease": []
+ },
+ {
+  "name": "Mortierella elongata",
+  "group": "fungus",
+  "look": "Threads without cross-walls; spore sacs on tapering stalks",
+  "disease": []
+ },
+ {
+  "name": "Mucor",
+  "group": "fungus",
+  "look": "Grey spore sacs on branched stalks",
+  "disease": []
+ },
+ {
+  "name": "Nalanthamala psidii",
+  "group": "fungus",
+  "look": "Slimy chains of tiny clear spores",
+  "disease": [
+   "Guava wilt"
+  ]
+ },
+ {
+  "name": "Neocordana musae",
+  "group": "fungus",
+  "look": "Pear-shaped two-celled spores on knotty stalks",
+  "disease": [
+   "Banana Cordana leaf spot (diamond leaf spot)"
+  ]
+ },
+ {
+  "name": "Neopestalotiopsis spp.",
+  "group": "fungus",
+  "look": "Five-celled spores with hair-like tips",
+  "disease": [
+   "Pestalotiopsis-type fruit rot and leaf blight"
+  ]
+ },
+ {
+  "name": "Neopseudocercosporella brassicae",
+  "group": "fungus",
+  "look": "Long, clear, thread-like spores",
+  "disease": [
+   "Ring spot of cabbage"
+  ]
+ },
+ {
+  "name": "Neoscytalidium dimidiatum",
+  "group": "fungus",
+  "look": "Chains of dark box-shaped spores",
+  "disease": [
+   "Dragon fruit stem & fruit canker"
+  ]
+ },
+ {
+  "name": "Nigrospora sphaerica",
+  "group": "fungus",
+  "look": "Shiny black round spores",
+  "disease": [
+   "Dragon fruit reddish-brown stem spot"
+  ]
+ },
+ {
+  "name": "Oidium nephelii",
+  "group": "fungus",
+  "look": "Chains of spores on the leaf surface",
+  "disease": [
+   "Rambutan powdery mildew"
+  ]
+ },
+ {
+  "name": "Passalora henningsii",
+  "group": "fungus",
+  "look": "Club-shaped olive spores",
+  "disease": [
+   "Cassava brown leaf spot"
+  ]
+ },
+ {
+  "name": "Pellicularia koleroga",
+  "group": "fungus",
+  "look": "White to brown threads along branches",
+  "disease": [
+   "Thread blight (koleroga)"
+  ]
+ },
+ {
+  "name": "Penicillium bilaiae",
+  "group": "fungus",
+  "look": "Brush-shaped spore heads",
+  "disease": []
+ },
+ {
+  "name": "Peronosclerospora spp.",
+  "group": "oomycete",
+  "look": "Short, thick stalks with a crown of branches",
+  "disease": [
+   "Corn downy mildew"
+  ]
+ },
+ {
+  "name": "Peronospora destructor",
+  "group": "oomycete",
+  "look": "Forked stalks with violet-grey, pear-shaped spores",
+  "disease": [
+   "Onion downy mildew"
+  ]
+ },
+ {
+  "name": "Peronospora manshurica",
+  "group": "oomycete",
+  "look": "Forked stalks with pale grey spores",
+  "disease": [
+   "Soybean downy mildew"
+  ]
+ },
+ {
+  "name": "Pestalotiopsis psidii",
+  "group": "fungus",
+  "look": "Five-celled spores with hair-like tips",
+  "disease": [
+   "Guava fruit scab (fruit canker)"
+  ]
+ },
+ {
+  "name": "Phakopsora pachyrhizi",
+  "group": "fungus",
+  "look": "Pale brown spiny spores from small pustules",
+  "disease": [
+   "Soybean rust (Asian soybean rust)"
+  ]
+ },
+ {
+  "name": "Phomopsis anonacearum",
+  "group": "fungus",
+  "look": "Spindle-shaped and thread-like spores from small flasks",
+  "disease": [
+   "Sugar apple black canker"
+  ]
+ },
+ {
+  "name": "Phomopsis durionis",
+  "group": "fungus",
+  "look": "Spindle-shaped and thread-like spores from small flasks",
+  "disease": [
+   "Durian Phomopsis leaf spot"
+  ]
+ },
+ {
+  "name": "Phomopsis psidii",
+  "group": "fungus",
+  "look": "Spindle-shaped and thread-like spores from small flasks",
+  "disease": [
+   "Guava stylar end rot"
+  ]
+ },
+ {
+  "name": "Phyllactinia taurica",
+  "group": "fungus",
+  "look": "Long pointed spores on stalks out of leaf pores",
+  "disease": [
+   "Powdery mildew of chilli and tomato"
+  ]
+ },
+ {
+  "name": "Phyllosticta cavendishii",
+  "group": "fungus",
+  "look": "Oval spores in a slime coat with a short tail",
+  "disease": [
+   "Banana freckle"
+  ]
+ },
+ {
+  "name": "Phyllosticta citriasiana",
+  "group": "fungus",
+  "look": "Oval spores in a slime coat",
+  "disease": [
+   "Pomelo tan spot"
+  ]
+ },
+ {
+  "name": "Phyllosticta dioscoreae",
+  "group": "fungus",
+  "look": "Oval spores in a slime coat",
+  "disease": [
+   "Yam leaf spot (Phyllosticta)"
+  ]
+ },
+ {
+  "name": "Phytophthora capsici",
+  "group": "oomycete",
+  "look": "Lemon-shaped sporangia with a cap and a long stalk that breaks off",
+  "disease": [
+   "Phytophthora blight"
+  ]
+ },
+ {
+  "name": "Phytophthora cinnamomi",
+  "group": "oomycete",
+  "look": "Egg-shaped sporangia without a cap; new ones grow through old ones",
+  "disease": [
+   "Phytophthora root rot"
+  ]
+ },
+ {
+  "name": "Phytophthora colocasiae",
+  "group": "oomycete",
+  "look": "Egg-shaped sporangia on stalks out of the leaf",
+  "disease": [
+   "Taro leaf blight"
+  ]
+ },
+ {
+  "name": "Phytophthora heterospora",
+  "group": "oomycete",
+  "look": "Sporangia of mixed shapes with a cap",
+  "disease": [
+   "Durian stem canker (Phytophthora heterospora)"
+  ]
+ },
+ {
+  "name": "Phytophthora infestans",
+  "group": "oomycete",
+  "look": "Lemon-shaped sporangia on knobbly stalks out of leaf pores",
+  "disease": [
+   "Late blight"
+  ]
+ },
+ {
+  "name": "Phytophthora litchii",
+  "group": "oomycete",
+  "look": "Branched stalks carrying lemon-shaped sporangia",
+  "disease": [
+   "Downy (brown) blight"
+  ]
+ },
+ {
+  "name": "Phytophthora nicotianae",
+  "group": "oomycete",
+  "look": "Round to egg-shaped sporangia with a cap; many resting spores",
+  "disease": [
+   "Phytophthora root and collar rot"
+  ]
+ },
+ {
+  "name": "Phytophthora palmivora",
+  "group": "oomycete",
+  "look": "Lemon-shaped sporangia with a cap",
+  "disease": [
+   "Phytophthora palmivora rots & cankers"
+  ]
+ },
+ {
+  "name": "Phytopythium vexans",
+  "group": "oomycete",
+  "look": "Round sporangia with a cap; new ones grow through old ones",
+  "disease": [
+   "Durian Phytopythium root rot"
+  ]
+ },
+ {
+  "name": "Piriformospora indica",
+  "group": "fungus",
+  "look": "Pear-shaped spores packed in root cells",
+  "disease": []
+ },
+ {
+  "name": "Pochonia chlamydosporia",
+  "group": "fungus",
+  "look": "Many-celled resting spores; heads of small spores",
+  "disease": []
+ },
+ {
+  "name": "Podosphaera xanthii",
+  "group": "fungus",
+  "look": "Chains of barrel-shaped spores on the leaf surface",
+  "disease": [
+   "Cucurbit powdery mildew"
+  ]
+ },
+ {
+  "name": "Pseudocercospora abelmoschi",
+  "group": "fungus",
+  "look": "Pale, worm-shaped spores",
+  "disease": [
+   "Okra leaf mould (Cercospora leaf spot)"
+  ]
+ },
+ {
+  "name": "Pseudocercospora cruenta",
+  "group": "fungus",
+  "look": "Pale, worm-shaped spores",
+  "disease": [
+   "Cercospora leaf spot of beans"
+  ]
+ },
+ {
+  "name": "Pseudocercospora fijiensis",
+  "group": "fungus",
+  "look": "Pale, worm-shaped spores with cross-walls",
+  "disease": [
+   "Black Sigatoka (black leaf streak)"
+  ]
+ },
+ {
+  "name": "Pseudocercospora fuligena",
+  "group": "fungus",
+  "look": "Pale, worm-shaped spores",
+  "disease": [
+   "Black leaf mould"
+  ]
+ },
+ {
+  "name": "Pseudocercospora griseola",
+  "group": "fungus",
+  "look": "Pale, worm-shaped spores on stalk bundles",
+  "disease": [
+   "Angular leaf spot (Pseudocercospora griseola)"
+  ]
+ },
+ {
+  "name": "Pseudocercospora musae",
+  "group": "fungus",
+  "look": "Pale, worm-shaped spores from dense tufts",
+  "disease": [
+   "Yellow Sigatoka (Sigatoka leaf spot)"
+  ]
+ },
+ {
+  "name": "Pseudocercospora psophocarpi",
+  "group": "fungus",
+  "look": "Pale, worm-shaped spores",
+  "disease": [
+   "Winged bean dark leaf spot"
+  ]
+ },
+ {
+  "name": "Pseudoperonospora cubensis",
+  "group": "oomycete",
+  "look": "Grey-purple spores on branched stalks under the leaf",
+  "disease": [
+   "Cucurbit downy mildew"
+  ]
+ },
+ {
+  "name": "Puccinia nakanishikii",
+  "group": "fungus",
+  "look": "Orange spiny spores and dark two-celled spores",
+  "disease": [
+   "Lemongrass rust"
+  ]
+ },
+ {
+  "name": "Puccinia polysora",
+  "group": "fungus",
+  "look": "Orange spiny spores and dark two-celled spores",
+  "disease": [
+   "Corn rusts (southern and common rust)"
+  ]
+ },
+ {
+  "name": "Purpureocillium lilacinum",
+  "group": "fungus",
+  "look": "Whorls of cells with chains of spores; lilac colony",
+  "disease": []
+ },
+ {
+  "name": "Pyricularia oryzae",
+  "group": "fungus",
+  "look": "Pear-shaped spores with two cross-walls",
+  "disease": [
+   "Blast (Pyricularia oryzae)"
+  ]
+ },
+ {
+  "name": "Pyrrhoderma noxium",
+  "group": "fungus",
+  "look": "Brown crust with soil stuck to the roots",
+  "disease": [
+   "Brown root rot"
+  ]
+ },
+ {
+  "name": "Pythium aphanidermatum",
+  "group": "oomycete",
+  "look": "Swollen, lobed sporangia and smooth oogonia",
+  "disease": [
+   "Pythium damping-off and cottony rot"
+  ]
+ },
+ {
+  "name": "Pythium oligandrum",
+  "group": "oomycete",
+  "look": "Threads without cross-walls and spiny round oogonia",
+  "disease": []
+ },
+ {
+  "name": "Rhizoctonia solani",
+  "group": "fungus",
+  "look": "Thick threads branching at right angles",
+  "disease": [
+   "Rhizoctonia rot, sheath and leaf blight"
+  ]
+ },
+ {
+  "name": "Rhizopus stolonifer",
+  "group": "fungus",
+  "look": "Black spore sacs on stalks with root-like threads",
+  "disease": [
+   "Rhizopus soft rot"
+  ]
+ },
+ {
+  "name": "Rigidoporus microporus",
+  "group": "fungus",
+  "look": "White threads on roots; orange bracket",
+  "disease": [
+   "White root disease"
+  ]
+ },
+ {
+  "name": "Sarocladium oryzae",
+  "group": "fungus",
+  "look": "Tiny clear spores on simple stalks",
+  "disease": [
+   "Rice sheath rot"
+  ]
+ },
+ {
+  "name": "Sclerotinia sclerotiorum",
+  "group": "fungus",
+  "look": "White cottony growth with black sclerotia",
+  "disease": [
+   "White mould (Sclerotinia rot)"
+  ]
+ },
+ {
+  "name": "Scutellospora calospora",
+  "group": "fungus",
+  "look": "Large spores with a germination shield",
+  "disease": []
+ },
+ {
+  "name": "Septoria lactucae",
+  "group": "fungus",
+  "look": "Thread-like spores from tiny black flasks",
+  "disease": [
+   "Septoria leaf spot of lettuce"
+  ]
+ },
+ {
+  "name": "Septoria lycopersici",
+  "group": "fungus",
+  "look": "Thread-like spores from tiny black flasks",
+  "disease": [
+   "Septoria leaf spot"
+  ]
+ },
+ {
+  "name": "Sporisorium scitamineum",
+  "group": "fungus",
+  "look": "Black whip full of dark round spores",
+  "disease": [
+   "Sugarcane smut (whip smut)"
+  ]
+ },
+ {
+  "name": "Stagonosporopsis cucurbitacearum",
+  "group": "fungus",
+  "look": "Small spores from tiny black flasks",
+  "disease": [
+   "Gummy stem blight"
+  ]
+ },
+ {
+  "name": "Stemphylium solani",
+  "group": "fungus",
+  "look": "Brick-like brown spores",
+  "disease": [
+   "Lettuce Stemphylium leaf spot"
+  ]
+ },
+ {
+  "name": "Stemphylium vesicarium",
+  "group": "fungus",
+  "look": "Brick-like brown spores",
+  "disease": [
+   "Stemphylium leaf blight of onion"
+  ]
+ },
+ {
+  "name": "Stromatinia cepivora",
+  "group": "fungus",
+  "look": "White fluffy growth with tiny black sclerotia",
+  "disease": [
+   "Onion white rot"
+  ]
+ },
+ {
+  "name": "Synchytrium psophocarpi",
+  "group": "fungus",
+  "look": "Orange galls packed with spore sacs",
+  "disease": [
+   "Winged bean false rust (orange gall)"
+  ]
+ },
+ {
+  "name": "Taphrina maculans",
+  "group": "fungus",
+  "look": "A layer of naked spore sacs on the leaf",
+  "disease": [
+   "Turmeric leaf blotch"
+  ]
+ },
+ {
+  "name": "Thielaviopsis paradoxa",
+  "group": "fungus",
+  "look": "Chains of barrel spores and dark resting spores",
+  "disease": [
+   "Salak fruit rot (Thielaviopsis)"
+  ]
+ },
+ {
+  "name": "Trichoderma asperellum",
+  "group": "fungus",
+  "look": "Branching stalks with balls of green spores",
+  "disease": []
+ },
+ {
+  "name": "Trichoderma atroviride",
+  "group": "fungus",
+  "look": "Branching stalks with balls of green spores",
+  "disease": []
+ },
+ {
+  "name": "Trichoderma harzianum",
+  "group": "fungus",
+  "look": "Branching stalks with balls of green spores",
+  "disease": []
+ },
+ {
+  "name": "Trichoderma longibrachiatum",
+  "group": "fungus",
+  "look": "Branching stalks with balls of green spores",
+  "disease": []
+ },
+ {
+  "name": "Trichoderma virens",
+  "group": "fungus",
+  "look": "Branching stalks with balls of green spores",
+  "disease": []
+ },
+ {
+  "name": "Trichoderma viride",
+  "group": "fungus",
+  "look": "Branching stalks with balls of green spores",
+  "disease": []
+ },
+ {
+  "name": "Uromyces vignae",
+  "group": "fungus",
+  "look": "Brown spiny spores; dark resting spores later",
+  "disease": [
+   "Cowpea & yardlong bean rust"
+  ]
+ },
+ {
+  "name": "Ustilaginoidea virens",
+  "group": "fungus",
+  "look": "Green spore balls replacing rice grains",
+  "disease": [
+   "Rice false smut"
+  ]
+ },
+ {
+  "name": "Verticillium dahliae",
+  "group": "fungus",
+  "look": "Whorls of bottle-shaped cells; dark resting bodies",
+  "disease": [
+   "Verticillium wilt (Verticillium dahliae)"
+  ]
+ },
+ {
+  "name": "Wilsoniana bliti",
+  "group": "oomycete",
+  "look": "Chains of round white spores under a blister",
+  "disease": [
+   "Amaranth white rust"
+  ]
+ },
+ {
+  "name": "Zasmidium citri-griseum",
+  "group": "fungus",
+  "look": "Pale, worm-shaped spores; rough threads on the leaf",
+  "disease": [
+   "Citrus greasy spot"
+  ]
+ },
+ {
+  "name": "Candida tropicalis",
+  "group": "yeast",
+  "look": "Oval budding cells and chains of long cells",
+  "disease": []
+ },
+ {
+  "name": "Pichia",
+  "group": "yeast",
+  "look": "Budding cells that form a dry film",
+  "disease": []
+ },
+ {
+  "name": "Saccharomyces cerevisiae",
+  "group": "yeast",
+  "look": "Oval cells with buds",
+  "disease": []
+ },
+ {
+  "name": "Yarrowia lipolytica",
+  "group": "yeast",
+  "look": "Oval cells plus true threads",
+  "disease": []
+ },
+ {
+  "name": "Cephaleuros virescens",
+  "group": "alga",
+  "look": "Orange threads and hair-like spore stalks",
+  "disease": [
+   "Algal leaf spot (red rust)"
+  ]
+ },
+ {
+  "name": "Plasmodiophora brassicae",
+  "group": "protist",
+  "look": "Swollen club roots full of resting spores",
+  "disease": [
+   "Clubroot"
+  ]
+ },
+ {
+  "name": "Spongospora subterranea",
+  "group": "protist",
+  "look": "Pimples full of sponge-like spore balls",
+  "disease": [
+   "Potato powdery scab"
+  ]
+ },
+ {
+  "name": "Aphelenchoides besseyi",
+  "group": "animal",
+  "look": "Slender worms on leaves and seed",
+  "disease": [
+   "Rice white-tip nematode"
+  ]
+ },
+ {
+  "name": "Aphelenchoides pseudobesseyi",
+  "group": "animal",
+  "look": "Slender worms on leaves and seed",
+  "disease": [
+   "Bean foliar nematode (Aphelenchoides pseudobesseyi)"
+  ]
+ },
+ {
+  "name": "Ditylenchus angustus",
+  "group": "animal",
+  "look": "Long slender worms in young stems",
+  "disease": [
+   "Rice stem nematode (ufra)"
+  ]
+ },
+ {
+  "name": "Helicotylenchus multicinctus",
+  "group": "animal",
+  "look": "Worms that rest coiled in a spiral",
+  "disease": [
+   "Banana spiral nematode"
+  ]
+ },
+ {
+  "name": "Hirschmanniella oryzae",
+  "group": "animal",
+  "look": "Long slender worms in flooded roots",
+  "disease": [
+   "Rice root nematode"
+  ]
+ },
+ {
+  "name": "Meloidogyne graminicola",
+  "group": "animal",
+  "look": "Young worms; hook-shaped knots on rice roots",
+  "disease": [
+   "Rice root-knot nematode"
+  ]
+ },
+ {
+  "name": "Meloidogyne incognita",
+  "group": "animal",
+  "look": "Tiny worms causing knots on roots",
+  "disease": [
+   "Root-knot nematodes"
+  ]
+ },
+ {
+  "name": "Pratylenchus coffeae",
+  "group": "animal",
+  "look": "Slender worms tunnelling in roots",
+  "disease": [
+   "Root lesion nematode"
+  ]
+ },
+ {
+  "name": "Pratylenchus zeae",
+  "group": "animal",
+  "look": "Slender worms tunnelling in roots",
+  "disease": [
+   "Root-lesion nematode"
+  ]
+ },
+ {
+  "name": "Radopholus similis",
+  "group": "animal",
+  "look": "Slender worms burrowing through roots",
+  "disease": [
+   "Burrowing nematode (black head, toppling disease)"
+  ]
+ },
+ {
+  "name": "Rotylenchulus reniformis",
+  "group": "animal",
+  "look": "Kidney-shaped females on roots",
+  "disease": [
+   "Reniform nematode"
+  ]
+ },
+ {
+  "name": "Tylenchulus semipenetrans",
+  "group": "animal",
+  "look": "Swollen females with heads buried in roots",
+  "disease": [
+   "Citrus nematode (slow decline)"
+  ]
+ },
+ {
+  "name": "Cuscuta campestris",
+  "group": "plant",
+  "look": "Leafless yellow-orange threads twining on plants",
+  "disease": [
+   "Dodder"
+  ]
+ },
+ {
+  "name": "Dendrophthoe spp.",
+  "group": "plant",
+  "look": "Leafy clumps rooted into branches",
+  "disease": [
+   "Mistletoe (dedalu)"
+  ]
+ }
+]
