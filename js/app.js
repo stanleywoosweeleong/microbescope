@@ -185,13 +185,14 @@ addEventListener('storage', e => { if (e.key === 'ms-theme' || e.key === null) {
 /* ---------- Share sheet: QR code, WhatsApp, copy link (as in the Soil Recovery app) ---------- */
 const APP_URL = 'https://stanleywoosweeleong.github.io/microbescope/';
 const SHARE_MSG = 'MicrobeScope: see what farm microbes and crop pathogens look like under the microscope, with sourced facts. Works offline.';
-let shareReturn = null;
+let shareReturn = null, shareFromSheet = false;
 // everything behind the share sheet, so keyboard focus cannot leave it
 const shareParts = () => [...document.body.children].filter(el => el.id !== 'shareDlg' && el.tagName !== 'SCRIPT');
 function setShareStatus(msg, err) { const st = document.getElementById('shareStatus'); st.classList.toggle('err', !!err); st.textContent = msg; }
 function openShare() {
   const sh = document.getElementById('dkSheet');
-  shareReturn = sh && !sh.hidden ? document.getElementById('dkWhere') : document.activeElement;
+  shareFromSheet = !!(sh && !sh.hidden);
+  shareReturn = shareFromSheet ? document.getElementById('dkWhere') : document.activeElement;
   if (sh && !sh.hidden && typeof dkSheet === 'function') dkSheet(false);
   document.getElementById('shareWa').href = 'https://wa.me/?text=' + encodeURIComponent(SHARE_MSG + ' ' + APP_URL);
   let canNative = false; try { canNative = !!navigator.share && window.top === window; } catch (e) {}
@@ -204,6 +205,9 @@ function openShare() {
 function closeShare() {
   const d = document.getElementById('shareDlg'); if (d.hidden) return; d.hidden = true;
   shareParts().forEach(el => { el.inert = el.dataset.shareInert === '1'; delete el.dataset.shareInert; });
+  // opened from the Go to sheet: go back to the sheet, not the page behind it
+  if (shareFromSheet && typeof dkSheet === 'function' && !document.getElementById('dock').hidden) { shareFromSheet = false; dkSheet(true); return; }
+  shareFromSheet = false;
   if (shareReturn && shareReturn.focus) shareReturn.focus({ preventScroll: true });
 }
 document.querySelectorAll('[data-share-btn]').forEach(b => b.addEventListener('click', openShare));
