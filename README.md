@@ -20,8 +20,9 @@ Live site (once GitHub Pages is on): https://stanleywoosweeleong.github.io/micro
 - **Size ruler**: every microbe on one log scale, next to clay, silt, sand, root hairs and human hair.
 - **Quiz**: name the microbe from an unlabelled slide.
 - Works offline and installs as an app (PWA).
-- Light, dark or automatic theme: the button in the header (on phones, in the "Go to" sheet) cycles Auto → Light → Dark. Auto follows the phone setting; the choice is remembered on that device.
-- **Share this app**: the share button (header on desktop, "Go to" sheet on phones) opens a QR code that works offline, the app link, Share on WhatsApp, Copy link and, where the phone offers it, its own share menu. The footer and the share sheet link to more apps at woobrothers.my. Regenerate the QR code with `python3 tools/make_qr.py` (needs `pip install segno`) if the address changes.
+- Light, dark or automatic theme: the button in the header (on phones, at the top of the microbe list and on the About page) cycles Auto → Light → Dark. Auto follows the phone setting; the choice is remembered on that device.
+- **Share this app**: the share button (header on desktop, top of the microbe list and the About page on phones) opens a QR code that works offline, the app link, Share on WhatsApp, Copy link and, where the phone offers it, its own share menu. The footer and the share sheet link to more apps at woobrothers.my. Regenerate the QR code with `python3 tools/make_qr.py` (needs `pip install segno`) if the address changes.
+- **Phone navigation**: a bottom tab bar (Microscope, Ruler, Tank mix, Quiz, About) is always visible. On the Microscope page a strip above it shows the current microbe with ‹ › buttons; tap the name to open the full list.
 
 ## Where it comes from
 
